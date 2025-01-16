@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.analysismodel.PlaneStrainTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -93,7 +94,7 @@ import java.util.TreeSet;
 /**
  * A class representing an element.
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Leandro Lopes
- * @since September 2003, last modified 25/06/2015
+ * @since September 2003, last modified January, 2025
  */
 public abstract class Element implements Serializable, Comparable<Element> {
 
@@ -854,6 +855,47 @@ public abstract class Element implements Serializable, Comparable<Element> {
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;
+  }
+  
+  /**
+   * Returns the displacement gradient in a provided point (specific for micromorphic media).
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
+   * @author Pamela Reges (January, 2025)
+   */
+  public IVector getPointDisplacementGradient(Degeneration dg) {
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IMatrix b = this.getCartesianNodalCoordsMatrix();
+    IVector displ = new IVector(this.getStateVariables());
+    IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
+    IMatrix matrixB;
+    
+    matrixB = ((MicromorphicMedia) analysisModel).getGradientDisplacementOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    
+    matrixB = dg.internalVariableOperatorModifier(matrixB);
+    IVector res = (matrixB.mul(t.mul(displ)));
+    
+    int nRelativeDeformationComponents = ((MicromorphicMedia) analysisModel).getNumberOfRelativeDeformationComponents();
+    
+    IVector grad = res.getVector(0, nRelativeDeformationComponents);
+    
+    return grad;
+  }
+  
+  /**
+   * Return the symmetric displacement gradient in a provided point (specific for micromorphic media).
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
+   */
+  public IMatrix getPointSymDisplacementGradient(Degeneration dg) {
+ 
+    IVector grad = this.getPointDisplacementGradient(dg);
+    
+    IMatrix gradMatrix = ((MicromorphicMedia) analysisModel).getRelativeDeformationMatrix(grad);
+    
+    IMatrix gradMatrixSym = gradMatrix.add2(gradMatrix.transpose3()).scale2(0.5);
+
+    return gradMatrixSym;
   }
 
   /**
@@ -2063,6 +2105,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       Degeneration degeneration = mps.next();
       try {
         if (localizationAnalysisDataManager.computeForDegeneration(degeneration)) {
+          System.out.println("Elemento: " + this.getLabel());
           return true;
         }
       } catch (Exception e) {

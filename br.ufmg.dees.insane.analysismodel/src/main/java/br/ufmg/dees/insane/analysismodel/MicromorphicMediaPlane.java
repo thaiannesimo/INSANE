@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * plane state.
  * 
  * @author Leandro Lopes
- * @since 02/03/2019, last modified March 2019
+ * @since 02/03/2019, last modified January, 2025
  */
 public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
 
@@ -848,57 +848,12 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
   }
   
   /////////////////////////////////////////////////////////////////////////////////////////////////
-  // parte adicionada para análise de localizações (copia do método na classe plane que existe no branch do Fioresi)
+  // parte adicionada para análise de localizações (copia do método da classe plane)
   /////////////////////////////////////////////////////////////////////////////////////////////////
   @Override
   public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
-    
-    //IMatrix matrix = this.reduceToMatrix(s);
-    //System.out.println(matrix);
-    
-    //int[] row = {1,1,1,1};
-    //int[] col = {3,3,3,3};
-    //System.out.println(s.getSubTensor(row, col));
-    
-    // crop tensor A from the generalized micromorphic constitutive tensor 
-    
-    //System.out.println(s);
-    
-//    Tensor a = new Tensor(4, 3);
-//    
-//    for (int b = 1; b <= 2; b++) {
-//      
-//      for (int v = 1; v <= 2; v++) {
-//
-//        for (int i = 1; i <= 2; i++) {
-//
-//          for (int j = 1; j <= 2; j++) {
-//            
-//            a.setValue(b, v, i, j, s.getValue(b, v, i, j));
-//            
-//          }
-//        }
-//      }
-//    }
-//    
-//    double aux1 = a.getValue(1, 1, 1, 1);
-//    double aux2 = a.getValue(1, 1, 2, 2);
-//    double aux3 = a.getValue(1, 2, 1, 2);
-//    a.setValue(3, 3, 3, 3, aux1);
-//    a.setValue(1, 1, 3, 3, aux2);
-//    a.setValue(2, 2, 3, 3, aux2);
-//    a.setValue(3, 3, 1, 1, aux2);
-//    a.setValue(3, 3, 2, 2, aux2);
-//    a.setValue(1, 3, 1, 3, aux3);
-//    a.setValue(1, 3, 3, 1, aux3);
-//    a.setValue(2, 3, 2, 3, aux3);
-//    a.setValue(2, 3, 3, 2, aux3);
-//    a.setValue(3, 1, 1, 3, aux3);
-//    a.setValue(3, 1, 3, 1, aux3);
-//    a.setValue(3, 2, 2, 3, aux3);
-//    a.setValue(3, 2, 3, 2, aux3);
-//    return a;
-    
+
+    // Tensor A
     double a = s.getValue(1, 1, 1, 1);
     double b = s.getValue(1, 1, 2, 2);
     double c = s.getValue(1, 2, 1, 2);
@@ -916,7 +871,24 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
     s.setValue(3, 2, 2, 3, c);
     s.setValue(3, 2, 3, 2, c);
     
-    //System.out.println(s.getSubTensor(row, col));
+    // Tensor B
+    double d = s.getValue(4, 4, 4, 4);
+    double e = s.getValue(4, 4, 5, 5);
+    double f = s.getValue(4, 5, 4, 5);
+    s.setValue(6, 6, 6, 6, d);
+    s.setValue(4, 4, 6, 6, e);
+    s.setValue(5, 5, 6, 6, e);
+    s.setValue(6, 6, 4, 4, e);
+    s.setValue(6, 6, 5, 5, e);
+    s.setValue(4, 6, 4, 6, f);
+    s.setValue(4, 6, 6, 4, f);
+    s.setValue(5, 6, 5, 6, f);
+    s.setValue(5, 6, 6, 5, f);
+    s.setValue(6, 4, 4, 6, f);
+    s.setValue(6, 4, 6, 4, f);
+    s.setValue(6, 5, 5, 6, f);
+    s.setValue(6, 5, 6, 5, f);
+    
     return s;
   }
 

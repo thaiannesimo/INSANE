@@ -63,8 +63,8 @@ import java.util.ListIterator;
 
 /**
  * A class representing a discontinuity by GFEM.
- * @author Leandro Lopes, Roque Pitangueira
- * @since May 2015
+ * @author Leandro Lopes, Roque Pitangueira, Pamela Reges
+ * @since May 2015, last modified January 2025
  */
 public class DiscontinuityByGfem {
 
@@ -2113,17 +2113,18 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
       representation.setAnalysisModel(element.getAnalysisModel());
       representation.setCm(this.discreteConstitutiveModel);
 
-      double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt).getElement(0, 0);
+      // trechos comentados para desligar a coesão no GFEM
+      //double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt).getElement(0, 0);
 
-      if (ft < 0.0) {
-        ft = 0.1 * Math.abs(ft);
-      }
+//      if (ft < 0.0) {
+//        ft = 0.1 * Math.abs(ft);
+//      }
 
       PrescribedDegeneration pdg = new PrescribedDegeneration();
       pdg.setLabel(this.label + "-IP-" + (i + 1));
       pdg.setOriginalLabel(pdgAux.getOriginalLabel());
-      pdg.setMaterial(new ConcreteCohesiveCrack(e0, 0.0, 0.0, gf, ft, dinit));
-      //pdg.setMaterial(new ConcreteCohesiveCrack(0, 0.0, 0.0, 1, 0, 0));
+      //pdg.setMaterial(new ConcreteCohesiveCrack(e0, 0.0, 0.0, gf, ft, dinit));
+      pdg.setMaterial(new ConcreteCohesiveCrack(0, 0.0, 0.0, 1, 0, 0));
       pdg.setThickness(t);
       pdg.setRepresentation(representation);
       pdg.init();
@@ -2355,43 +2356,53 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
    * @param initialElement The element that will be split by the initial segment of this discontinuity
    * @param localizationDataManager
    * @return The (IPoint3d) direction vector of the initial segment of this discontinuity
+   * @author Pamela Reges (January, 2025)
    */
   private IPoint3d getInitialSegmentDirectionByAcousticTensor(Element initialElement, LocalizationAnalysisDataManager localizationDataManager) {
 
     ListIterator<Degeneration> mps = initialElement.getDegenerations().listIterator();
+    IPoint3d discontinuityDirection = null;
 
-    while (mps.hasNext()) {
-      Degeneration degeneration = mps.next();
-      try {
-        if(localizationDataManager.computeForDegeneration(degeneration)) {
-          break;
-        }
-      } catch (Exception e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
-    }
+//    while (mps.hasNext()) {
+//      Degeneration degeneration = mps.next();
+//      try {
+//        if(localizationDataManager.computeForDegeneration(degeneration)) {
+//          break;
+//        }
+//      } catch (Exception e) {
+//        // TODO Auto-generated catch block
+//        e.printStackTrace();
+//      }
+//    }
     
     // Gets the normal direction obtained by the localization data manager
-    IPoint3d aux;
-    IVector normalDirection = localizationDataManager.getCp().getSurfaceDirection();
-    aux = new IPoint3d(normalDirection.toDoubleArray());
+//    IPoint3d aux;
+//    IVector normalDirection = localizationDataManager.getCp().getSurfaceDirection();
+//    aux = new IPoint3d(normalDirection.toDoubleArray());
     
-    // Eliminates coordinates with error
-//    double error = 0.0001;
-//    if (aux.getX()<= error) {
-//      aux.setX(0);
-//    }
-//    if (aux.getY()<= error) {
-//      aux.setY(0);
-//    }
-//    if (aux.getZ()<= error) {
-//      aux.setZ(0);
-//    }
-    
-    // Gets the perpendicular direction to the normal vector (PLANE)
-    IPoint3d discontinuityDirection = new IPoint3d(aux.getY()*-1, aux.getX(), 0);
-//    IPoint3d discontinuityDirection = new IPoint3d(-1, 0.03, 0);
+    IPoint3d aux = null;
+    while (mps.hasNext()) {
+      Degeneration degeneration = mps.next();
+      IVector normalDirection = degeneration.getDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE);
+      aux = new IPoint3d(normalDirection.toDoubleArray());
+      
+      if (degeneration.getDiscontinuity()) {
+
+        // Eliminates coordinates with error (tolerance)
+        double error = 0.0001;
+        if (Math.abs(aux.getX())<= error) {
+          aux.setX(0);
+        }
+        if (Math.abs(aux.getY())<= error) {
+          aux.setY(0);
+        }
+ 
+        // Gets the perpendicular direction to the normal vector (PLANE)
+        discontinuityDirection = new IPoint3d(aux.getY()*-1, aux.getX(), 0);
+        break;
+      }
+
+    }
 
     return discontinuityDirection;
   }
@@ -2520,124 +2531,45 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
   }
   
   /**
-   * Defines the (IPoint3d) direction vector of the segment of this discontinuity in the current element by nonlocal
-   * principal strain. Note: The change in direction of the previous segment to the current segment is limited to 30
-   * degrees.
+   * Defines the (IPoint3d) direction vector of the segment of this discontinuity in the current element by an analysis of the acoustic tensor
    * @param currentElement The current element that will be split by discontinuity.
    * @param previousPoint The previous point of the discontinuity's segment that contains the tip that will propagate.
    * @param tip The discontinuity's tip that will propagate.
    * @return The (IPoint3d) direction vector of the segment of this discontinuity in the current element.
+   * @author Pamela Reges (January, 2025)
    */
   private IPoint3d getDiscontinuityDirectionByAcousticTensor(Element currentElement, IPoint3d previousPoint, IPoint3d tip) {
-    ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-
-    IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
-    for (int i = 0; i < currentElementEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, currentElementEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, currentElementEdges.get(i).getNodes().get(0).getY());
-    }
-    coordsVertices.addElement(currentElementEdges.size(), 0, currentElementEdges.get(0).getNodes().get(0).getX());
-    coordsVertices.addElement(currentElementEdges.size(), 1, currentElementEdges.get(0).getNodes().get(0).getY());
-
-    double principalDiagonal = 0.0;
-    double secundaryDiagonal = 0.0;
-    for (int i = 0; i < currentElementEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-
-    double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
-
-    double lc = Math.sqrt(area);
-
-    double l = 1.5 * lc;
-
-    double radius = 2 * lc;
-
-    ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-    ArrayList<Double> weights = new ArrayList<Double>();
-
-    ListIterator<Element> elms = this.elements.listIterator();
-    Element element;
-    ListIterator<Degeneration> mps;
-    IPoint3d p;
-    double r;
-    while (elms.hasNext()) {
-      element = elms.next();
-      mps = element.getDegenerations().listIterator();
-      while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        p = new IPoint3d(element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
-        r = tip.distance(p);
-        if (r <= radius) {
-          degenerations.add(degeneration);
-          weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
-        }
-      }
-    }
-
-    double sumW = 0.0;
-    for (int i = 0; i < weights.size(); i++) {
-      sumW += weights.get(i);
-    }
-
-    mps = degenerations.listIterator();
-    IVector eNonLocal = new IVector(currentElement.getAnalysisModel().getNumberOfInternalVariables());
-    IVector e;
+    
+    ListIterator<Degeneration> mps = currentElement.getDegenerations().listIterator();
+    IPoint3d discontinuityDirection = null;
+    
+    IPoint3d aux = null;
     while (mps.hasNext()) {
       Degeneration degeneration = mps.next();
-      e = (IVector) degeneration.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-      e.scale(weights.get(mps.previousIndex()) / sumW);
-      eNonLocal.add(e);
-    }
+      IVector normalDirection = degeneration.getDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE);
+      aux = new IPoint3d(normalDirection.toDoubleArray());
+      
+      if (degeneration.getDiscontinuity()) {
 
-    IMatrix nonLocalStrainTensor = currentElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
-    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
-    IMatrix eigenvalues = ievd.getD();
-    IMatrix eigenvectors = ievd.getV();
-    IPoint3d discontinuityDirection;
-    if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
-      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
-    } else {
-      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
-    }
-
-    // The change in direction of the previous segment to the current segment is
-    // limited to 30 degrees.
-    IPoint3d previousDirection = new IPoint3d(tip.getX() - previousPoint.getX(), tip.getY() - previousPoint.getY(), tip.getZ() - previousPoint.getZ());
-    double scale = 1.0 / (tip.distance(previousPoint));
-    previousDirection.scale(scale);
-
-    IMatrix t = new IMatrix(3, 3);
-    double cos = previousDirection.getX();
-    double sin = previousDirection.getY();
-    t.setElement(0, 0, cos);
-    t.setElement(0, 1, sin);
-    t.setElement(1, 0, -sin);
-    t.setElement(1, 1, cos);
-    t.setElement(2, 2, 1.0);
-
-    IMatrix tt = t.transpose3();
-
-    IVector globalCurrentDirection = new IVector(discontinuityDirection);
-    IVector localCurrentDirection = t.mul(globalCurrentDirection);
-
-    if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
-      localCurrentDirection.scale(-1.0);
-    }
-
-    double limit = Math.sqrt(3.0) / 2.0;
-    if (localCurrentDirection.getElement(0) < limit) {
-      localCurrentDirection.setElement(0, limit);
-      if (localCurrentDirection.getElement(1) >= 0.0) {
-        localCurrentDirection.setElement(1, 0.5);
-      } else {
-        localCurrentDirection.setElement(1, -0.5);
+        // Eliminates coordinates with error (tolerance)
+        double error = 0.0001;
+        if (Math.abs(aux.getX())<= error) {
+          aux.setX(0);
+        }
+        if (Math.abs(aux.getY())<= error) {
+          aux.setY(0);
+        }
+        
+        // Gets the perpendicular direction to the normal vector (PLANE)
+        discontinuityDirection = new IPoint3d(aux.getY()*-1, aux.getX(), 0);
+        
+        break;
       }
 
-      globalCurrentDirection = tt.mul(localCurrentDirection);
-      discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
     }
+
+    // TO-DO: The change in direction of the previous segment to the current segment is
+    // limited to 30 degrees.
 
     return discontinuityDirection;
   }

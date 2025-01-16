@@ -52,7 +52,7 @@ import java.util.HashMap;
 /**
  * A class representing a cross section whose properties are given by the user.
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Marcos Fonseca
- * @since 20/09/2006, last modified October 2007
+ * @since 20/09/2006, last modified January, 2025
  */
 public class PrescribedDegeneration extends Degeneration implements java.io.Serializable {
 
@@ -62,14 +62,15 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   private HashMap<String, Double> degenerationValues;
   
   /////////////////////////////////////////////////////////////////////////////////////////////////
-  //parte adicionada para inicialização da análise de localizações (já existe no branch do Fioresi)
+  //parte adicionada para inicialização da análise de localizações
   //BEGIN_CHANGE
   private HashMap<String, IVector> discontinuitySurface;
   //END_CHANGE
   
   private HashMap<String, ArrayList<Double>> detAcousticTensor;
   
-
+  private boolean discontinuity;
+  
 
   /** Constructs a Prescribed Degeneration. */
   public PrescribedDegeneration() { // Default: Secao (0.2 x 0.4)m
@@ -95,6 +96,8 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     det.add(1, 0.0);
     det.add(2, 0.0);
     this.setDetAcousticTensor(DET_ACOUSTIC, det);
+    
+    this.discontinuity = false;
 
   }
 
@@ -552,29 +555,36 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   }
   
   //BEGIN_CHANGE
+  @Override
   public IVector getDiscontinuitySurface(String s) {
     return discontinuitySurface.get(s);
   }
   
+  @Override
   public void setDiscontinuitySurface(String s, IVector n) {
     this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
   }
   //END_CHANGE
 
-  /**
-   * @return the detAcousticTensor
-   */
+  @Override
   public ArrayList<Double> getDetAcousticTensor(String s) {
     return detAcousticTensor.get(s);
   }
 
-  /**
-   * @param detAcousticTensor the detAcousticTensor to set
-   */
+  @Override
   public void setDetAcousticTensor(String s, ArrayList<Double> detAcousticTensor) {
     this.detAcousticTensor.put(DET_ACOUSTIC, detAcousticTensor);
   }
   
+  @Override
+  public boolean getDiscontinuity() {
+   return this.discontinuity;
+  }
+  
+  @Override
+  public void setDiscontinuity(boolean n) {
+    this.discontinuity = n;
+  }
   
 
 

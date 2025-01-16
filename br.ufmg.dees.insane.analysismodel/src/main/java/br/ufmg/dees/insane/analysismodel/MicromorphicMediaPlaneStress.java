@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  * plane stress state.
  * 
  * @author Leandro Lopes
- * @since 28/02/2019, last modified February 2019
+ * @since 28/02/2019, last modified January, 2025
  */
 public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
 
@@ -76,6 +76,16 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     epsilon.setValue(2, 2, v.getElement(1));
     epsilon.setValue(1, 2, v.getElement(2));
     epsilon.setValue(2, 1, v.getElement(3));
+    return epsilon;
+  }
+  
+  @Override
+  public IMatrix getRelativeDeformationMatrix(IVector v) {
+    IMatrix epsilon = new IMatrix(3, 3);
+    epsilon.setElement(0, 0, v.getElement(0));
+    epsilon.setElement(1, 1, v.getElement(1));
+    epsilon.setElement(0, 1, v.getElement(2));
+    epsilon.setElement(1, 0, v.getElement(3));
     return epsilon;
   }
 

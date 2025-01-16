@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 /**
  * A class representing an analysis model for a micromorphic continuum in a plane strain state.
  * @author Leandro Lopes
- * @since 01/04/2019, last modified April 2019
+ * @since 01/04/2019, last modified January, 2025
  */
 public class MicromorphicMediaPlaneStrain extends MicromorphicMediaPlane {
 
@@ -328,6 +328,12 @@ public class MicromorphicMediaPlaneStrain extends MicromorphicMediaPlane {
     
     return constitutiveModule;
     
+  }
+
+  @Override
+  public IMatrix getRelativeDeformationMatrix(IVector v) {
+    // TODO Auto-generated method stub
+    return null;
   }
   
 }

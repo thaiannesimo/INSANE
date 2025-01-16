@@ -44,7 +44,7 @@ import java.util.ListIterator;
  * Class representing Degeneration.
  * @author Roque Pitangueira, Marcos Fonseca, Anderson Renato Vobornik Wolenski
  * @since Aug 2, 2005
- * @version 25/09/2012, last modified September 2012
+ * @version 25/09/2012, last modified January 2025
  */
 public abstract class Degeneration implements Serializable {
 
@@ -591,25 +591,55 @@ public abstract class Degeneration implements Serializable {
     return null;
   }
   
+  /**
+   * Gets the vector normal to the discontinuity surface
+   * @param s key for the hashmap (DISCONTINUITY_SURFACE)
+   * @return the normal vector
+   */
   public IVector getDiscontinuitySurface(String s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
   
+  /**
+   * Sets the vector normal to the discontinuity surface
+   * @param s key for the hashmap (DISCONTINUITY_SURFACE)
+   * @param n the normal vector
+   */
   public void setDiscontinuitySurface(String s, IVector n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
   
   /**
-   * @return the detAcousticTensor
+   * Gets the determinant of the acoustic tensor associated to this degeneration
+   * @param s key for the hashmap (DET_ACOUSTIC)
+   * @return the determinant of the acoustic tensor
    */
   public ArrayList<Double> getDetAcousticTensor(String s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * @param detAcousticTensor the detAcousticTensor to set
+   * Sets the determinant of the acoustic tensor associated to this degeneration
+   * @param s key for the hashmap (DET_ACOUSTIC)
+   * @param detAcousticTensor the determinant of the acoustic tensor
    */
   public void setDetAcousticTensor(String s, ArrayList<Double> detAcousticTensor) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Returns whether in this degeneration was detected a discontinuity or not
+   * @return true if a discontinuity was detected, false if not
+   */
+  public boolean getDiscontinuity() {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Sets whether in this degeneration was detected a discontinuity or not
+   * @param n true if a discontinuity was detected, false if not
+   */
+  public void setDiscontinuity(boolean n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 }

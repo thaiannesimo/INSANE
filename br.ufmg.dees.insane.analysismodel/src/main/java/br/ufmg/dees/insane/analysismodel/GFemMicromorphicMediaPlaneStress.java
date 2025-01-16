@@ -31,11 +31,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
- * A class representing an analysis model for a micromorphic continuum in a
+ * A class representing an analysis model for a GFEM micromorphic continuum in a
  * plane stress state.
  * 
- * @author Leandro Lopes
- * @since 28/02/2019, last modified February 2019
+ * @author Pamela Reges, Leandro Lopes, Roque Pitangueira
+ * @since January 2025
  */
 public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane implements GFemAnalysisModel {
 
@@ -186,6 +186,36 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
     }
     return matrixNbar;
   }
+  
+  @Override
+  public int getNumberOfMacroDof(int n) {
+    return 2 * n;
+  }
+  
+  /**
+   * Gets the total number of macro degrees of freedom (initial and enriched) 
+   */
+  public int getNumberOfMacroDof(int n, int dof) {
+    // gets the number of enriched nodes
+    int nEnriched = (dof - 6 * n)/6;
+    
+    return 2 * n + nEnriched * 2;
+  }
+
+  @Override
+  public int getNumberOfMicroDof(int n) {
+    return 4 * n;
+  }
+  
+  /**
+   * Gets the total number of micro degrees of freedom (initial and enriched) 
+   */
+  public int getNumberOfMicroDof(int n, int dof) {
+    // gets the number of enriched nodes
+    int nEnriched = (dof - 6 * n)/6;
+    
+    return 4 * n + nEnriched * 4;
+  }
 
   /**
    * Gets the rearrangement matrix accordingly to the plane stress state.
@@ -234,12 +264,19 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
   }
 
   @Override
-  public IMatrix getMacromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
-    int nNos = dL.getNumCol();
-    IMatrix dG = new IMatrix(2, dL.getNumCol());
+  public IMatrix getMacromotionInternalVariablesOperator(IMatrix dGAux, IMatrix cN) {
+    
+    int nNos = dGAux.getNumCol();
+    
+    //gets the first and second rows of the matrix dL (same multipliers for directions x and y)
+    IMatrix dG = new IMatrix (2, nNos);
+    dG.setRow(0, dGAux.getRowInVectorForm(0));
+    dG.setRow(1, dGAux.getRowInVectorForm(2));
+    
+//    IMatrix dG = new IMatrix(2, dL.getNumCol());
     IMatrix matrixLuN = new IMatrix(4, (2 * nNos));
-    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
-    dG.mul(j1, dL);
+//    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
+//    dG.mul(j1, dL);
     for (int i = 0; i < nNos; i++) {
       matrixLuN.setElement(0, ((2 * i) + 0), dG.getElement(0, i));
       matrixLuN.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
@@ -251,12 +288,16 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
   }
 
   @Override
-  public IMatrix getMicromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
-    int nNos = dL.getNumCol();
-    IMatrix dG = new IMatrix(2, dL.getNumCol());
+  public IMatrix getMicromotionInternalVariablesOperator(IMatrix dGAux, IMatrix cN) {
+    int nNos = dGAux.getNumCol();
+    
+    //gets the first and second rows of the matrix dL (same multipliers for directions x and y)
+    IMatrix dG = new IMatrix (2, nNos);
+    dG.setRow(0, dGAux.getRowInVectorForm(0));
+    dG.setRow(1, dGAux.getRowInVectorForm(2));
+    
     IMatrix matrixBphi = new IMatrix(8, (4 * nNos));
-    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
-    dG.mul(j1, dL);
+
     for (int i = 0; i < nNos; i++) {
       matrixBphi.setElement(0, ((4 * i) + 0), dG.getElement(0, i));
       matrixBphi.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
@@ -842,9 +883,10 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
   }
 
   @Override // Considering the same discretization for macro and micromotion 
-  public IMatrix getInternalVariablesOperator(IMatrix dGAux, IMatrix d2, IMatrix n, IMatrix c) {
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     
-    int nNos = dGAux.getNumCol();
+    int nNos = dG.getNumCol();
+
     int nDofByNode = this.getNumberOfDof(1);
     int nMacroDofByNode = this.getNumberOfMacroDof(1);
     int nMicroDofByNode = this.getNumberOfMicroDof(1);
@@ -852,17 +894,56 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
     //gets the first line of the matrix n (same multipliers for directions x and y)
     IVector nVec = n.getRowInVectorForm(0);
     
-    //gets the first and second rows of the matrix dG (same multipliers for directions x and y)
-    IMatrix dG = new IMatrix (2, nNos);
-    dG.setRow(0, dGAux.getRowInVectorForm(0));
-    dG.setRow(1, dGAux.getRowInVectorForm(2));
-    
     int nInternalVariables = this.getNumberOfInternalVariables();
     int nRelativeDeformationComponents = this.getNumberOfRelativeDeformationComponents();
     int nMicrodeformationComponents = this.getNumberOfMicrodeformationComponents();
     int nMicrodeformationGradientComponents = this.getNumberOfMicrodeformationGradientComponents();
     
     IMatrix b = new IMatrix(nInternalVariables, (nDofByNode * nNos));
+        
+    IMatrix matrixBu = this.getMacromotionInternalVariablesOperator(dG, c);
+    IMatrix matrixNtbar = this.getTransposedMicromotionStateVariablesOperator(nVec);
+    IMatrix matrixNsbar = this.getSymmetricMicromotionStateVariablesOperator(nVec);
+    IMatrix matrixBphi = this.getMicromotionInternalVariablesOperator(dG, c);
+     
+    IMatrix matrixBuByNode = new IMatrix(nRelativeDeformationComponents, nMacroDofByNode);
+    IMatrix matrixNtbarByNode = new IMatrix(nRelativeDeformationComponents, nMicroDofByNode);
+    IMatrix matrixNsbarByNode = new IMatrix(nMicrodeformationComponents, nMicroDofByNode);
+    IMatrix matrixBphiByNode = new IMatrix(nMicrodeformationGradientComponents, nMicroDofByNode);
+    
+    for (int i = 0; i < nNos; i++) {
+      matrixBu.copySubMatrix(0, i * nMacroDofByNode, nRelativeDeformationComponents, nMacroDofByNode, 0, 0, matrixBuByNode);
+      matrixNtbar.copySubMatrix(0, i * nMicroDofByNode, nRelativeDeformationComponents, nMicroDofByNode, 0, 0, matrixNtbarByNode);
+      matrixNsbar.copySubMatrix(0, i * nMicroDofByNode, nMicrodeformationComponents, nMicroDofByNode, 0, 0, matrixNsbarByNode);
+      matrixBphi.copySubMatrix(0, i * nMicroDofByNode, nMicrodeformationGradientComponents, nMicroDofByNode, 0, 0, matrixBphiByNode);
+      
+      matrixNtbarByNode.negate();
+      
+      b.set(matrixBuByNode, 0, i * nDofByNode);
+      b.set(matrixNtbarByNode, 0, nMacroDofByNode + i * nDofByNode);
+      b.set(matrixNsbarByNode, nRelativeDeformationComponents, nMacroDofByNode + i * nDofByNode);
+      b.set(matrixBphiByNode, (nRelativeDeformationComponents + nMicrodeformationComponents), nMacroDofByNode + i * nDofByNode);
+    }
+    
+    return b;
+  }
+  
+ public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, int nDof) {
+    
+    int nNos = dG.getNumCol();
+    int nDofByNode = this.getNumberOfDof(1);
+    int nMacroDofByNode = this.getNumberOfMacroDof(1);
+    int nMicroDofByNode = this.getNumberOfMicroDof(1);
+    
+    //gets the first line of the matrix n (same multipliers for directions x and y)
+    IVector nVec = n.getRowInVectorForm(0);
+    
+    int nInternalVariables = this.getNumberOfInternalVariables();
+    int nRelativeDeformationComponents = this.getNumberOfRelativeDeformationComponents();
+    int nMicrodeformationComponents = this.getNumberOfMicrodeformationComponents();
+    int nMicrodeformationGradientComponents = this.getNumberOfMicrodeformationGradientComponents();
+    
+    IMatrix b = new IMatrix(nInternalVariables, nDof);
         
     IMatrix matrixBu = this.getMacromotionInternalVariablesOperator(dG, c);
     IMatrix matrixNtbar = this.getTransposedMicromotionStateVariablesOperator(nVec);
@@ -902,5 +983,20 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
     return stateVariablesOperator;
   }
 
+  @Override
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    if (dl.getNumCol() != 4) {
+      int aux = 1;
+    }
+    IMatrix transf = new IMatrix(dl.getNumCol() * this.getNumberOfDof(1), dl.getNumCol() * this.getNumberOfDof(1));
+    transf.setIdentity();
+    return transf;
+  }
+
+  @Override
+  public IMatrix getRelativeDeformationMatrix(IVector v) {
+    // TODO Auto-generated method stub
+    return null;
+  }
   
 }

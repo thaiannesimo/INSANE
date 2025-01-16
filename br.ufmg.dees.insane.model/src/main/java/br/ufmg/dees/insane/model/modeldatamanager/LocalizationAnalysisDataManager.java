@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametri
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -42,8 +44,11 @@ import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.ArrayList;
 
-
-
+/**
+ * Class representing the data manager for the localization analysis based on the analysis of the acoustic tensor
+ * @author Lucas Fioresi, Roque Pitangueira, Pamela Reges, Leandro Lopes
+ * @since March 2019, last modified January 2025
+ */
 public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   private boolean isActive = false;
@@ -90,12 +95,8 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
         UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
         
         Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
+        Tensor tangentOperatorB = null;
         
-        //// adicionado para imprimir a matriz micromórfica estado plano para testes no matlab
-//        IMatrix matrix = am.reduceToMatrix(tangentOperator);
-//        System.out.println(matrix);
-        ////
-
         cp = new CartesianParametrization();
         boolean incipientWeakDiscontinuity;
         
@@ -104,43 +105,79 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
         
         //boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
         if (am instanceof MicromorphicMedia) {
-          incipientWeakDiscontinuity = cp.checkStrainLocalizationMicromorphic(tangentOperator,detCurrent,detLast);
           
-          detLast.set(0, detCurrent.get(0));
-          detLast.set(1, detCurrent.get(1));
-          detLast.set(2, detCurrent.get(2));
+          //Inserido para estudo do tensor constitutivo B
+          int[] aux1 = {4,4,4,4};
+          int[] aux2 = {6,6,6,6};
+          
+          tangentOperatorB = tangentOperator.getSubTensor(aux1,aux2);
+          
+          //incipientWeakDiscontinuity = cp.checkStrainLocalizationMicromorphic(tangentOperatorB,detCurrent,detLast);
+          
+          incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperatorB,detCurrent);
+          
+          //detLast.set(0, detCurrent.get(0));
+          //detLast.set(1, detCurrent.get(1));
+          //detLast.set(2, detCurrent.get(2));
         } else {
           incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator,detCurrent);
         }
 
         
         //// IMPRIME DETERMINANTE CALCULADO
-        if (elm.getLabel().equals("E1")) {
-          //System.out.println("Elemento: " + elm.getLabel());
-          //System.out.println("Ponto de integração: " + degen.getLabel());
-          //if (degen.getLabel().equals("IP-1")) {
-            System.out.println(detCurrent.get(0)); //0 para parametrização em x, 1 para y e 2 para z
-            System.out.println(detCurrent.get(1));
-            System.out.println(detCurrent.get(2));
-          //}
+//        if (elm.getLabel().equals("E1")) {
+//          System.out.println("Elemento: " + elm.getLabel());
+//          System.out.println("Ponto de integração: " + degen.getLabel());
+//          //if (degen.getLabel().equals("IP-1")) {
+//            System.out.println(detCurrent.get(0)); //0 para parametrização em x, 1 para y e 2 para z
+//            System.out.println(detCurrent.get(1));
+//            System.out.println(detCurrent.get(2));
+//            
+//          }
         //} else {
           //detCurrent.clear();
-        }
+        //}
         ////
    
         if (incipientWeakDiscontinuity) {
           System.out.println("Localização detectada!!");
-          System.out.println(detCurrent.get(0));
+//          System.out.println(detCurrent.get(0));
+//          System.out.println(detCurrent.get(1));
+//          System.out.println(detCurrent.get(2));
+          System.out.println(detCurrent);
           // System.out.println("Passo: "+stepCount);
           System.out.println("Elemento: " + elm.getLabel());
           System.out.println("Ponto de integração: " + degen.getLabel());
-          System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
+          System.out.println("Direção normal à superfície de descontinuidade (tensor acústico): " + cp.getSurfaceDirection());
           degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
-          System.out.println("Direção normal à superfície de descontinuidade: "+cp.getAuxDirection());
+          //System.out.println("Direção normal à superfície de descontinuidade: "+cp.getAuxDirection());
+          
+          IMatrix e;
+          if (am instanceof MicromorphicMedia) {           
+            e = elm.getPointSymDisplacementGradient(degen);
+            //System.out.println(e);
+          } else {
+            IVector eVec = elm.getPointInternalVariables(degen);
+            e = elm.getAnalysisModel().getActiveInternalVariablesTensor(eVec);
+            //System.out.println(e);
+          }
+            
+            IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(e);
+            IMatrix eigenvalues = ievd.getD();
+            IMatrix eigenvectors = ievd.getV();
+            IPoint3d discontinuityDirection;
+            if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
+              discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
+            } else {
+              discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
+            }
+            
+            System.out.println("Direção da descontinuidade (valores principais): "+discontinuityDirection.toVector());
+          
           
         }
         
-        detCurrent.clear();
+        detCurrent.clear();  
         
         //ADICIONADO PARA IMPRIMIR O TENSOR CONSTITUTIVO CLASSICO PARA TESTES NO MATLAB
         IMatrix matrixCt = new IMatrix(9, 9);
@@ -232,15 +269,20 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
                   column = 8;
                   
                 }
-                matrixCt.setElement(row, column, tangentOperator.getValue(i, j, k, l));
+                //matrixCt.setElement(row, column, tangentOperator.getValue(i, j, k, l));
+                matrixCt.setElement(row, column, tangentOperatorB.getValue(i, j, k, l));
               }
             }
             
           }
           
         }
-        //System.out.println(matrixCt);
-        //
+        if (elm.getLabel().equals("E1")) {
+          //if (incipientWeakDiscontinuity) {
+            System.out.println(matrixCt);
+
+            }
+          //}
       }
     }
   }
@@ -253,6 +295,8 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
     UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
 
     Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
+    
+    Tensor tangentOperatorB = null;
 
     CartesianParametrization cp = new CartesianParametrization();
 
@@ -265,15 +309,30 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
     boolean incipientWeakDiscontinuity;
     
     if (am instanceof MicromorphicMedia) {
-      incipientWeakDiscontinuity = cp.checkStrainLocalizationMicromorphic(tangentOperator,detCurrent,detLast);
       
-      detLast.set(0, detCurrent.get(0));
-      detLast.set(1, detCurrent.get(1));
-      detLast.set(2, detCurrent.get(2));
+      /////////////////////////////////
+      // nucleação pela mudança do determinante do tensor acústico relacionado ao tensor constitutivo A
+//      incipientWeakDiscontinuity = cp.checkStrainLocalizationMicromorphic(tangentOperator,detCurrent,detLast);
+//
+//      detLast.set(0, detCurrent.get(0));
+//      detLast.set(1, detCurrent.get(1));
+//      detLast.set(2, detCurrent.get(2));
+      /////////////////////////////////
+      
+      //Inserido para estudo do tensor constitutivo B
+      int[] aux1 = {4,4,4,4};
+      int[] aux2 = {6,6,6,6};
+
+      tangentOperatorB = tangentOperator.getSubTensor(aux1,aux2);
+
+      incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperatorB,detCurrent);
+      /////////////////////////////////
+      
     } else {
       incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator,detCurrent);
     }
     
+//    System.out.println("Determinante: " + detCurrent);
 
     if (incipientWeakDiscontinuity) {
       System.out.println("Localização detectada!!");
@@ -282,15 +341,15 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
       System.out.println("Ponto de integração: " + degen.getLabel());
       System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
       degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
-      System.out.println("Direção normal à superfície de descontinuidade 2: "+cp.getAuxDirection());
+      degen.setDiscontinuity(true);
+      //System.out.println("Direção normal à superfície de descontinuidade 2: "+cp.getAuxDirection());
 
     }
     
     this.setCp(cp);
     
     detCurrent.clear();
-    
-    
+
     return incipientWeakDiscontinuity;
   }
     

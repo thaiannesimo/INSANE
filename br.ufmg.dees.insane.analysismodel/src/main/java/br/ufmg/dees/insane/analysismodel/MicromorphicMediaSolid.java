@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * A class representing an analysis model for a solid micromorphic continuum.
  * 
  * @author Leandro Lopes
- * @since 13/04/2019, last modified April 2019
+ * @since 13/04/2019, last modified January, 2025
  */
 public class MicromorphicMediaSolid extends MicromorphicMedia {
 
@@ -1557,5 +1557,11 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
     return tensor;
 
  }
+
+  @Override
+  public IMatrix getRelativeDeformationMatrix(IVector v) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
 }

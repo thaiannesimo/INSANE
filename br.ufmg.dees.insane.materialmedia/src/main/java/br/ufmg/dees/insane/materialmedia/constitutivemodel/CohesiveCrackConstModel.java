@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysismodel.GFemSolid;
 import br.ufmg.dees.insane.analysismodel.Line1D;
 import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.analysismodel.Line3D;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.Solid;
@@ -278,7 +279,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
-    if (!(am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof GFemSolid)) {
+    if (!(am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof GFemSolid || am instanceof MicromorphicMedia)) {
       throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }

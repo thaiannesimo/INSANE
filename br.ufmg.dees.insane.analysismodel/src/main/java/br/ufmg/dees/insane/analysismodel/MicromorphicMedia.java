@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 /**
  * A class representing an analysis model for a micromorphic continuum.
  * @author Leandro Lopes
- * @since 02/03/2019, last modified March 2019
+ * @since 02/03/2019, last modified January 2025
  */
 public abstract class MicromorphicMedia extends GeneralizedContinuum {
 
@@ -96,6 +96,17 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    * @return The relative deformation tensor accordingly to the analysis model.
    */
   public abstract Tensor getRelativeDeformationTensor(IVector v);
+  
+  /**
+   * Mounts the relative deformation matrix accordingly to the analysis model.
+   * 
+   * @param v = [epsilon, e, gamma] or [epsilon, phi, gamma] A vector with all internal variable according to the analysis model.
+   * 
+   * @return The relative deformation matrix accordingly to the analysis model.
+   * 
+   * @author Pamela Reges (January, 2025)
+   */
+  public abstract IMatrix getRelativeDeformationMatrix(IVector v);
   
   /**
    * Mounts the microdeformation tensor accordingly to the analysis model.
@@ -227,6 +238,39 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
       b.set(matrixBphiByNode, (nRelativeDeformationComponents + nMicrodeformationComponents), nMacroDofByNode + i * nDofByNode);
     }
     
+    return b;
+  }
+  
+  /**
+   * Returns the gradient displacement Operator matrix related to analysis model type (matrix Bu).
+   * @param d The matrix containing local derivates of shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions in natural coordinates.
+   * @param c The matrix containing nodal coordinates in cartesian system.
+   * @return The matrix representing the transformation between internal
+   *         variable and state variable (usually indicated as B)
+   * @author Pamela Reges (January, 2025)
+   */
+  public IMatrix getGradientDisplacementOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    int nNos = d.getNumCol();
+    int nDofByNode = this.getNumberOfDof(1);
+    int nMacroDofByNode = this.getNumberOfMacroDof(1);
+    
+    int nInternalVariables = this.getNumberOfInternalVariables();
+    int nRelativeDeformationComponents = this.getNumberOfRelativeDeformationComponents();
+    
+    IMatrix b = new IMatrix(nInternalVariables, (nDofByNode * nNos));
+        
+    IMatrix matrixBu = this.getMacromotionInternalVariablesOperator(d, c);
+     
+    IMatrix matrixBuByNode = new IMatrix(nRelativeDeformationComponents, nMacroDofByNode);
+    
+    for (int i = 0; i < nNos; i++) {
+      matrixBu.copySubMatrix(0, i * nMacroDofByNode, nRelativeDeformationComponents, nMacroDofByNode, 0, 0, matrixBuByNode);
+      
+      b.set(matrixBuByNode, 0, i * nDofByNode);
+
+    }    
     return b;
   }
   

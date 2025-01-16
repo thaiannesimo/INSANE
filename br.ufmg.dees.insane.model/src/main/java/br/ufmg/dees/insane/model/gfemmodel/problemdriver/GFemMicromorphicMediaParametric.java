@@ -26,19 +26,23 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemMicromorphicMediaPlaneStress;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ListIterator;
 
 /**
- * A class defining a Gfem Parametric solid mech problem driver.
- * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since October 2010
+ * A class defining a Gfem Micromorphic Parametric solid mech problem driver.
+ * @author Pamela Reges, Roque Pitangueira, Leandro Lopes
+ * @since January 2025
  */
 public class GFemMicromorphicMediaParametric extends GFemParametric {
 
@@ -53,7 +57,7 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
   public IMatrix getC(Element e) throws Exception { // Considering the same discretization for macro and micromotion  
     Degeneration degeneration;
     double[] naturalCoords;
-    IVector shapeFunction;
+    IMatrix shapeFunction;
     IMatrix derivedShapeFunction;
     
     IMatrix matrixNtbar;
@@ -74,8 +78,8 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
     
     MicromorphicMedia analysisModel = (MicromorphicMedia) e.getAnalysisModel();    
         
-    int nMacroDof = analysisModel.getNumberOfMacroDof(e.getIncidence().size());
-    int nMicroDof = analysisModel.getNumberOfMicroDof(e.getIncidence().size());
+    int nMacroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
+    int nMicroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
     IMatrix kuu = new IMatrix(nMacroDof, nMacroDof);
     IMatrix kuphi = new IMatrix(nMacroDof, nMicroDof);
     IMatrix kphiu = new IMatrix(nMicroDof, nMacroDof);
@@ -98,20 +102,24 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
     double jac;
     double coeff;
     
-    Shape shape = e.getShape();
+    int nNodes = 0;
+    
+    EnrichedShape shape = (EnrichedShape) e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     while (gns.hasNext()) {
       degeneration = gns.next();
       naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      shapeFunction = shape.getShapeFunction(naturalCoords, e);
+      nNodes = shapeFunction.getNumCol();
+      final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e);
       
-      matrixNtbar = analysisModel.getTransposedMicromotionStateVariablesOperator(shapeFunction);
-      matrixNsbar = analysisModel.getSymmetricMicromotionStateVariablesOperator(shapeFunction);
-      matrixBu = analysisModel.getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      matrixBphi = analysisModel.getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixNtbar = analysisModel.getTransposedMicromotionStateVariablesOperator(shapeFunction.getRowInVectorForm(0));
+      matrixNsbar = analysisModel.getSymmetricMicromotionStateVariablesOperator(shapeFunction.getRowInVectorForm(0));
+      matrixBu = ((GFemMicromorphicMediaPlaneStress) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixBphi = ((GFemMicromorphicMediaPlaneStress) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
       
       matrixNtbarT = matrixNtbar.transpose3();
       matrixNsbarT = matrixNsbar.transpose3();
@@ -140,9 +148,10 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
       kphiphi.add(matrixNsbarT.mul2(matrixB).mul2(matrixNsbar));
       kphiphi.add(matrixBphiT.mul2(matrixC).mul2(matrixBphi));
               
-      intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       weight = degeneration.getRepresentation().getWeight();
-      jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      
+      jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
       coeff = e.getElmCoefficient();
               
       kuu.setScale(weight * jac * intFactor * coeff);
@@ -163,13 +172,13 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
     int nMicroDofByNode = analysisModel.getNumberOfMicroDof(1);
     
     int k = 0;
-    for (int i = 0; i < e.getIncidence().size(); i++) {
+    for (int i = 0; i < nNodes; i++) {
       for (int j = 0; j < nMacroDofByNode; j++) {
         reorganizer[k] = i * nDofByNode + j;
         k++;
       }
     }
-    for (int i = 0; i < e.getIncidence().size(); i++) {
+    for (int i = 0; i < nNodes; i++) {
       for (int j = 0; j < nMicroDofByNode; j++) {
         reorganizer[k] = nMacroDofByNode + i * nDofByNode + j;
         k++;
@@ -184,6 +193,45 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
     
     return (finalStiffnessMatrix);
     
+  }
+  
+  @Override
+  public IVector getF(Element e) throws Exception {
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IVector internalForce = new IVector(numberOfDegreesOfFreedom);
+    internalForce.zero();
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+    Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+      IMatrix shapeFunction = ((EnrichedShape) shape).getShapeFunction(naturalCoords, e);
+      final IMatrix originalDerivedShapeFunction = ((EnrichedShape) shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+
+      IMatrix derivedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, e);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+
+      IVector f = new IVector(numberOfDegreesOfFreedom);
+      final double intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.transpose();
+      f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
+      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      double weight = degeneration.getRepresentation().getWeight();
+      double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
+      f.scale(integrationCoef);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixT.transpose();
+      internalForce.add(matrixT.mul(f));
+    }
+    
+  //TO-DO: add cohesion
+
+    return internalForce;
   }
   
 }
