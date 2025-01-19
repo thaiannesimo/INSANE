@@ -154,6 +154,10 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		IVector ePressureLoad = new IVector(e.getNumberOfDegreesOfFreedom());
 
+//		double[] pfTest = new double [e.getIncidence().size()];
+//		pfTest = this.getAdditionalStateVariables(e);
+//		IVector pf = new IVector (pfTest);
+//		if(pf.getMax()>0.5) {
 		
 		while (gns.hasNext()) {
 
@@ -180,7 +184,7 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		    dirXY.scale(intFactor * weight * jac * coeff); //taking into account the thickness (volume integral)
 		    ePressureLoad.add(dirXY);
 		}
-		
+//		}
 		ePressureLoad.scale(getPressureLoadValue());//Pressure
 		ePressureLoad.scale(-1.0);
 		return ePressureLoad;

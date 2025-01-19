@@ -152,6 +152,11 @@ public IVector getSdPressureLoad(SmoothingDomain smoothDom) throws Exception {
   
   int sizeOfResidualVector = generalSd.getNodesList().size();
     IVector ePressureLoad = new IVector(2*sizeOfResidualVector);
+    
+//    double[] pfTest = new double [sizeOfResidualVector];
+//    pfTest = this.getAdditionalStateVariables(generalSd);
+//    IVector pf = new IVector (pfTest);
+//    if(pf.getMax()>0.5) {
 
   //The shape functions
     IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
@@ -185,7 +190,7 @@ public IVector getSdPressureLoad(SmoothingDomain smoothDom) throws Exception {
       
       dirXY.scale(smoothingArea * intFactor);
       ePressureLoad.add(dirXY);
-    
+//    }
     ePressureLoad.scale(this.getPressureLoadValue());//Pressure
     ePressureLoad.scale(-1.0);
     return ePressureLoad;

@@ -29,19 +29,23 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressu
      if (this.stepCount==0) {
         initialLoad = getProportionalLoad();
         r = new IVector(initialLoad);
+        aux = new IVector(initialLoad);
       } else {
-        r = new IVector(x.getSize());
+        IVector newInitialLoad = new IVector(x.getSize());
+        newInitialLoad.add2(initialLoad, 0);
+        r = new IVector(newInitialLoad);
+        aux = new IVector(newInitialLoad);
       }
       
       //r = new IVector(initialLoad);
       r.add(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
-      aux = new IVector(x.getSize()); 
+      //aux = new IVector(x.getSize()); 
       aux.add(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) assembler).getPressureLoad()); 
       this.setProportionalLoad(aux); 
       
       r.scale(loadFactorTotal);
       
-      //r.add(getConstantLoad());
+      r.add(getConstantLoad());
 
       f = new IVector(r.getSize());
       q = new IVector(r.getSize());
