@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
+import br.ufmg.dees.insane.util.extrapolation.TriangularLagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -214,6 +215,26 @@ public class Quadrilateral extends ParametricElement {
       values.setElement(i, extra.extrapolateTo(p));
     }
     return values;
+  }
+  
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value, boolean isRedefined) {
+    IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
+    IVector values = new IVector(nodeNatCoords.getNumCol());
+    if (isRedefined) {
+      TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
+      for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+        IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+        values.setElement(i, extra.extrapolateTo(p));
+      }
+    } else {
+    LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
+    for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+      values.setElement(i, extra.extrapolateTo(p));
+    }
+    }
+    return values;
+  
   }
 
   @Override

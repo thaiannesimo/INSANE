@@ -212,6 +212,17 @@ public class Triangular extends ParametricElement {
     }
     return values;
   }
+  
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value, boolean isRedefined) {
+    TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
+    IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
+    IVector values = new IVector(nodeNatCoords.getNumCol());
+    for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+      values.setElement(i, extra.extrapolateTo(p));
+    }
+    return values;
+  }
 
   @Override
   public boolean isCombinable(AnalysisModel am) {

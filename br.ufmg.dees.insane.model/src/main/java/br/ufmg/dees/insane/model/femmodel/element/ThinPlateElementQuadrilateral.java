@@ -95,6 +95,4 @@ public class ThinPlateElementQuadrilateral extends ThinPlateElement {
     return values;
   }
 
-
-
 }
