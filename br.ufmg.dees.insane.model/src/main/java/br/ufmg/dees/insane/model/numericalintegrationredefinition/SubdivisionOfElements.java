@@ -103,6 +103,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       extrapolateNonLinearData();
     }
     ((GFemElementDiscreteCrack) getElementToRedefine()).setRedefined(true);
+    this.getElementToRedefine().setSubdivided(true);
     }
   }
 

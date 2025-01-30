@@ -14213,6 +14213,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (this.getModel() instanceof GFemModel) {
                 // intVar = elm.getNodalPointInternalVariables();
                 // intDualVar = elm.getNodalPointDualInternalVariables();
+                if (elm.getLabel().equals("625")) {
+                  System.out.println("hi");
+                }
                 int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 int nCols = dgs.size();
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);

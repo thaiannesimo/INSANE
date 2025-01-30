@@ -72,7 +72,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
   private ArrayList<DiscontinuityByGfem> listOfCracks = new ArrayList<DiscontinuityByGfem>();
 
   /** Check if this element has its numerical integration redefined. */
-  private boolean isRedefined = false;
+  private boolean isRedefined ;
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -136,6 +136,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public void init() {
     super.init();
     this.initCrackTipDegeneration();
+    this.isRedefined = false;
   }
 
   @Override

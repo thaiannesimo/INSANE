@@ -224,6 +224,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public static final String LAMBDA = "LAMBDA";
 
 	private int integrationPointType = 0;
+	
+	/** Check if this element has its numerical integration redefined. */
+  private boolean isSubdivided;
 
 	/**
 	 * Returns the label of this Element.
@@ -473,6 +476,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		this.setDofLabels();
 		this.setElementGlobalIndexes();
 		this.setProblemDriver();
+		this.isSubdivided = false;
 	}
 
 	/**
@@ -2242,5 +2246,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public ArrayList<ElementNode> getCornerVertices() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
+  public boolean isSubdivided() {
+    return isSubdivided;
+  }
+
+  public void setSubdivided(boolean isSubdivided) {
+    this.isSubdivided = isSubdivided;
+  }
+  
+  
 
 }
