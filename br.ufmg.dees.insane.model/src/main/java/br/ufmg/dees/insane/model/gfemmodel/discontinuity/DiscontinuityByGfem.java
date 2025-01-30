@@ -3485,7 +3485,7 @@ public class DiscontinuityByGfem {
         energy = ((DamageableMaterial) this.model.getMaterialsList().get(0)).getDamageLaw().getDamageLawDissipatedEnergy(e0, dimL, epsCr, e0 * kappa0, damage);
       } else {
         energy = ((DamageableMaterial) this.model.getMaterialsList().get(0)).getDamageLaw().getDamageLawDissipatedEnergy(e0, dimL, epsCr, originalFt, damage);
-        // fractureEnergy = 2.5 * gf;
+//         fractureEnergy = 1.5 * gf;
         fractureEnergy = gf;
         if (((DamageableMaterial) this.model.getMaterialsList().get(0)).getDamageLaw() instanceof DamageLawExponential) {
           double gC = ((DamageLawExponential) ((DamageableMaterial) this.model.getMaterialsList().get(0)).getDamageLaw()).getDamageLawDTotalDissipatedEnergy(e0, dimL, originalFt);
