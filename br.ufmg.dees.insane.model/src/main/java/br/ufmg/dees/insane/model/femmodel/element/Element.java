@@ -225,9 +225,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
 	private int integrationPointType = 0;
 	
-	/** Check if this element has its numerical integration redefined. */
-  private boolean isSubdivided;
-
 	/**
 	 * Returns the label of this Element.
 	 * 
@@ -446,6 +443,18 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @return values The extrapolated values to the element nodes.
 	 */
 	public abstract IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d);
+	
+	 /**
+   * The method return a IVector with the extrapolated values.
+   * 
+   * @param a The natural coords of a set of points.
+   * @param d The values of a set of points.
+   * @param isRedefined definition regarding numericalIntegrationDataManager
+   * @return values The extrapolated values to the element nodes.
+   */
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d, boolean isRedefined) {
+    return null;
+  }
 
 	/**
 	 * Updates all variables of this element based on the nodal variables state.
@@ -476,7 +485,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		this.setDofLabels();
 		this.setElementGlobalIndexes();
 		this.setProblemDriver();
-		this.isSubdivided = false;
 	}
 
 	/**
@@ -2247,13 +2255,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  public boolean isSubdivided() {
-    return isSubdivided;
-  }
-
-  public void setSubdivided(boolean isSubdivided) {
-    this.isSubdivided = isSubdivided;
-  }
   
   
 
