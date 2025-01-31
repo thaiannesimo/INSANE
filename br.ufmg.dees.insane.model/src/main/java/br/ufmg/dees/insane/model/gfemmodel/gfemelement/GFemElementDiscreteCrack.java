@@ -663,6 +663,72 @@ public class GFemElementDiscreteCrack extends GFemElement {
       dgn.getRepresentation().getConstitutiveVariables().put("TDAMAGE", tDamage);
     }
   }
+  
+  /**
+   * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all
+   * Extrapolated Internal Variables at each node in one column of output matrix.
+   * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
+   * @param nRow number of values
+   * @param nCols number of integration points
+   * @param isNormalized indicates if the extrapolated values are normalized
+   * @param supValue superior value of normalization
+   * @param infValue inferior value of normalization
+   * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+   */
+  
+  @Override
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+    ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+    IMatrix allValues = new IMatrix(nRow, nCols);
+    for (int i = 0; i < nCols; i++) {
+      Degeneration dg = (super.getElm().getDegenerations().get(i));
+      coords.add(dg.getRepresentation().getNaturalcoords());
+      IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+      // IVector iv = getPointInternalVariables(dg);
+      for (int j = 0; j < iv.getSize(); j++) {
+        allValues.setElement(j, i, iv.getElement(j));
+      }
+    }
+
+    IMatrix values = new IMatrix(nRow, super.getElm().getIncidence().size());
+    for (int i = 0; i < allValues.getNumRow(); i++) {
+      ArrayList<Double> a = allValues.getRow(i);
+      IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
+      IVector extrapolated = new IVector(nodeNatCoords.getNumCol());
+      if (this.isRedefined()) {
+        extrapolated = extrapolatesToNodes(coords, a, this.isRedefined);
+      } else {
+        extrapolated = extrapolatesToNodes(coords, a);
+      }
+      if (isNormalized) {
+        double[] normalizing = new double[extrapolated.getSize()];
+        for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+          double value = extrapolated.getElement(cont);
+          if (value > supValue) {
+            value = supValue;
+          }
+          if (value < infValue) {
+            value = infValue;
+          }
+          normalizing[cont] = value;
+        }
+        extrapolated = new IVector(normalizing);
+      }
+      values.setRow(i, extrapolated);
+    }
+      
+    return values;
+  }
+  
+  @Override
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
+    return super.getElm().extrapolatesToNodes(a, d);
+  }
+  
+  @Override
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d, boolean isRedefined) {
+    return super.getElm().extrapolatesToNodes(a, d, isRedefined);
+  }
 
   public String getDiscontinuityType() {
     return discontinuityType;

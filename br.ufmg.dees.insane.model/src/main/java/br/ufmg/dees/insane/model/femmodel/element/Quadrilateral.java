@@ -209,7 +209,19 @@ public class Quadrilateral extends ParametricElement {
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
     IVector values = new IVector(nodeNatCoords.getNumCol());
-    if (this.isSubdivided()) {
+    LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
+    for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+      values.setElement(i, extra.extrapolateTo(p));
+    }
+    return values;
+  }
+  
+  @Override
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value, boolean isRedefined) {
+    IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
+    IVector values = new IVector(nodeNatCoords.getNumCol());
+    if (isRedefined) {
       TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
       for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
         IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
@@ -223,7 +235,7 @@ public class Quadrilateral extends ParametricElement {
     }
     }
     return values;
-  }
+ }
   
   @Override
   public boolean isCombinable(AnalysisModel am) {
