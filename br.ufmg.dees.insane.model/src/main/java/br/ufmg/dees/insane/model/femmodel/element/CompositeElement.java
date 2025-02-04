@@ -398,7 +398,7 @@ public abstract class CompositeElement extends ParametricElement {
    * @param infValue inferior value of normalization
    * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
    */
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue, ArrayList<Degeneration> dgns) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {

@@ -2091,9 +2091,9 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   @Override
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue, ArrayList<Degeneration> dgns) {
     if (!this.wasUpdated()) {
-      IMatrix values = super.getExtrapolatedValues(key, nRow, nCols, isNormalized, supValue, infValue);
+      IMatrix values = super.getExtrapolatedValues(key, nRow, nCols, isNormalized, supValue, infValue, dgns);
       return values;
     } else {
       nCols = super.getIncidence().size();
@@ -2108,7 +2108,7 @@ public abstract class XfemElement extends ParametricElement {
           point = new IPoint3d(super.getCartesianPointCoords(super.getDegenerations().get(j).getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
           if (j == 0 || node.getPoint().distance(point) < dist) {
             dist = node.getPoint().distance(point);
-            dg = this.getDegenerations().get(j);
+            dg = dgns.get(j);
           }
         }
         degenerations.add(dg);

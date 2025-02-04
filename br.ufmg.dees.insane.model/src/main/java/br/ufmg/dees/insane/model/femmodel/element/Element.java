@@ -1180,11 +1180,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @param isNormalized indicates if the extrapolated values are normalized
 	 * @param supValue     superior value of normalization
 	 * @param infValue     inferior value of normalization
+	 * @param dgns         degenerations list for numerical integration strategies
 	 * @return nodalInternalVar The Extrapolated Internal Variables in all element
 	 *         nodes.
 	 */
 	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-			double infValue) {
+			double infValue, ArrayList<Degeneration> dgns) {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
 		IMatrix allValues = new IMatrix(nRow, nCols);
 		for (int i = 0; i < nCols; i++) {
