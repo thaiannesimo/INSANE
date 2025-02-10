@@ -111,16 +111,21 @@ public class NonLinearNewtonSolverXz {
    */
   public IVector execute() {
     IVector sol = new IVector(2);
+   
+//    Random r = new Random();
+//    double rangeMin = -1;
+//    double rangeMax = 1;
+//    
+//    x = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
+//    z = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
     
-    Random r = new Random();
-    double rangeMin = -1;
-    double rangeMax = 1;
+//    sol.setElement(0, x);
+//    sol.setElement(1, z);
     
-    x = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
-    z = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
-    
-    sol.setElement(0, x);
-    sol.setElement(1, z);
+    ///// teste com direção inicial fixa
+    sol.setElement(0, 1);
+    sol.setElement(1, 0);
+    /////////////////////// fim do teste
     
     for (int i = 0; i < n_iterations; i++) {
       double xCurrent = sol.getElement(0);
@@ -128,6 +133,11 @@ public class NonLinearNewtonSolverXz {
       
       IMatrix heiss = this.getHeissian(xCurrent, zCurrent);
       IMatrix invHeiss = heiss.inverse();
+      
+      ///////////////////////impressão para testes
+//      System.out.println(heiss);
+//      System.out.println(invHeiss);
+      /////////////////////// fim
       
       IVector grad = this.getGradient(xCurrent, zCurrent);
       
@@ -141,6 +151,7 @@ public class NonLinearNewtonSolverXz {
         return sol;
       }
     } 
+//    System.out.println("Não convergiu (xz)!");
     return new IVector(2);
   }
 

@@ -2101,6 +2101,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
     
     ListIterator<Degeneration> mps = getDegenerations().listIterator();
 
+//    System.out.println("Elemento: " + this.getLabel());
+    
     while (mps.hasNext()) {
       Degeneration degeneration = mps.next();
       try {

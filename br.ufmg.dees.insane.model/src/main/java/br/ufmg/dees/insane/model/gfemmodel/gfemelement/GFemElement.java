@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.gfemmodel.gfemelement;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
@@ -1343,9 +1344,25 @@ public class GFemElement extends ParametricElement {
     } else {
       throw new UnsupportedOperationException("Operation not supported");
     }
+    
+    IVector localDisplacements;
+    
+    if (this.getAnalysisModel() instanceof MicromorphicMediaPlane) { //considers only the micromorphic macro displacements for calculating crack opening
+      IVector aux = new IVector(dominion);
+      
+        aux.setElement(0, globalDisplacements.getElement(0));
+        aux.setElement(1, globalDisplacements.getElement(1));
+        
+        IVector localDispAux = l.mul(aux);
+        
+        localDisplacements = new IVector(globalDisplacements.getSize());
+        localDisplacements.setElement(0, localDispAux.getElement(0));
+        localDisplacements.setElement(1, localDispAux.getElement(1));
 
-    IVector localDisplacements = l.mul(globalDisplacements);
-
+    } else {
+      localDisplacements = l.mul(globalDisplacements);
+    }
+    
     return localDisplacements;
   }
 

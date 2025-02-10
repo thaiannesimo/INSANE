@@ -258,6 +258,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemMicromorphicMediaParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCrackSurface;
@@ -354,6 +355,7 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks2
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonPressureLoad;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -1254,6 +1256,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new StandardNewtonRaphsonForCohesiveCracks();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
           step = new StandardNewtonRaphsonForCohesiveCracks2();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonPressureLoad")) {
+          step = new StandardNewtonRaphsonPressureLoad();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -2154,6 +2158,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           throw new Exception("Invalid ProblemDriver");
         }
         model.setProblemDriver(probDriver);
+        
+        // Read "<PressureLoad ...>"
+        if (probDriver instanceof GFemMicromorphicMediaParametric) {
+          try {
+            OMElement pLoad = xmlElement.getFirstChildWithName(new QName(ns, "PressureLoad"));
+            text = pLoad.getText().trim();
+            ((GFemMicromorphicMediaParametric) probDriver).setPressureLoadValue(Double.parseDouble(text));
+
+          } catch (Exception e) {
+            System.out.println("No pressure load!");
+          }
+        }
+        
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Problem Driver!");
@@ -8427,7 +8444,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (discontinuityListIter.hasNext()) {
           OMElement discontinuityNode = discontinuityListIter.next();
           if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGFEM")
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem")
                 || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("crackGrowthByGFEM")) {
               DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
@@ -8463,10 +8480,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               } // end of Read "<SecondPoint ...>"
 
-              if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
+              if (DiscontinuityType.equals("DiscontinuityByGfem")) {
                 ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
-                ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
+                //((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
               } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
                 ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label,model, this.qCrack, this.lambda, this.theta0));
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);

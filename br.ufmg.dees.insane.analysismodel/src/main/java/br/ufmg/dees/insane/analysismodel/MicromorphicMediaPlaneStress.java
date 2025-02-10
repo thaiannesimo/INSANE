@@ -851,5 +851,17 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     return constitutiveModule;
   }
 
+  @Override
+  public int getNumberOfMacroDof(int n, int dof) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public int getNumberOfMicroDof(int n, int dof) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
   
 }

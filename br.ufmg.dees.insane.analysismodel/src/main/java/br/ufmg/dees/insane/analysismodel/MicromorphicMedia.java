@@ -62,6 +62,16 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    */
   public abstract int getNumberOfMicroDof(int n);
   
+  /**
+   * Gets the total number of macro degrees of freedom (initial and enriched by GFEM) 
+   */
+  public abstract int getNumberOfMacroDof(int n, int dof);
+  
+  /**
+   * Gets the total number of micro degrees of freedom (initial and enriched by GFEM) 
+   */
+  public abstract int getNumberOfMicroDof(int n, int dof);
+  
   @Override // Energetically active.
   public int getNumberOfInternalVariables() {
     return this.getNumberOfRelativeDeformationComponents() + this.getNumberOfMicrodeformationComponents() + this.getNumberOfMicrodeformationGradientComponents();

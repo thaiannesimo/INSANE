@@ -89,8 +89,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.ap = new int[n + 1];
     int count = 0;
 
-    for (int j = 0; j < n; j++) {
-      for (int i = 0; i < n; i++) {
+    for (int j = 0; j < this.getNumCol(); j++) {
+      for (int i = 0; i < this.getNumRow(); i++) {
         if (a.getElement(i, j) != 0.0) {
           count++;
         }
@@ -103,8 +103,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     double x;
 
     count = 0;
-    for (int j = 0; j < n; j++) {
-      for (int i = 0; i < n; i++) {
+    for (int j = 0; j < this.getNumCol(); j++) {
+      for (int i = 0; i < this.getNumRow(); i++) {
         x = a.getElement(i, j);
         if (x != 0) {
           this.ai[count] = i;

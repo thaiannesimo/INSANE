@@ -1313,6 +1313,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(GFemMicromorphicMediaPlaneStress.class.getSimpleName())) {
       return new GFemMicromorphicMediaPlaneStress();
     }
+    if (s.equals(GFemMicromorphicMediaPlaneStrain.class.getSimpleName())) {
+      return new GFemMicromorphicMediaPlaneStrain();
+    }
     if (s.equals(MicromorphicMediaSolid.class.getSimpleName())) {
       return new MicromorphicMediaSolid();
     }

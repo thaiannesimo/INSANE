@@ -27,16 +27,22 @@
 package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemMicromorphicMediaPlaneStress;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -47,6 +53,18 @@ import java.util.ListIterator;
 public class GFemMicromorphicMediaParametric extends GFemParametric {
 
   private static final long serialVersionUID = 1L;
+  
+//  public double pLoad = 0.003; //utilizado para teste inicial com trinca inicial na flexão
+  
+  public double pLoad;
+  
+  public void setPressureLoadValue(double pLoad){
+    this.pLoad = pLoad;
+  }
+  
+  public double getPressureLoadValue() {
+    return pLoad;
+  }
   
   @Override
   public String getLabel() {
@@ -78,8 +96,8 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
     
     MicromorphicMedia analysisModel = (MicromorphicMedia) e.getAnalysisModel();    
         
-    int nMacroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
-    int nMicroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
+    int nMacroDof = ((MicromorphicMediaPlane) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); 
+    int nMicroDof = ((MicromorphicMediaPlane) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom);
     IMatrix kuu = new IMatrix(nMacroDof, nMacroDof);
     IMatrix kuphi = new IMatrix(nMacroDof, nMicroDof);
     IMatrix kphiu = new IMatrix(nMicroDof, nMacroDof);
@@ -118,8 +136,8 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
       
       matrixNtbar = analysisModel.getTransposedMicromotionStateVariablesOperator(shapeFunction.getRowInVectorForm(0));
       matrixNsbar = analysisModel.getSymmetricMicromotionStateVariablesOperator(shapeFunction.getRowInVectorForm(0));
-      matrixBu = ((GFemMicromorphicMediaPlaneStress) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      matrixBphi = ((GFemMicromorphicMediaPlaneStress) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixBu = analysisModel.getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixBphi = analysisModel.getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
       
       matrixNtbarT = matrixNtbar.transpose3();
       matrixNsbarT = matrixNsbar.transpose3();
@@ -233,6 +251,119 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
 
     return internalForce;
   }
+  
+  /**
+   * This method calculates the nodal pressure load for each element 
+   * of the mesh in which a crack is inserted 
+   */
+  public IVector getElementPressureLoad(Element e) throws Exception {
+    
+    boolean aux2 = false; 
+    
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IVector pressureLoad = new IVector(numberOfDegreesOfFreedom);
+    pressureLoad.zero();
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+    
+    ArrayList<String> keys = new ArrayList<String>();
+    keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
+    for (int i = 0; i < keys.size(); i++) {
+      IPoint3d pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+      IPoint3d pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+      
+      IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+      double scale = 1.0 / crackOrientation.norm();
+      crackOrientation.scale(scale);
+      
+      int dominion = e.getAnalysisModel().getDominion();
+      
+      IVector normal = null;
+      // Gets the perpendicular direction to the normal vector (PLANE) for micromorphic continuum
+      if (dominion == 2) {
+        normal = new IVector(6);
+        normal.setElement(0, crackOrientation.getElement(1));
+        normal.setElement(1, crackOrientation.getElement(0)*-1);
+      }
+     
+      // The transformation matrix of the global system (XYZ) to the crack local
+      // system (normal x tangential).
+      
+      IMatrix l = new IMatrix(dominion, dominion);
+      if (dominion == 2) {
+        double cos = crackOrientation.getElement(1);
+        double sin = -crackOrientation.getElement(0);
+        l.setElement(0, 0, cos);
+        l.setElement(0, 1, sin);
+        l.setElement(1, 0, -sin);
+        l.setElement(1, 1, cos);
+      } else {
+        throw new UnsupportedOperationException("Operation not supported for dominion 3 (micromorphic)");
+      }
+      
+      IMatrix lt = l.transpose3();
+      
+      
+      gns = ((GFemElement) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
+      while (gns.hasNext()) {
+        Degeneration degeneration = gns.next();
+        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+        
+        //IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i), ((GFemElement) e).getDiscontinuityType());
+
+        aux2 = true;
+        
+        IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix); //gets the shape functions (no enrichment) in matrix form
+
+        //double tn = crackOpening.getElement(0) * this.getPressureLoadValue(); //normal component of the pressure load
+        double tn = this.getPressureLoadValue();
+
+        IVector tLocal = new IVector(2);
+        tLocal.setElement(0, tn);
+
+        IVector aux = lt.mul(tLocal);
+        IVector tGlobal = new IVector(n.getNumRow());
+        tGlobal.setElement(0, aux.getElement(0));
+        tGlobal.setElement(1, aux.getElement(1)); //pressure components in the global system (considering the additional degrees of freedom of the micromorphic)
+
+        IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
+
+        PointValues dofLabels;
+        int column = 0;
+        int dominionAux = n.getNumRow(); //micromorphic dominion (equals 6 if plane analysis)
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+          int m = 0;
+          for (int k = 0; k < dofLabels.getSize(); k++) {
+            if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-D")) {
+              nCrack.setColumn(column, n.getColumn(dominionAux * j + m));
+              m++;
+            }
+            column++;
+          }
+        }
+
+        IVector f = new IVector(numberOfDegreesOfFreedom);
+        nCrack.transpose();
+        f.mul(nCrack, normal);
+        f.scale(this.getPressureLoadValue());
+        double weight = degeneration.getRepresentation().getWeight(); // Computes the Jacobian transformation (detJ).
+        double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        f.scale(weight * integrationFactor);
+        pressureLoad.add(f);
+      }
+    }
+    if (aux2) {
+      System.out.println("Pressure load element " + e.getLabel() + ": " + pressureLoad);
+
+    }
+    return pressureLoad;
+    
+  }
+
   
 }
 

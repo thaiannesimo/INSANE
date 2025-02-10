@@ -317,6 +317,12 @@ public class DiscontinuityByGfem {
       System.out.println(
           elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
     }
+    
+    //Sets cohesion (adicionado apenas para a criação de pontos de integração ao longo de uma trinca inicial para integração de carga de pressão -
+    //parâmetros de coesão estão zerados)
+    for (int i = 0; i < elemDiscontinuity.size(); i++) {
+      this.setsCrackIntegrationPoints(elemDiscontinuity.get(i));
+    }
 
     // Sets the nodes that will not be enriched, among those belonging to the
     // elements containing this discontinuity.
@@ -754,40 +760,13 @@ public class DiscontinuityByGfem {
       }
     }
    
-    // Sets the first element of this discontinuity, defined by the larger
-    // principal strain.
+    // Sets the first element of this discontinuity
     if (extremityElements[0] == extremityElements[1]) {
       this.firstElement = extremityElements[0];
       this.lastElement = extremityElements[0]; // Initializes this discontinuity with only one element.
     } else {
-      ArrayList<Double> largerPrincipalStrains;
-      ListIterator<Degeneration> mps;
-
-      // Larger principal strain in the element stored in extremityElements[0].
-      largerPrincipalStrains = new ArrayList<Double>();
-      mps = extremityElements[0].getDegenerations().listIterator();
-      while (mps.hasNext()) {
-        largerPrincipalStrains.add(extremityElements[0].getAnalysisModel().getPrincipalValues(extremityElements[0].getPointInternalVariables(mps.next())).getElement(0));
-      }
-      final double largerStrainExtremityElement0 = Collections.max(largerPrincipalStrains);
-
-      // Larger principal strain in the element stored in extremityElements[1].
-      largerPrincipalStrains = new ArrayList<Double>();
-      mps = extremityElements[1].getDegenerations().listIterator();
-      while (mps.hasNext()) {
-        largerPrincipalStrains.add(extremityElements[1].getAnalysisModel().getPrincipalValues(extremityElements[1].getPointInternalVariables(mps.next())).getElement(0));
-      }
-      double largerStrainExtremityElement1 = Collections.max(largerPrincipalStrains);
-
-      // Evaluates the element at larger strain and sets the first element of
-      // this discontinuity.
-      if (largerStrainExtremityElement0 >= largerStrainExtremityElement1) {
-        this.firstElement = extremityElements[0];
-        this.lastElement = extremityElements[0]; // Initializes this discontinuity with only one element.
-      } else {
-        this.firstElement = extremityElements[1];
-        this.lastElement = extremityElements[1]; // Initializes this discontinuity with only one element.
-      }
+      // TO-DO (inicialmente, utiliza o critério do elemento com maior valor das tensões principais para escolher qual elemento receberá a descontinuidade
+      System.out.println("\nError (not implemented in buildCrack)");
     }
 
     // Sets the first and the last point of this (initial) discontinuity.
@@ -834,9 +813,10 @@ public class DiscontinuityByGfem {
     pFin = (IPoint3d) firstElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
     System.out.println(firstElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
 
-    // Sets the parameters for consideration of cohesion in the segment of the
-    // crack that splits this first element.
-    this.setsCohesion(firstElement);
+    // Creates the integration points along the discontinuity
+    this.setsCrackIntegrationPoints(firstElement);
+
+    // TO-DO: set cohesion
 
     // Sets the nodes that will not be enriched, among those belonging to the
     // (initially) only one element containing this discontinuity.
@@ -926,11 +906,6 @@ public class DiscontinuityByGfem {
 
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnriched);
-    
-//////////////////////////////////////////////////////////////////////////////////
-int numberOfDegreesOfFreedomCurrent = currentElement.getNumberOfDegreesOfFreedom();
-int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
-//////////////////////////////////////////////////////////////////////////////////
 
     // Finalize the build of this discontinuity through the propagation
     // evaluated by the update method.
@@ -1608,6 +1583,8 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
     IPoint3d directionVector;
     ArrayList<Node> nodesNotEnriched = null;
     ElementLine oppositeEdge;
+    
+    boolean propagationAux = false; //adicionado para restringir a propagação para um elemento por vez
 
     // Update first point.
     propagation = true;
@@ -1749,9 +1726,10 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
           pFin = (IPoint3d) firstElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
           System.out.println(firstElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
 
-          // Sets the parameters for consideration of cohesion in the segment of
-          // the crack that splits this first element.
-          this.setsCohesion(firstElement);
+          // Sets the integration points along the discontinuity
+          this.setsCrackIntegrationPoints(firstElement);
+          
+          //TO-DO: set cohesion
 
           // Sets the nodes that will not be enriched, among those belonging to
           // the current first element containing this discontinuity.
@@ -1825,7 +1803,8 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
 
       if (currentElement == null) {
         propagation = false;
-      } else if (currentElement.checksStrainLocalization(localizationDataManager)) {
+      } else if (currentElement.checksStrainLocalization(localizationDataManager) && !propagationAux) {
+        //propagationAux = true;
         if (currentElement == lastElement) {
           currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
           firstElementPoint = (IPoint3d) currentElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
@@ -1934,9 +1913,10 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
           pFin = (IPoint3d) lastElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
           System.out.println(lastElement.getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
 
-          // Sets the parameters for consideration of cohesion in the segment of
-          // the crack that splits this last element.
-          this.setsCohesion(lastElement);
+          // Sets the integration points along the discontinuity
+          this.setsCrackIntegrationPoints(lastElement);
+          
+          //TO-DO: set cohesion
 
           // Sets the nodes that will not be enriched, among those belonging to
           // the current last element containing this discontinuity.
@@ -1973,6 +1953,8 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
 
         // Enriching the nodes.
         this.enrichingNodes(nodesToBeEnriched);
+        
+        
 
       } else {
         propagation = false;
@@ -2113,18 +2095,102 @@ int numberOfDegreesOfFreedom = element.getNumberOfDegreesOfFreedom();
       representation.setAnalysisModel(element.getAnalysisModel());
       representation.setCm(this.discreteConstitutiveModel);
 
-      // trechos comentados para desligar a coesão no GFEM
-      //double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt).getElement(0, 0);
+      double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt).getElement(0, 0);
 
-//      if (ft < 0.0) {
-//        ft = 0.1 * Math.abs(ft);
-//      }
+      if (ft < 0.0) {
+        ft = 0.1 * Math.abs(ft);
+      }
 
       PrescribedDegeneration pdg = new PrescribedDegeneration();
       pdg.setLabel(this.label + "-IP-" + (i + 1));
       pdg.setOriginalLabel(pdgAux.getOriginalLabel());
-      //pdg.setMaterial(new ConcreteCohesiveCrack(e0, 0.0, 0.0, gf, ft, dinit));
+      //pdg.setMaterial(new ConcreteCohesiveCrack(e0, 0.0, 0.0, gf, ft, dinit)); 
       pdg.setMaterial(new ConcreteCohesiveCrack(0, 0.0, 0.0, 1, 0, 0));
+      pdg.setThickness(t);
+      pdg.setRepresentation(representation);
+      pdg.init();
+
+      crackIntegrationPoints.add(pdg);
+    }
+
+    ((GFemElement) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
+
+  }
+  
+  /**
+   * Creates and sets the integration points in the segment of the crack that splits this element. Note:
+   * Number of integration points in the segment of the crack that splits this element: 2 * nPoints - 1 = 2 * (N - 1)
+   * --> nPoints ~= N nPoints: Number of points in one direction to exact integration of the element shape function
+   * times itself. (N - 1): Degree of the element shape function in one direction. N: Number of nodes of the line shape
+   * of the element.
+   * @param element The element with the discontinuity.
+   */
+  private void setsCrackIntegrationPoints(Element element) {
+    int nPoints = element.getShape().getLineShape().getNumberOfNodes();
+
+    IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+    IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+    IVector crackCoords = new IVector(6);
+    crackCoords.setElement(0, pIni.getX());
+    crackCoords.setElement(1, pIni.getY());
+    crackCoords.setElement(2, pIni.getZ());
+    crackCoords.setElement(3, pFin.getX());
+    crackCoords.setElement(4, pFin.getY());
+    crackCoords.setElement(5, pFin.getZ());
+
+    IntegrationPoint integrationPoints = new GaussPoint();
+
+    ArrayList<Double> ipNaturalLineCoords = new ArrayList<Double>(nPoints);
+    ArrayList<Double> ipWeights = new ArrayList<Double>(nPoints);
+
+    for (int i = 0; i < nPoints; i++) {
+      ipNaturalLineCoords.add(integrationPoints.getCoord(nPoints - 1, i));
+      ipWeights.add(integrationPoints.getWeight(nPoints - 1, i));
+    }
+
+    ArrayList<IPoint3d> ipNaturalElementCoords = new ArrayList<IPoint3d>(nPoints);
+
+    L2 lineAux = new L2();
+
+    for (int i = 0; i < nPoints; i++) {
+      double[] ip = new double[1];
+      ip[0] = ipNaturalLineCoords.get(i);
+
+      IVector n = lineAux.getShapeFunction(ip, null);
+
+      IMatrix matrixN = element.getAnalysisModel().getGeometricOperator(n);
+
+      IPoint3d ipCartesianCoords = new IPoint3d(matrixN.mul(crackCoords).toDoubleArray());
+
+      ipNaturalElementCoords.add(element.getNaturalCoords(ipCartesianCoords));
+    }
+
+    double jac = 0.5 * pIni.distance(pFin);
+
+    for (int i = 0; i < nPoints; i++) {
+      ipWeights.set(i, jac * ipWeights.get(i));
+    }
+
+    Degeneration pdgAux = element.getDegenerations().get(0);
+    double t = ((PrescribedDegeneration) pdgAux).getThickness();
+
+    ArrayList<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>(nPoints);
+    for (int i = 0; i < nPoints; i++) {
+      Representation representation = new Representation();
+      IPoint3d ip = ipNaturalElementCoords.get(i);
+      INaturalCoords nc = new INaturalCoords();
+      nc.setCsi1(ip.getX());
+      nc.setCsi2(ip.getY());
+      representation.setNaturalcoords(nc);
+      representation.setWeight(ipWeights.get(i)); // Computes the Jacobian transformation (detJ).
+      representation.setAnalysisModel(element.getAnalysisModel());
+      representation.setCm(this.discreteConstitutiveModel);
+
+      PrescribedDegeneration pdg = new PrescribedDegeneration();
+      pdg.setLabel(this.label + "-IP-" + (i + 1));
+      pdg.setOriginalLabel(pdgAux.getOriginalLabel());
+      pdg.setMaterial(new ConcreteCohesiveCrack(0, 0.0, 0.0, 1, 0, 0)); //zerar valores de coesão para que o código que faz um loop pelos IPs da trinca não compute coesão      
       pdg.setThickness(t);
       pdg.setRepresentation(representation);
       pdg.init();

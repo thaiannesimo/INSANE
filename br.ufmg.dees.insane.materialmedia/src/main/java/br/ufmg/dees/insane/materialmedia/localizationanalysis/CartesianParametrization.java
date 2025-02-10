@@ -461,6 +461,7 @@ public class CartesianParametrization extends AcousticTensorBased {
     
     ////////////////////////////////
     detIP.add(evalFunction);
+    //System.out.println(evalFunction);
     ////////////////////////////////
     
     //checking if minimum corresponds to an incipient weak discontinuity
@@ -744,6 +745,7 @@ public class CartesianParametrization extends AcousticTensorBased {
     // adiciona à lista o valor do determinante calculado
     ////////////////////////////////
     detIP.add(evalFunction);
+    //System.out.println(evalFunction);
     ////////////////////////////////
     
     //checking if minimum corresponds to an incipient weak discontinuity
@@ -1026,6 +1028,7 @@ public class CartesianParametrization extends AcousticTensorBased {
     
     //////////////////////////////
     detIP.add(evalFunction);
+    //System.out.println(evalFunction);
     //////////////////////////////
     
     //checking if minimum corresponds to an incipient weak discontinuity

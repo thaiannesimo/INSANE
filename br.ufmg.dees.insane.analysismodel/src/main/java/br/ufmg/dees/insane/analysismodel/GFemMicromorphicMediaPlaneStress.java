@@ -192,9 +192,7 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
     return 2 * n;
   }
   
-  /**
-   * Gets the total number of macro degrees of freedom (initial and enriched) 
-   */
+  @Override
   public int getNumberOfMacroDof(int n, int dof) {
     // gets the number of enriched nodes
     int nEnriched = (dof - 6 * n)/6;
@@ -207,9 +205,7 @@ public class GFemMicromorphicMediaPlaneStress extends MicromorphicMediaPlane imp
     return 4 * n;
   }
   
-  /**
-   * Gets the total number of micro degrees of freedom (initial and enriched) 
-   */
+  @Override
   public int getNumberOfMicroDof(int n, int dof) {
     // gets the number of enriched nodes
     int nEnriched = (dof - 6 * n)/6;

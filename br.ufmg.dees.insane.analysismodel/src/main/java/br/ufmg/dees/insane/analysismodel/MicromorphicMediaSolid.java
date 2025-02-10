@@ -1564,4 +1564,16 @@ public class MicromorphicMediaSolid extends MicromorphicMedia {
     return null;
   }
 
+  @Override
+  public int getNumberOfMacroDof(int n, int dof) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public int getNumberOfMicroDof(int n, int dof) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
 }

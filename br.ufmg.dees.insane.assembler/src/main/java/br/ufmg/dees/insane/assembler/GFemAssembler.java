@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemMicromorphicMediaParametric;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -365,6 +366,28 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     return (efv);
+  }
+  
+  public IVector getPressureLoad() throws Exception {
+    IVector pressureLoad = new IVector(this.getSizeOfXu());
+    pressureLoad.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getElementEquations(element);
+      // Adding elements' equivalent DualVariable vector to model's equivalent
+      // DualVariable vector
+     
+      IVector ePressureLoad = ((GFemMicromorphicMediaParametric) element.getProblemDriver()).getElementPressureLoad(element);
+      
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          pressureLoad.setElement(a - 1, pressureLoad.getElement(a - 1) + ePressureLoad.getElement(i));
+        }
+      }
+    }
+    return (pressureLoad);
   }
   
   public IVector getCohesiveFp() throws Exception {

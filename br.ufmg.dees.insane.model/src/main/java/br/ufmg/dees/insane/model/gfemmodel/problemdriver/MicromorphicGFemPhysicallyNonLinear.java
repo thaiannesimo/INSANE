@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysismodel.GFemMicromorphicMediaPlaneStress;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
@@ -85,8 +85,8 @@ public class MicromorphicGFemPhysicallyNonLinear extends GFemMicromorphicMediaPa
     
     MicromorphicMedia analysisModel = (MicromorphicMedia) e.getAnalysisModel();    
         
-    int nMacroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
-    int nMicroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
+    int nMacroDof = ((MicromorphicMediaPlane) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); 
+    int nMicroDof = ((MicromorphicMediaPlane) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); 
     IMatrix kuu = new IMatrix(nMacroDof, nMacroDof);
     IMatrix kuphi = new IMatrix(nMacroDof, nMicroDof);
     IMatrix kphiu = new IMatrix(nMicroDof, nMacroDof);
@@ -126,8 +126,8 @@ public class MicromorphicGFemPhysicallyNonLinear extends GFemMicromorphicMediaPa
       matrixNtbar = analysisModel.getTransposedMicromotionStateVariablesOperator(shapeFunction.getRowInVectorForm(0));
       matrixNsbar = analysisModel.getSymmetricMicromotionStateVariablesOperator(shapeFunction.getRowInVectorForm(0));
       
-      matrixBu = ((GFemMicromorphicMediaPlaneStress) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      matrixBphi = ((GFemMicromorphicMediaPlaneStress) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixBu = analysisModel.getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      matrixBphi = analysisModel.getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
       
       matrixNtbarT = matrixNtbar.transpose3();
       matrixNsbarT = matrixNsbar.transpose3();
@@ -231,8 +231,8 @@ public class MicromorphicGFemPhysicallyNonLinear extends GFemMicromorphicMediaPa
     
     MicromorphicMedia analysisModel = (MicromorphicMedia) e.getAnalysisModel();    
         
-    int nMacroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
-    int nMicroDof = ((GFemMicromorphicMediaPlaneStress) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); // needs generalization for other analysis models
+    int nMacroDof = ((MicromorphicMediaPlane) analysisModel).getNumberOfMacroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); 
+    int nMicroDof = ((MicromorphicMediaPlane) analysisModel).getNumberOfMicroDof(e.getIncidence().size(),numberOfDegreesOfFreedom); 
     IMatrix kuu = new IMatrix(nMacroDof, nMacroDof);
     IMatrix kuphi = new IMatrix(nMacroDof, nMicroDof);
     IMatrix kphiu = new IMatrix(nMicroDof, nMacroDof);

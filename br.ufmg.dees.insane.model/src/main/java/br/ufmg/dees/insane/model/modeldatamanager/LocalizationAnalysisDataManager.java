@@ -87,6 +87,8 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
 //      detLast.add(1, 0.0);
 //      detLast.add(2, 0.0);
       
+      //System.out.println("Elemento: " + elm.getLabel());
+      
       while (itDegen.hasNext()) {
         Degeneration degen = itDegen.next();
         Material mat = degen.getMaterial();
@@ -127,6 +129,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
         //// IMPRIME DETERMINANTE CALCULADO
 //        if (elm.getLabel().equals("E1")) {
 //          System.out.println("Elemento: " + elm.getLabel());
+          //System.out.println("Determinante: " + detCurrent);
 //          System.out.println("Ponto de integração: " + degen.getLabel());
 //          //if (degen.getLabel().equals("IP-1")) {
 //            System.out.println(detCurrent.get(0)); //0 para parametrização em x, 1 para y e 2 para z
@@ -270,7 +273,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
                   
                 }
                 //matrixCt.setElement(row, column, tangentOperator.getValue(i, j, k, l));
-                matrixCt.setElement(row, column, tangentOperatorB.getValue(i, j, k, l));
+                //matrixCt.setElement(row, column, tangentOperatorB.getValue(i, j, k, l));
               }
             }
             
@@ -279,7 +282,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
         }
         if (elm.getLabel().equals("E1")) {
           //if (incipientWeakDiscontinuity) {
-            System.out.println(matrixCt);
+            //System.out.println(matrixCt);
 
             }
           //}
