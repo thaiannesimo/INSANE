@@ -145,8 +145,8 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       matrixT.mul(stiffnessMatrix);
       finalStiffnessMatrix.add(matrixT);
     }
-    IMatrix cohesiveIncrementalC = this.getCohesiveIncrementalC(e);
-    finalStiffnessMatrix.add(cohesiveIncrementalC);
+    //IMatrix cohesiveIncrementalC = this.getCohesiveIncrementalC(e);
+    //finalStiffnessMatrix.sub(cohesiveIncrementalC);
     return (finalStiffnessMatrix);
   }
   
@@ -187,20 +187,35 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
           
           //////////////////////////////////////////////////////////////////////////////////////////////////
+          String key = "GLOBAL_DISPLACEMENT_JUMP_SIGNAL_HAS_BEEN_CHANGED";
+          boolean elementValuesContainsKey = ((GFemElement) e).elementValuesContainsKey(key);
           if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
             globalDisplacementJump.negate();
-          } 
+            if (!elementValuesContainsKey) {
+              Boolean obj = true;
+              ((GFemElement) e).setElementValues(key, obj);
+            }
+          } else {
+            if (elementValuesContainsKey) {
+              Boolean obj = false;
+              ((GFemElement) e).setElementValues(key, obj);
+            }
+          }
           ///////////////////////////////////////////////////////////////////////////////////////////////////
           
           IMatrix rotation = new IMatrix(3, 3);
           rotation.setRow(0, triangleNormalVector);
           rotation.setRow(2, triangleConormalVector);
           rotation.setRow(1, triangleTangentVector);
-         
-          //IVector localDisplacementJump = rotation.mul(globalDisplacementJump);
-          IVector localDisplacementJump = this.getNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw(globalDisplacementJump, triangleNormalVector);
           
+          IVector localDisplacementJump;
           CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
+          if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
+            localDisplacementJump = rotation.mul(globalDisplacementJump);
+          } else {
+            localDisplacementJump = this.getNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw(globalDisplacementJump, triangleNormalVector);;
+          }
+         
           IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
           IMatrix cLocal;
           if (this.useSecantTangentConstitutiveModel) {
@@ -275,11 +290,9 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
           stiffnessMatrix.setScale(weight2D * integrationFactor);
           finalStiffnessMatrix.add(stiffnessMatrix);
-          //finalStiffnessMatrix.sub(stiffnessMatrix);
         } 
       }
     }
-
     return (finalStiffnessMatrix);
   }
 
@@ -358,8 +371,8 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       matrixT.transpose();
       internalForce.add(matrixT.mul(f));
     }
-    IVector cohesiveF = this.getCohesiveF(e);
-    internalForce.add(cohesiveF);
+    //IVector cohesiveF = this.getCohesiveF(e);
+    //internalForce.sub(cohesiveF);
     return internalForce;
   }
   
@@ -408,6 +421,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           /////////////////////////////////////////////////////////////
           if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
             globalDisplacementJump.negate();
+            //System.out.println(globalDisplacementJump.toString());
           } 
           sD.addDisplacementJumpList(globalDisplacementJump);
           sD.addIntegrationPointsList(representation.getCartesianCoords());
@@ -488,7 +502,6 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
           f.scale(weight2D * integrationFactor);
           internalForce.add(f);
-          //internalForce.sub(f);
         }
       }
       // ////////////////////////////////////////////////////////////////////////////////////////
@@ -769,7 +782,8 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
   public IMatrix getS(Element e) throws Exception {
     IMatrix sFinal = new IMatrix(1, e.getNumberOfDegreesOfFreedom());
     sFinal.setZero();
-    if (e.getElementValues().containsKey("CRACK_TIP_POINTS")) {
+    List<Point_3> crackTipPointsList = (List<Point_3>) e.getElementValues().get("CRACK_TIP_POINTS");
+    if (e.getElementValues().containsKey("CRACK_TIP_POINTS") && !crackTipPointsList.isEmpty()) {
       SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
       EnrichedShape3D shape = (EnrichedShape3D) e.getShape();
@@ -809,6 +823,19 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
         globalNormalVector = nearestVertex.getNormalVector();
       }
       
+      //////////////////////////////////////////////////////////////////////////////////////////////////
+      String key = "GLOBAL_DISPLACEMENT_JUMP_SIGNAL_HAS_BEEN_CHANGED";
+      boolean elementValuesContainsKey = ((GFemElement) e).elementValuesContainsKey(key);
+      if (elementValuesContainsKey) {
+        boolean globalDisplacementJumpSignalHasBeenChanged = (Boolean) ((GFemElement) e).getElementValues(key);
+        if (globalDisplacementJumpSignalHasBeenChanged) {
+          sD.setGlobalDisplacementJumpSignalHasBeenChanged(true);
+        } else {
+          sD.setGlobalDisplacementJumpSignalHasBeenChanged(false);
+        }
+      }
+      //////////////////////////////////////////////////////////////////////////////////////////////////
+      
       // transform the crack tip point in global coords to local coords of parent tetrahedron element
       IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
       double[] localPoint = ((Tetra4) e.getShape().getOriginalShape()).cartesianCoordsToNaturalCoords(gPoint, cartesianNodalCoordsMatrix);
@@ -819,9 +846,10 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       matrixM.setElement(0, 0, Math.pow(nx, 2.0));
       matrixM.setElement(1, 0, Math.pow(ny, 2.0));
       matrixM.setElement(2, 0, Math.pow(nz, 2.0));
-      matrixM.setElement(3, 0, 2.0 * ny * nz);
+      matrixM.setElement(3, 0, 2.0 * nx * ny);
       matrixM.setElement(4, 0, 2.0 * nx * nz);
-      matrixM.setElement(5, 0, 2.0 * nx * ny);
+      matrixM.setElement(5, 0, 2.0 * ny * nz);
+      
       
       IMatrix shapeFunction = shape.getShapeFunction(localPoint, e);
       //IMatrix shapeFunction = shape.getShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);
@@ -830,6 +858,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(localPoint, cartesianNodalCoordsMatrix);
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       //IMatrix matrixC = dg.mountC();
+      //IMatrix matrixC = dg.mountCs();
       IMatrix matrixC = dg.mountCs();
       
       IMatrix sCurrent = new IMatrix(matrixM.getNumCol(), matrixB.getNumCol());

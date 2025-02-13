@@ -484,6 +484,10 @@ public class SurfaceDiscontinuityByGfem {
   private IPoint3d polyEnrichRegionVertex2;
   
   private boolean applyAveragedAdvanceVector;
+  
+  private boolean firstCohesivePropagationIsOver;
+  
+  private boolean globalDisplacementJumpSignalHasBeenChanged;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -652,9 +656,9 @@ public class SurfaceDiscontinuityByGfem {
     this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
       cohesiveCrackIntegrationOrder = 3;
@@ -662,6 +666,7 @@ public class SurfaceDiscontinuityByGfem {
       //this.buildInitialCohesiveCrack();
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
+      this.globalDisplacementJumpSignalHasBeenChanged = false;
     }
     this.setThereWasCrackPropagation(false);
     this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
@@ -672,6 +677,7 @@ public class SurfaceDiscontinuityByGfem {
     this.crackAlmostSplitTheSolid = false;
     this.fixedCrackDirectionVector = fixedCrackDirectionVector;
     this.applyAveragedAdvanceVector = applyAveragedAdvanceVector;
+    this.firstCohesivePropagationIsOver = false;
   }
   
   /**
@@ -815,9 +821,9 @@ public class SurfaceDiscontinuityByGfem {
     this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
       cohesiveCrackIntegrationOrder = 3;
@@ -825,6 +831,7 @@ public class SurfaceDiscontinuityByGfem {
       //this.buildInitialCohesiveCrack();
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
+      this.globalDisplacementJumpSignalHasBeenChanged = false;
     }
     this.setThereWasCrackPropagation(false);
     this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
@@ -835,6 +842,7 @@ public class SurfaceDiscontinuityByGfem {
     this.crackAlmostSplitTheSolid = false;
     this.fixedCrackDirectionVector = fixedCrackDirectionVector;
     this.applyAveragedAdvanceVector = applyAveragedAdvanceVector;
+    this.firstCohesivePropagationIsOver = false;
   }
   
   /**
@@ -4930,12 +4938,16 @@ public class SurfaceDiscontinuityByGfem {
           //propagation = false;
           ////////////temporary test - end
           
-          if (this.isCohesiveCrack() /*&& !this.cohesivePropagationWasStarted*/) {
-            this.cohesivePropagationWasStarted = true;
-            //propagation = false;
+          if (this.isCohesiveCrack()) {
+            if (!this.cohesivePropagationWasStarted) {
+              this.cohesivePropagationWasStarted = true;
+            }
+            if (firstCohesivePropagationIsOver) {
+              propagation = false;
+            }
           }
           ////////////////
-          this.cohesivePropagationWasStarted = true;
+          //this.cohesivePropagationWasStarted = true;
           ////////////////
           System.out.println();
           System.out.println("Step: " + nStep + "  - crack propagation: " + countLoopPropagation);
@@ -7659,11 +7671,15 @@ public class SurfaceDiscontinuityByGfem {
   public boolean verifiesPropagationCriterion(double ft, double currentCrackFrontAdvance, boolean propagation) throws Exception {
     boolean result = false;
     if (this.isCohesiveCrack) {
-      //result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
-      result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
-      /*if (this.nStep >= 10) {
+      if (firstCohesivePropagationIsOver) {
         result = true;
-      } */
+      } else {
+      //result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
+        result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
+        if (this.cohesivePropagationWasStarted && result == false) {
+          firstCohesivePropagationIsOver = true;
+        } 
+      } 
       if (this.crackAlmostSplitTheSolid) {
         if (this.crackMustCompletelySplitTheSolid) {
           this.crackCompletelySplitTheSolid = true;
@@ -7672,10 +7688,6 @@ public class SurfaceDiscontinuityByGfem {
           result = false;
         }
       }
-      
-      /*if (this.cohesivePropagationWasStarted) {
-        result = true;
-      }*/
     } else {
       result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
       //result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
@@ -7876,7 +7888,7 @@ public class SurfaceDiscontinuityByGfem {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= 0.95 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
+    result = averagedSigma1 >= 0.98 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria > (0.9 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
@@ -10440,6 +10452,18 @@ public class SurfaceDiscontinuityByGfem {
       System.out.println("The averaged Advance vector was shifted in an attempt to fix the geometry issue");
       System.out.println();
     }
+  }
+
+  public boolean getCohesivePropagationWasStarted() {
+    return cohesivePropagationWasStarted;
+  }
+
+  public boolean getGlobalDisplacementJumpSignalHasBeenChanged() {
+    return globalDisplacementJumpSignalHasBeenChanged;
+  }
+
+  public void setGlobalDisplacementJumpSignalHasBeenChanged(boolean globalDisplacementJumpSignalHasBeenChanged) {
+    this.globalDisplacementJumpSignalHasBeenChanged = globalDisplacementJumpSignalHasBeenChanged;
   }
   
 }

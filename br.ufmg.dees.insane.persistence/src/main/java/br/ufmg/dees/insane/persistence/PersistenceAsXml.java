@@ -346,6 +346,10 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks2;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonWithZeroSIFCondition;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonWithZeroSIFCondition2;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonWithZeroSIFCondition2B;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonWithZeroSIFCondition3;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -1246,6 +1250,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new StandardNewtonRaphsonForCohesiveCracks();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
           step = new StandardNewtonRaphsonForCohesiveCracks2();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonWithZeroSIFCondition")) {
+          step = new StandardNewtonRaphsonWithZeroSIFCondition();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonWithZeroSIFCondition2")) {
+          step = new StandardNewtonRaphsonWithZeroSIFCondition2();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonWithZeroSIFCondition3")) {
+          step = new StandardNewtonRaphsonWithZeroSIFCondition3();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonWithZeroSIFCondition2B")) {
+          step = new StandardNewtonRaphsonWithZeroSIFCondition2B();
         } else {
           throw new Exception("Invalid Step Class");
         }

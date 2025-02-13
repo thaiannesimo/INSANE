@@ -135,6 +135,7 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     previous.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.ISCLOSED, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.HAVECHANGED, Integer.valueOf(0));
     previous.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.LOCAL_COHESIVE_FORCES, new IVector(3));
+    previous.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.COHESIVE_CRACK_DISPLACEMENTS, new IVector(3));
     cv.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.KAPPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.PROVIDED_KAPA, Double.valueOf(0));
@@ -146,6 +147,7 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     cv.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.ISCLOSED, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.HAVECHANGED, Integer.valueOf(0));
     cv.put(CohesiveCrackConstitutiveModel3D_Wells_Sluys.LOCAL_COHESIVE_FORCES, new IVector(3));
+    cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(false));
   }
   
   /**
@@ -165,17 +167,17 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
       cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(false));
       cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
       cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(true));
-      System.out.println("THE FUNCTION INDICATES A CLOSED CRACK");
+      //System.out.println("THE FUNCTION INDICATES A CLOSED CRACK");
     } else if (testHistoryKapa < 0) {
       cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(false));
       cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(true));
       cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
-      System.out.println("THE FUNCTION INDICATES UNLOADING");
+      //System.out.println("THE FUNCTION INDICATES UNLOADING");
     } else {
       cv.put(CohesiveCrackConstitutiveModel3D.ISLOADING, Boolean.valueOf(true));
       cv.put(CohesiveCrackConstitutiveModel3D.ISUNLOADING, Boolean.valueOf(false));
       cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
-      System.out.println("THE FUNCTION INDICATES LOADING");
+      //System.out.println("THE FUNCTION INDICATES LOADING");
       this.setKapa(providedKapa, cv);
     }
   }
@@ -345,7 +347,7 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
    * @return IMatrix C
    */
   public IMatrix mountC(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    //this.setLoadFunction(e, cv);
+    this.setLoadFunction(e, cv);
     //this.mountDualInternalVariableVector(e, am, mat, cv, cv);
     if ((Boolean) cv.get(CohesiveCrackConstitutiveModel3D_Wells_Sluys.ISLOADING)) {
       return this.mountCt(e, am, mat, cv);
@@ -367,6 +369,14 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
    * @return IMatrix Ct
    */
   public IMatrix mountCt(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    /*double u_n = e.getElement(0);
+    double providedKapa = u_n;
+    double previousKapa = this.getPreviousKapa(cv);
+    double function = providedKapa - previousKapa;
+    if (providedKapa >= 0 && function > 0) {
+      this.setKapa(providedKapa, cv);
+    } */
+    
     IMatrix t = new IMatrix(3, 3);
     t.setZero();
     double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
@@ -456,12 +466,10 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
 
     double providedKapa = u_n;
     double previousKapa = this.getPreviousKapa(cv);
-
     double function = providedKapa - previousKapa;
-
     if (providedKapa >= 0 && function > 0) {
       this.setKapa(providedKapa, cv);
-    }
+    } 
     
     t1 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
     t2 = dinit * Math.exp(hs * this.getKapa(cv)) * u_s;

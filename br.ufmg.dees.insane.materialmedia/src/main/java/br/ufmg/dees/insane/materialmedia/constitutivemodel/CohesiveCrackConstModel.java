@@ -148,7 +148,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
       hs = -1.0 * Math.log(dkappa1 / dinit);
     }
     double t11 = -1.0 * (Math.pow(ft, 2.0) / gf) * Math.exp(-1.0 * (ft / gf) * kappa);
-    double t12 = -1.0 * hs * dinit * Math.exp(hs * kappa) * us;
+    double t12 = 1.0 * hs * dinit * Math.exp(hs * kappa) * us;
     double t21 = 0;
     double t22 = dinit * Math.exp(hs * kappa);
     
@@ -248,7 +248,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
         if (providedKapa > wc && this.getIsTractionFree(cv) == false) {
           this.setKapa(wc, cv);
           cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(true));
-          //System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
+          System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
         } 
       }  
     }
