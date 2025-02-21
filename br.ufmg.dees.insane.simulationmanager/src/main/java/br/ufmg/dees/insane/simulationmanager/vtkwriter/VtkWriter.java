@@ -54,6 +54,7 @@ import vtk.vtkXMLMultiBlockDataWriter;
 import vtk.vtkUnstructuredGrid;
 import vtk.vtkUnstructuredGridWriter;
 import vtk.vtkXMLPolyDataWriter;
+import vtk.vtkUnsignedCharArray;
 
 /**
  * This class countains the vtk writer, used to write a vtk file, to be read in
@@ -554,6 +555,8 @@ public class VtkWriter {
       femPolyData.SetPolys(this.elementsList);
       this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
       this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
+      this.fillElementsToHomogenize(femPolyData, elementsList);
+      //this.fillElementsWithLoadingState(femPolyData, elementsList);
       vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
       writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");
@@ -562,6 +565,59 @@ public class VtkWriter {
     }
   }
 
+  /**
+   * This method writes the vtk file with the nodal variables.
+   * 
+   * @param nodesList The list of nodes, stored in INSANE model.
+   * @param elementsList The list of elements, stored in INSANE model
+   * @param analysisModel The analysis model.
+   * @param step The current step.
+   */
+  public void fillElementsToHomogenize(ArrayList<Node> nodesList, ArrayList<Element> elementsList, AnalysisModel analysisModel, String step) {
+    vtkPolyData femPolyData = new vtkPolyData();
+    femPolyData.SetPoints(this.nodesList);
+    femPolyData.SetPolys(this.elementsList);
+    this.fillElementsToHomogenize(femPolyData, elementsList);
+    vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+
+    writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");
+    writer.AddInputDataObject(femPolyData);
+    writer.Write();
+  }
+  
+  private void fillElementsToHomogenize(vtkPolyData femPolyData, ArrayList<Element> elementList) {
+    vtkUnsignedCharArray cellColors = new vtkUnsignedCharArray();
+    cellColors.SetName("HomogenizationCell"); // Defines the array number
+    cellColors.SetNumberOfComponents(1); // 1 component
+
+    for(int i = 0; i < elementList.size(); i++) {
+      Element e = elementList.get(i);
+      if(e.isHomogenizationFlag()) {
+        cellColors.InsertNextTuple1(1);
+      } else {
+        cellColors.InsertNextTuple1(0);
+      }
+    }
+    
+    // Associando o array de cores ao vtkPolyData.
+    femPolyData.GetCellData().SetScalars(cellColors);
+  }
+  
+  private void fillElementsWithLoadingState(vtkPolyData femPolyData, ArrayList<Element> elementList) {
+    vtkUnsignedCharArray cellColors = new vtkUnsignedCharArray();
+    cellColors.SetName("LoadingState"); // Defines the array number
+    cellColors.SetNumberOfComponents(1); // 1 component
+
+    for(int i = 0; i < elementList.size(); i++) {
+      Element e = elementList.get(i);
+      int ls = (int)e.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.LOADING_STATE);
+      cellColors.InsertNextTuple1(ls);
+    }
+    
+    // Associando o array de cores ao vtkPolyData.
+    femPolyData.GetCellData().AddArray(cellColors);
+  }
+  
   /**
    * Fills the integration points with the internal variables.
    * 

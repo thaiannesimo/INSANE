@@ -70,6 +70,9 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       //Select the sets' indexes and stores
       this.computeSetsIndexes(stageXFi.getVector());
 
+      if(inactiveSetIndex.isEmpty()&& i==0) {
+        callSimulationManagerPf();
+      }
       //if inactiveSetIndex.isEmpty() there is no values to calculate
       if (inactiveSetIndex.isEmpty()) {
         convResultFi = true;

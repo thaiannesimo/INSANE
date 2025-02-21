@@ -521,12 +521,23 @@ public class VtkWriter {
       aux.SetNumberOfTuples(nodesIndices.size());
       dualIntVariables.add(aux);
     }
-
+    
+    // Creating pf extrapolated results array
+    ArrayList<vtkDoubleArray> pfExtrapolated = new ArrayList<vtkDoubleArray>();
+    String[] pfExtrapolatedLabel = {"pfHomg"};
+    for (int i = 0; i < pfExtrapolatedLabel.length; i++) {
+      vtkDoubleArray aux = new vtkDoubleArray();
+      aux.SetName(pfExtrapolatedLabel[i]);
+      aux.SetNumberOfTuples(nodesIndices.size());
+      pfExtrapolated.add(aux);
+    }
     // Counter to make nodal average
     int[] counter = new int[nodesIndices.size()];
 
     IMatrix intVar = new IMatrix(nodesIndices.size(), intVariables.size());
     IMatrix dualIntVar = new IMatrix(nodesIndices.size(), dualIntVariables.size());
+    IMatrix pfHomg = new IMatrix(nodesIndices.size(),pfExtrapolated.size());
+    //IMatrix gradPhi = new IMatrix(nodesIndices.size(),2);
 
     // Calculating the extrapolated values
     for (Element element : elementList) {
@@ -535,9 +546,19 @@ public class VtkWriter {
                                                                              // to
                                                                              // Internal
                                                                              // Variable
+      
       int nCols = element.getDegenerations().size(); // Associated to Incidence
+      
+      //IMatrix auxNablaPhi = element.getExtrapolatedValuesNablaPhi("PHI_X","PHI_Y", 2, nCols, false, 0.0, 0.0);
+      
+
+
+      
+      
       IMatrix auxIntVar = element.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
       IMatrix auxDualIntVar = element.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+      IMatrix auxPfHomg = element.getExtrapolatedPfValues("PHI", 1, nCols, false, 0.0, 0.0);
+      
       ArrayList<ElementNode> incidence = element.getIncidence();
       for (int i = 0; i < incidence.size(); i++) {
         ElementNode node = incidence.get(i);
@@ -548,6 +569,10 @@ public class VtkWriter {
           intVar.setElement(intPointIndex, j, intVar.getElement(intPointIndex, j) + auxIntVar.getElement(j, i));
           dualIntVar.setElement(intPointIndex, j, dualIntVar.getElement(intPointIndex, j) + auxDualIntVar.getElement(j, i));
         }
+        pfHomg.setElement(intPointIndex, 0, pfHomg.getElement(intPointIndex, 0)+auxPfHomg.getElement(0, i));
+//        for (int n = 0; n < 2; n++) {
+//          gradPhi.setElement(intPointIndex, n, gradPhi.getElement(intPointIndex, n) + auxNablaPhi.getElement(n, i));
+//        }
       }
     }
 
@@ -557,6 +582,10 @@ public class VtkWriter {
         intVar.setElement(i, j, intVar.getElement(i, j) / counter[i]);
         dualIntVar.setElement(i, j, dualIntVar.getElement(i, j) / counter[i]);
       }
+      pfHomg.setElement(i, 0, pfHomg.getElement(i, 0)/counter[i]);
+//      for (int n = 0; n < 2; n++) {
+//        gradPhi.setElement(i, n, gradPhi.getElement(i, n)/ counter[i]);
+//      }
     }
 
     // Setting internal variable and dual internal variable in vtk double array
@@ -566,12 +595,38 @@ public class VtkWriter {
         dualIntVariables.get(j).SetValue(i, dualIntVar.getElement(i, j));
       }
     }
+    for (int i = 0; i < pfHomg.getNumRow(); i++) {
+      for (int j = 0; j < pfHomg.getNumCol(); j++) {
+        pfExtrapolated.get(j).SetValue(i, pfHomg.getElement(i, j));
+      }
+    }
+    
 
     // Setting internal variables and dual internal variables in vtk poly data
     for (int i = 0; i < intVariables.size(); i++) {
       femPolyData.GetPointData().AddArray(intVariables.get(i));
       femPolyData.GetPointData().AddArray(dualIntVariables.get(i));
     }
+    
+    femPolyData.GetPointData().AddArray(pfExtrapolated.get(0));
+    
+//  vtkDoubleArray nablaPhi = new vtkDoubleArray();
+//  nablaPhi.SetNumberOfComponents(3);
+//  nablaPhi.SetName("nablaPhi");
+//  nablaPhi.SetNumberOfTuples(nodesList.GetNumberOfPoints());
+//  
+//    for (Element element : elementList) {
+//      ArrayList<ElementNode> incidence = element.getIncidence();
+//      for (int i = 0; i < incidence.size(); i++) {
+//        ElementNode node = incidence.get(i);
+//        int intPointIndex = this.nodesIndices.get(node.getLabel());
+//        double phi_x = gradPhi.getElement(intPointIndex, 0);
+//        double phi_y = gradPhi.getElement(intPointIndex, 1);
+//        nablaPhi.SetTuple3(intPointIndex, phi_x, phi_y, 0);
+//      }
+//    }
+//
+//  femPolyData.GetPointData().AddArray(nablaPhi);
 
   }
 

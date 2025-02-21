@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -118,6 +119,9 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double totalVolume = 0.0;
     
     for(Element e : model.getElementsList()) {
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
       totalVolume += e.getVolume();
       Shape shape = e.getShape();
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -168,6 +172,9 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double totalVolume = 0.0;
     
     for(Element e : model.getElementsList()) {
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
       totalVolume += e.getVolume();
       Shape shape = e.getShape();
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -216,6 +223,9 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double totalVolume = 0.0;
     
     for(Element e : model.getElementsList()) {
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
       totalVolume += e.getVolume();
       Shape shape = e.getShape();
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -252,6 +262,9 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double integrating = 0.0;
     double totalVolume = 0.0;
     for(Element e : model.getElementsList()) {
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
       totalVolume += e.getVolume();
       Shape shape = e.getShape();
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -372,15 +385,23 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     IMatrix l = getPfReducedLMatrix(microModel, solution);
     IMatrix k = ((PhaseFieldFemAssembler)solution.getAssembler()).getPfIncrementalCuu();
     
-    k = new IMatrix(k);
-    k = k.inverseJama();
+//    k = new IMatrix(k);
+//    k = k.inverseJama();
+//    
+//    IMatrix ans = new IMatrix(l);
+//    ans.transpose();
+//    ans.mul(k);
+//    ans.mul(l);
+//    ans.scale(1.0 / getVolume(microModel));
+//    return ans;
     
-    IMatrix ans = new IMatrix(l);
-    ans.transpose();
-    ans.mul(k);
-    ans.mul(l);
-    ans.scale(1.0 / getVolume(microModel));
-    return ans;
+    IMatrix d = getD(k, l);
+    
+    IMatrix fluctuation = l.transpose3();
+    fluctuation.mul(d);
+    fluctuation.scale(1/getVolume(microModel));
+    
+    return fluctuation;
   }
   
   public IMatrix getPfReducedLMatrix(Model microModel, Solution solution) throws Exception {
@@ -417,9 +438,12 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    */
   public IMatrix getHomogenizedConstitutiveMatrix(Model microModel, Solution solution) throws Exception  {
     
-    IMatrix F = getStiffnessMatrixFluctuation(microModel, solution);
+//    IMatrix F = getStiffnessMatrixFluctuation(microModel, solution);
+//    IMatrix C = getTaylorHomogenizedConstitutiveMatrix(microModel);
+//    return C.add2(F);
+    
     IMatrix C = getTaylorHomogenizedConstitutiveMatrix(microModel);
-    return C.add2(F);
+    return C;
   
   }
   
@@ -499,6 +523,11 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double totalVolume = 0.0;
     
     for(Element e : microModel.getElementsList()) {
+      
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
+      
       totalVolume += e.getVolume();
       Shape shape = e.getShape();
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -566,6 +595,11 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double totalVolume = 0.0;
     
     for(Element e : microModel.getElementsList()) {
+      
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
+      
       totalVolume += e.getVolume();
       Shape shape = e.getShape();
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -755,4 +789,99 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     return ComputationalGeometry.getPolygonCentroid(polygon);
   }
 
+  public static boolean hasPfBiggerThan(Element e, double value) {
+    for(Degeneration dg : e.getDegenerations()) {
+      double phi = (double)dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+      if(phi > value) {
+        return true;
+      }
+    }
+    return false;
+  }
+  
+  public static boolean isYEqualsToYmax(Element e) {
+    for(Degeneration dg : e.getDegenerations()) {
+      double y = (double)dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y);
+      double yMax = (double)dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+      if(Math.abs(y - yMax) < 0.0000000001) {
+        return true;
+      }
+    }
+    return false;
+  }
+  
+  public static boolean willHomogenize(Element e, double average) {
+    for(Degeneration dg : e.getDegenerations()) {
+      double yp = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.YP);
+      double shao = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.SHAO);
+      double phi = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+      
+      dg.getRepresentation().getConstitutiveVariables().put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, average);
+      
+      if(yp > 0 || shao > 0.3 * average || phi > 0.2) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  
+  public static void setModelForHomogenization(Model model) {
+//    Descomentar essas linhas e comentar as demais caso não queira homogeneização seletiva
+//    for(Element e : model.getElementsList()) {
+//      e.setHomogenizationFlag(true);
+//    }
+    double average = getAverageRVEScalar(model, PhaseFieldStaggeredConstitutiveModel.SHAO);
+    int count_elements = 0;
+    for(Element e : model.getElementsList()) {
+      if(willHomogenize(e, average)) {
+        e.setHomogenizationFlag(true);
+        count_elements = count_elements + 1;
+      } else {
+        e.setHomogenizationFlag(false);
+      }
+    }
+    if (count_elements < model.getNumberOfElements()*0.1) {
+      for(Element e : model.getElementsList()) {
+        e.setHomogenizationFlag(true);
+      }
+    }
+  }
+  
+  /**
+   * Homogenize RVE information, saved in constitutive variables.
+   * @param model The model to be homogenized
+   * @param key The key of the value, in constitutive variables
+   * @return The homogenized scalar.
+   */
+  public static double getAverageRVEScalar(Model model, String key) {
+    double integrating = 0.0;
+    double totalVolume = 0.0;
+    for(Element e : model.getElementsList()) {
+      totalVolume += e.getVolume();
+      Shape shape = e.getShape();
+      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+      while(iterator.hasNext()) {
+        Degeneration dg = iterator.next();
+        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        double cv = (double) dg.getRepresentation().getConstitutiveVariables(key);
+        
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+        double weight = dg.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        cv = cv * weight * jac * intFactor * coeff;
+        
+        integrating += cv;
+      }
+    }
+    return integrating / totalVolume;
+  }
+  
 }

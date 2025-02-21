@@ -215,6 +215,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   
   /** Tag that indicates whether any dgn of this element had changed or not. */
   private boolean hasChangedDegeneration = false; // RandomParticleDistributionModel
+  private boolean homogenizationFlag;
 
 
   /**
@@ -1157,6 +1158,39 @@ public abstract class Element implements Serializable, Comparable<Element> {
     return values;
   }
   
+  public IMatrix getExtrapolatedPfValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+    ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+    IMatrix allValues = new IMatrix(nRow, nCols);
+    for (int i = 0; i < nCols; i++) {
+      Degeneration dg = (this.getDegenerations().get(i));
+      coords.add(dg.getRepresentation().getNaturalcoords());
+      Double iv = (double) dg.getRepresentation().getConstitutiveVariables().get(key);
+      allValues.setElement(0, i, iv);
+    }
+
+    IMatrix values = new IMatrix(nRow, this.incidence.size());
+    for (int i = 0; i < allValues.getNumRow(); i++) {
+      ArrayList<Double> a = allValues.getRow(i);
+      IVector extrapolated = extrapolatesToNodes(coords, a);
+      if (isNormalized) {
+        double[] normalizing = new double[extrapolated.getSize()];
+        for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+          double value = extrapolated.getElement(cont);
+          if (value > supValue) {
+            value = supValue;
+          }
+          if (value < infValue) {
+            value = infValue;
+          }
+          normalizing[cont] = value;
+        }
+        extrapolated = new IVector(normalizing);
+      }
+      values.setRow(i, extrapolated);
+    }
+
+    return values;
+  }
   /**
    * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all
    * Extrapolated Internal Variables at each node in one column of output matrix.
@@ -2213,5 +2247,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
     return volume;
   }
+  
+  public void setHomogenizationFlag(boolean homogenizationFlag) {
+    this.homogenizationFlag = homogenizationFlag;
+  }
+  
+  public boolean isHomogenizationFlag() {
+    return homogenizationFlag;
+  }
+  
 
 }

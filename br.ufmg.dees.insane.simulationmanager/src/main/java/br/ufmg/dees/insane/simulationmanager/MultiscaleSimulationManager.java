@@ -94,9 +94,16 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         Model model = dataManager.getModel(key);
         this.setuper.setUpAssembler(model, this.getSolution(key));
         ((MultiscaleDataManager) this.dataManager).setMicroscaleAssembler(key,this.getSolution(key).getAssembler());
+        initHomogenizationFlag(model);
         initHomogenizedVariables(dg, model,this.getSolution(key));
         initNodeKeys(model);
       }
+    }
+  }
+  
+  private void initHomogenizationFlag(Model microModel) {
+    for(Element e : microModel.getElementsList()) {
+      e.setHomogenizationFlag(true);
     }
   }
   
@@ -140,7 +147,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
         IPoint3d center = dm.getModelCenter(dg.getLabel());
-        //Reset (conferir, acho que deve voltar para último ponto de equilíbrio) 
+        //Reset
         stp.resetDpToDefaultValues(microModel);
         for(Node node : boundary) {
           // Displacement
@@ -169,7 +176,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
         IPoint3d center = dm.getModelCenter(dg.getLabel());
 
-        //Reset (conferir, acho que deve voltar para último ponto de equilíbrio)
+        //Reset
         //stp.resetToDefaultValues(microModel); 
         stp.resetPfToDefaultValues(microModel);
         
@@ -438,6 +445,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       setLastEquilibriumPfValues();
       setLastEquilibriumDpValues();
       updateMicroscaleModels();
+      setModelsForHomogenization();
       generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
       generateMicroModelsOutputFile(((StaticEquilibriumPath)o).getCurrentStep());
     }
@@ -499,6 +507,16 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           DoublePointValues dpv =  (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE);
           node.setNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE, new DoublePointValues(dpv));
         }
+      } 
+    }
+  }
+  
+  private void setModelsForHomogenization() {
+    Model macro = this.getDataManager().getModel();
+    for(Element e : macro.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
+        SinglePhysicsMultiscaleSetuper.setModelForHomogenization(micro);
       } 
     }
   }
@@ -854,7 +872,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
 
           } else if (dg.getRepresentation().getCm() instanceof PhaseFieldStaggeredConstitutiveModel) {
             // The constitutive variables labels
-            String[] cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI };
+            String[] cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, PhaseFieldStaggeredConstitutiveModel.SHAO, PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, PhaseFieldStaggeredConstitutiveModel.YP };
             // Setting the field "Constitutive variables labels"
             constVarLabels = "";
             for (int i = 0; i < cvLabels.length; i++) {
@@ -901,14 +919,20 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
    */
   public void initVtkWriter(Model microModel) {
     VtkWriter vtkWriter = new VtkWriter();
+    VtkWriter vtkWriterHe = new VtkWriter();
     
     String csvPath = getModelPath(microModel.getLabel());
     vtkWriter = new VtkWriter(csvPath, "vtk-files");
+    vtkWriterHe = new VtkWriter(csvPath, "vtk-files-he");
     
     vtkWriter.SetNodesList(microModel.getNodesList());
     vtkWriter.setFiniteElementsList(microModel.getElementsList());
     
+    vtkWriterHe.SetNodesList(microModel.getNodesList());
+    vtkWriterHe.setFiniteElementsList(microModel.getElementsList());
+    
     vtkWriters.put(microModel.getLabel(), vtkWriter);
+    vtkWriters.put(microModel.getLabel() + "-he", vtkWriter);
   }
   
   /**
@@ -924,6 +948,36 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     
     VtkWriter vtkWriter = vtkWriters.get(microModel.getLabel());
     vtkWriter.fillFemNodalResults(nodesList, elementsList, am, step);
+  }
+  
+  private void writeVtkHeFiles(String dispPf) {
+    Model macro = this.getDataManager().getModel();
+    for(Element e : macro.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
+        writeVtkHeFiles(micro, dispPf);
+      } 
+    }
+  }
+  
+  /**
+  * Write a vtk file-he.
+   * @throws Exception 
+  */
+  private void writeVtkHeFiles(Model microModel, String dispPf) {
+    StaticEquilibriumPath s = (StaticEquilibriumPath) this.getSolution();
+    PhaseFieldStandardNewtonRaphsonStaggeredSolver step = (PhaseFieldStandardNewtonRaphsonStaggeredSolver) s.getStep();
+    
+    String stepString = String.valueOf(step.getLabel());
+    String iteration = String.valueOf(step.getCurrentGlobalIteration());
+    String fileName =  dispPf + "-" + stepString + "-" + iteration; 
+    
+    ArrayList<Node> nodesList = microModel.getNodesList();
+    ArrayList<Element> elementsList = microModel.getElementsList();
+    AnalysisModel am = microModel.getGlobalAnalysisModel();
+    
+    VtkWriter vtkWriter = vtkWriters.get(microModel.getLabel() + "-he");
+    vtkWriter.fillElementsToHomogenize(nodesList, elementsList, am, fileName);
   }
   
   //Região de testes - FIM

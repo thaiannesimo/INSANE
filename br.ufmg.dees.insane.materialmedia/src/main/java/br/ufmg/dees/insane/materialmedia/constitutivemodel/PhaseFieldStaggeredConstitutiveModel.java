@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -33,6 +34,14 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   public static final String STRESS = "STRESS";
   public static final String DW_DPHI = "DW_DPHI";
   public static final String DW_DNABLAPHI = "DW_DNABLAPHI";
+  public static final String KAPPA = "KAPPA";
+  public static final String KAPPA_0 = "KAPPA_0";
+  public static final String CRACK_DRIVING_FORCE = "CRACK_DRIVING_FORCE";
+  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
+  public static final String LOADING_STATE = "LOADING_STATE";
+  public static final String SHAO = "SHAO";
+  public static final String AVERAGE_SHAO = "AVERAGE_SHAO";
+  public static final String YP = "YP";
   
   public static boolean historicSolver;
     
@@ -93,6 +102,15 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, dwdphi);
     cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, dwdnablaphi);
+    
+    double shao = (1 - phi) * (1 - phi) * y;
+    cv.put(PhaseFieldStaggeredConstitutiveModel.SHAO, shao);
+    
+    double yprev = (double)previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    double ycur = (double)cv.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    double yp = ycur - yprev;
+    cv.put(PhaseFieldStaggeredConstitutiveModel.YP, yp);
+
   }
   
   /**
@@ -123,9 +141,12 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
-    
+    previous.put(PhaseFieldStaggeredConstitutiveModel.SHAO, 0.0);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, 0.0);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.YP, 1.0);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
+
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, 0.0);
@@ -134,6 +155,10 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.SHAO, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.YP, 1.0);
+
   }
   
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
@@ -143,10 +168,10 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_X));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y));
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.SHAO, cv.get(PhaseFieldStaggeredConstitutiveModel.SHAO));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, cv.get(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.YP, cv.get(PhaseFieldStaggeredConstitutiveModel.YP));
+
   }
-  
-  
-  
-  
   
 }
