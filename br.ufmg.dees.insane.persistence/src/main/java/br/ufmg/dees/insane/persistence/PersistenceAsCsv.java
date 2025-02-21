@@ -34,6 +34,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -138,6 +140,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
         //Setting the header of the file
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
+        header += "time" + this.COMMA_DELIMITER;
         header += "iterations" + this.COMMA_DELIMITER;
         if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
           header += "pf-iterations" + this.COMMA_DELIMITER;
@@ -171,6 +174,10 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
       int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
       
+      LocalDateTime now = LocalDateTime.now();
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
+      String time = now.format(formatter);
+      
       int iteration = 1;
       int pfIteration = 1;
       int dpIteration = 1;
@@ -192,6 +199,9 @@ public class PersistenceAsCsv extends PersistenceAsXml {
           getCurrentError();
       
       fileWriter.append(String.valueOf(step));
+      fileWriter.append(this.COMMA_DELIMITER);
+      
+      fileWriter.append(String.valueOf(time));
       fileWriter.append(this.COMMA_DELIMITER);
 
       fileWriter.append(String.valueOf(iteration));
