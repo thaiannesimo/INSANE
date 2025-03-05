@@ -350,6 +350,29 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   }
   
   /**
+   * Returns the boundary nodes of the model.
+   * @param model The model.
+   * @return Array list with the boundary nodes.
+   */
+  public static ArrayList<Node> getSelectiveHomogenizationBoundaryNodes(Model model) {
+    BoundaryGetter bg = new BoundaryGetter();
+    for(Element e : model.getElementsList()) {
+      
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
+      
+      ArrayList<ElementLine> lines = e.getShape().getLines(e.getIncidence());
+      for(ElementLine line : lines) {
+        var startNode = line.getNodes().get(0).getNode();
+        var endNode = line.getNodes().get(1).getNode();
+        bg.insertEdge(startNode, endNode);
+      }
+    }
+    return bg.getBoundaryNodes();
+  }
+  
+  /**
    * Returns the homogenized phase-field microscale constitutive matrix.
    * 
    * See Schröder, J. (2014). A numerical two-scale homogenization scheme: the FE2-method.
@@ -770,6 +793,32 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     double yCentroid = 0.0;
     
     for (Element e : model.getElementsList()) {
+      IPoint3d elementCentroid = get2DElementCentroid(e);
+      Double elementVolume = e.getVolume();
+      
+      xCentroid = xCentroid + elementCentroid.getX() * elementVolume;
+      yCentroid = yCentroid + elementCentroid.getY() * elementVolume;
+      
+      totalVolume = totalVolume + elementVolume;
+    }
+    
+    IPoint3d point = new IPoint3d(xCentroid/totalVolume, yCentroid/totalVolume);
+    return point;
+    
+  }
+  
+  public static IPoint3d getSelectiveHomogenizationModelCenter(Model model) {
+    
+    double totalVolume = 0.0;
+    double xCentroid = 0.0;
+    double yCentroid = 0.0;
+    
+    for (Element e : model.getElementsList()) {
+      
+      if(!e.isHomogenizationFlag()) {
+        continue;
+      }
+      
       IPoint3d elementCentroid = get2DElementCentroid(e);
       Double elementVolume = e.getVolume();
       

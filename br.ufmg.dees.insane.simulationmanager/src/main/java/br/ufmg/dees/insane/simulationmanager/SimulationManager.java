@@ -139,6 +139,9 @@ public abstract class SimulationManager extends Observable implements Observer {
     }
     if (s.equals(MultiscaleSimulationManager.class.getSimpleName())) {
       return new MultiscaleSimulationManager();
+    }
+    if (s.equals(MultiscaleSimulationManagerOnlyMicroPF.class.getSimpleName())) {
+        return new MultiscaleSimulationManagerOnlyMicroPF();
 //    }
 //    if (s.equals(TimeDepThermoMecSimManager.class.getSimpleName())) {    
 //      return new TimeDepThermoMecSimManager();    

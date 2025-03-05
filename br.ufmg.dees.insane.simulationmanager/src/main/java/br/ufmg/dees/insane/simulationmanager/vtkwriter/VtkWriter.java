@@ -555,6 +555,7 @@ public class VtkWriter {
       femPolyData.SetPolys(this.elementsList);
       this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
       this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
+      this.fillHomogenizationContour(femPolyData, nodesList, analysisModel);
       this.fillElementsToHomogenize(femPolyData, elementsList);
       //this.fillElementsWithLoadingState(femPolyData, elementsList);
       vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
@@ -592,7 +593,10 @@ public class VtkWriter {
 
     for(int i = 0; i < elementList.size(); i++) {
       Element e = elementList.get(i);
-      if(e.isHomogenizationFlag()) {
+      var centroDeMassa = e.getElementValues().containsKey("CentroDeMassa");
+      if(centroDeMassa) {
+        cellColors.InsertNextTuple1(2);
+      } else if(e.isHomogenizationFlag()) {
         cellColors.InsertNextTuple1(1);
       } else {
         cellColors.InsertNextTuple1(0);
@@ -601,6 +605,26 @@ public class VtkWriter {
     
     // Associando o array de cores ao vtkPolyData.
     femPolyData.GetCellData().SetScalars(cellColors);
+  }
+  
+  private void fillHomogenizationContour(vtkPointSet femPolyData, ArrayList<Node> nodesList, AnalysisModel analysisModel) {
+    vtkDoubleArray otherFieldVariable = new vtkDoubleArray();
+    otherFieldVariable.SetNumberOfTuples(nodesList.size());
+    otherFieldVariable.SetName("Contorno");
+
+    for (Node node : nodesList) {
+      
+      var variableValue = 0;
+      if(node.getNodeValues().containsKey("Contorno")) {
+        variableValue = 1;
+      }
+      
+      int nodeIndex = this.nodesIndices.get(node.getLabel());
+      otherFieldVariable.SetValue(nodeIndex, variableValue);
+      
+    }
+
+    femPolyData.GetPointData().AddArray(otherFieldVariable);
   }
   
   private void fillElementsWithLoadingState(vtkPolyData femPolyData, ArrayList<Element> elementList) {

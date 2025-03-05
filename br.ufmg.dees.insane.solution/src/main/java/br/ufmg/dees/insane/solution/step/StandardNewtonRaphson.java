@@ -182,6 +182,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       if (!convResult) {
         currentIteration++;
       } else {
+        this.hasChanged();
+        this.setChanged();
+        this.notifyObservers("StepConverged");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         currentIteration = 1;
@@ -195,8 +198,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
    * @throws Exception
    */
   public void residue() throws Exception {
+    callSimulationManager();
     this.f = assembler.getFp();
     q.sub(r, this.f);
+  }
+  
+  protected void callSimulationManager() {
+    //RVE analysis for multiscale models
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers("DisplacementResidue");
   }
 
   /**

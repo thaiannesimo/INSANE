@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
@@ -466,7 +467,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
   }
   
-  private void updateMicroscaleModels() {
+  protected void updateMicroscaleModels() {
     MultiscaleDataManager dm = this.getDataManager();
     Model model = dm.getModel();
     for(Element e : model.getElementsList()) {
@@ -485,7 +486,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     
   }
   
-  private void setLastEquilibriumPfValues() {
+  protected void setLastEquilibriumPfValues() {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
@@ -498,7 +499,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
   }
   
-  private void setLastEquilibriumDpValues() {
+  protected void setLastEquilibriumDpValues() {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
@@ -511,7 +512,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
   }
   
-  private void setModelsForHomogenization() {
+  protected void setModelsForHomogenization() {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
@@ -522,7 +523,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   }
   
   // Região de testes - INICIO
-  private void generateMicroModelsOutputFile(int step) {
+  protected void generateMicroModelsOutputFile(int step) {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
@@ -942,6 +943,26 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   private void writeVtkFiles(Model microModel) {
     String step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
     
+    for(var node : microModel.getNodesList()) {
+      node.getNodeValues().remove("Contorno");
+    }
+    
+    var center = SinglePhysicsMultiscaleSetuper.getSelectiveHomogenizationModelCenter(microModel);
+    
+    for(var elm : microModel.getElementsList()) {
+      var polygon = elm.getVertices2();
+      if(ComputationalGeometry.isPointInPolygon(polygon, center)) {
+        elm.getElementValues().put("CentroDeMassa", true);
+      } else {
+        elm.getElementValues().remove("CentroDeMassa");
+      }
+    }
+    
+    var nodes = SinglePhysicsMultiscaleSetuper.getSelectiveHomogenizationBoundaryNodes(microModel);
+    for(var node : nodes) {
+      node.getNodeValues().put("Contorno", true);
+    }
+        
     ArrayList<Node> nodesList = microModel.getNodesList();
     ArrayList<Element> elementsList = microModel.getElementsList();
     AnalysisModel am = microModel.getGlobalAnalysisModel();
