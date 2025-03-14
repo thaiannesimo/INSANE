@@ -138,18 +138,20 @@ public class VtkWriter {
 
     this.vtkPath = path + File.separator + "vtk-files";
     File vtkDirectory = new File(vtkPath);
-    if (vtkDirectory.mkdir()) {
+    if(!vtkDirectory.exists()) {
+      vtkDirectory.mkdirs();
     }
-    ;
+    
     this.rootName = rootName;
     File vtkFieldVarDirectory = new File(vtkPath + File.separator + "field-variables");
-    if (vtkFieldVarDirectory.mkdir()) {
+    if(!vtkFieldVarDirectory.exists()) {
+      vtkFieldVarDirectory.mkdirs();
     }
-    ;
+    
     File vtkIntVarDirectory = new File(vtkPath + File.separator + "internal-variables");
-    if (vtkIntVarDirectory.mkdir()) {
+    if(!vtkIntVarDirectory.exists()) {
+      vtkIntVarDirectory.mkdirs();
     }
-    ;
   }
 
   /**

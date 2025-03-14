@@ -226,8 +226,8 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
       updateMicroscaleModels();
       setModelsForHomogenization();
 
-      generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
-      generateMicroModelsOutputFile(((StaticEquilibriumPath)o).getCurrentStep());
+      generateMacroModelOutput();
+      generateMicroModelOutput();
     }
     else if(o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();

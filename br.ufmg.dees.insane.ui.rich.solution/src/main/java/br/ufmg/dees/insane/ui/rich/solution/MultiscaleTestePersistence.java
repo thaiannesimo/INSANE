@@ -24,8 +24,8 @@ public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
 
-  static final String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\RVEBharali_esp1Pffalse.xml", "C:\\temp\\RVEBharali_esp2Pffalse.xml" };
-  static final String MACROSCALE_PATH = "C:\\temp\\MacroBharaliTaylorHomSeletShaoSemPFMacro.xml";
+  static final String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\Micro9BCSTol.xml" };
+  static final String MACROSCALE_PATH = "C:\\temp\\MacroBCSTolmasterdof.xml";
 
   public static void main(String[] args) throws Exception {
 
@@ -37,7 +37,7 @@ public class MultiscaleTestePersistence {
     File file = new File(MACROSCALE_PATH);
 
     p.setPath(file.getParentFile().getAbsolutePath());
-    p.setFileName(file.getName());
+    p.setFileName(file.getName().replace(".xml", ""));
 
     try {
 
