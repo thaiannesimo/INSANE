@@ -201,9 +201,10 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
           IVector stress = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.STRESS);
 
           double phiHom = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.PHI);
-          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI, phiHom);
-          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOM, phiHom);
+          double currentPhi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
+          phiHom = Math.max(phiHom, currentPhi);
           
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI, phiHom);          
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, stress);
 

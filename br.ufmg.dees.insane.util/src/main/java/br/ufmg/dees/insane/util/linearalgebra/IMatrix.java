@@ -34,7 +34,9 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Map;
 import jeigen.DenseMatrix;
 
@@ -1830,15 +1832,15 @@ public class IMatrix implements Serializable, Cloneable {
 
   @Override
   public String toString() {
-    DecimalFormat exp = new DecimalFormat("0.000000E00");
+    DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
+    DecimalFormat exp = new DecimalFormat("0.000000E00", symbols);
     // DecimalFormat exp = new DecimalFormat("0");
     String result = "";
-    result += "\n";
     for (int i = 0; i < numRow; i++) {
       for (int j = 0; j < numCol; j++) {
         result += "  " + exp.format(matrix[i][j]);
       }
-      result += "\n";
+      result += "    ";
     }
     return result;
   }

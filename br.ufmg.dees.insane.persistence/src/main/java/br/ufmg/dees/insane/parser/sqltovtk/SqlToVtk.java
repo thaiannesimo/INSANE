@@ -62,18 +62,22 @@ public class SqlToVtk {
     System.out.println("Reading nodes");
     List<NodeDb> nodes = HibernateUtil.GetAllItems(session, NodeDb.class);
     vtk.SetNodesListFromDb(nodes);
+    session.clear();
 
     System.out.println("Reading elements");
     List<ElementDb> elements = HibernateUtil.GetAllItems(session, ElementDb.class);
     vtk.setFiniteElementsListFromDb(elements);
+    session.clear();
 
     System.out.println("Reading element nodes");
     Table elementNodes = GetElementNodesTable(session);
+    session.clear();
     
     List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
     for (StepDb step : steps) {
       System.out.println("Filling step " + step.getId());
       HashMap<String, Object> results = GetDatabaseResults(session, step, list);
+      session.clear();
       vtk.fillFemNodalResultsFromDb(results, step.getId(), elementNodes, nodes);
     }
     long endTime = System.currentTimeMillis();

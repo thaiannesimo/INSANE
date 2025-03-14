@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.persistence.sqlentity;
 
+import java.util.Date;
 import java.util.Set;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -9,6 +9,8 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 
 /**
  * Represents a Step in Database Persistence
@@ -36,6 +38,10 @@ public class StepDb {
   @Column(name="load_factor")
   private double loadFactor;
   
+  @Column(name="date_time")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date dateTime;
+
   @OneToMany
   @JoinColumn(name = "step_id")
   private Set<NodeResult2DDb> results;
@@ -56,5 +62,11 @@ public class StepDb {
     this.loadFactor = loadFactor;
   }
   
-  
+  public Date getDateTime() {
+    return dateTime;
+  }
+
+  public void setDateTime(Date dateTime) {
+    this.dateTime = dateTime;
+  }
 }

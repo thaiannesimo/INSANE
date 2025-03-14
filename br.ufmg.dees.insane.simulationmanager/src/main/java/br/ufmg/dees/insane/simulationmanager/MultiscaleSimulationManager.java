@@ -394,7 +394,6 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           cv.put(PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM, gama.norm());
           cv.put(PhaseFieldMacroscaleConstitutiveModel.Q_NORM, q.norm());
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM, dwdnablaphi.norm());
-          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOM, phiHom);
         }
       }
     } catch (Exception e) {
@@ -430,7 +429,6 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           cv.put(PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM, gama.norm());
           cv.put(PhaseFieldMacroscaleConstitutiveModel.Q_NORM, q.norm());
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM, dwdnablaphi.norm());
-          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOM, phiHom);
 
         }
       }
