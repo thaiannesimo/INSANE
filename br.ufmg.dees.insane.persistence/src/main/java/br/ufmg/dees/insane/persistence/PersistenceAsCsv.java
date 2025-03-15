@@ -883,8 +883,11 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         }
 
         header += "Constitutive variables labels" + this.COMMA_DELIMITER;
-        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
-
+        
+        header += "Constitutive variables values" + this.COMMA_DELIMITER;
+        header += "Y" + this.COMMA_DELIMITER;
+        header += "Ymax" + this.NEW_LINE_SEPARATOR;
+        
         // Appending the header
         fileWriter.append(header);
 
@@ -1018,8 +1021,21 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
             fileWriter.append("none");
             fileWriter.append(this.COMMA_DELIMITER);
             fileWriter.append("none");
-            fileWriter.append(this.NEW_LINE_SEPARATOR);
+            fileWriter.append(this.COMMA_DELIMITER);
           }
+          
+          //Phase Field Y
+          if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+            double addIntVariable = (double) dg.getRepresentation().
+                getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y);
+            fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+            fileWriter.append(this.COMMA_DELIMITER);
+            
+            addIntVariable = (double) dg.getRepresentation().
+                    getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+            fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+          } 
         }
       }
 

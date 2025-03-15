@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical simulation\\exp_2.db";
+    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical simulation\\testAlgoritmo.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical_simulation2";
+    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical simulation\\teste_algor";
     
     /**
      * ========================================================================================================
@@ -92,14 +92,14 @@ public class SuccessiveEVRProcesses {
     double distributionFactor = .2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.25, 0.30};
-    double[] evrSizeFactorList = {2.0, 2.5, 3.0};
-    int numberTestPerFraction = 5;
+    double[] particleFractions = {0.35};
+    double[] evrSizeFactorList = {2.5};
+    int numberTestPerFraction = 15;
     
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
     
-    String[] classCgList = {"NBRaI", "NBRbI"};
+    String[] classCgList = {"NBRbI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
@@ -238,17 +238,19 @@ public class SuccessiveEVRProcesses {
                 aggregateMaterial, particleFraction, rve.getParticleFraction());
     
             //Mesh Setup ====================================================================================================================================
+            rve.setItzThickness(rve.getMaxAggregateSizeEVR()*0.2);
             String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
             String file = path +  name;
             String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
-            GmeshFileGenerator.generateGmeshFile(rve, setup, path_geo, typeTest);
-            ModelManager manager = new ModelManager(path_geo, setup);
+            GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
+            generateGmeshFile.generateGmeshFile();
+           //ModelManager manager = new ModelManager(path_geo, setup);
             
-            manager.setInsaneMaterialList(materials);
-            manager.setInsaneDegenerationList(degenerations);    
-            generateFEMModel(manager);
-            persistEVRModel(manager, file);
-            runAsCsv(path, name);
+            //manager.setInsaneMaterialList(materials);
+            //manager.setInsaneDegenerationList(degenerations);    
+            //generateFEMModel(manager);
+            //persistEVRModel(manager, file);
+            //runAsCsv(path, name);
           }    
         }
       }
@@ -257,7 +259,7 @@ public class SuccessiveEVRProcesses {
   };
     
     
-  public static void runAsCsv(String parentPath, String name) {
+public static void runAsCsv(String parentPath, String name) {
     
     String path = parentPath + name;
     

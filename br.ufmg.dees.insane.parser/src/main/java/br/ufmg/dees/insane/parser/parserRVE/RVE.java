@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.parser.parserRVE;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.particlegenerator.CircularParticle;
@@ -17,47 +16,74 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Map;
 import java.util.stream.IntStream;
 import java.util.Random;
+import java.util.function.BiConsumer;
 
+/**
+ * An abstract class that represents the EVR.
+ * @author Saulo Silvestre
+ * @since May, 2022
+ *
+ */
 public class RVE {
   
   private String aggregateDegeneration;
   private String matrixDegeneration;
+  private String itzDegeneration;
     
   private double size;
+  private double evrSizeFactor;
   private double minAggregateSizeCurve;
   private double minAggregateSizeEVR;
   private double maxAggregateSizeCurve;
   private double maxAggregateSizeEVR;
+  
   private double maxSpacingBetweenAggregates;
   private double minSpacingBetweenAggregates;
   private double characteristicSpacingBetweenAggregates;
+  
   private double matrixMeshSize;
   private double particleMeshSize;
   private double itzMeshSize;
+  
   private double itzThickness;
-  private double evrSizeFactor;
+  
   private HashMap<String, Double> spEVR;
   private HashMap<String, Double> spCurve;
   
  
-
   private double fullerExp;
   private double particleFraction;
-
   private double distributionFactor;
+  private double transitionZoneFactor;
+  
+  //==================================
+  ArrayList<Particle> evrParticles;
+  ArrayList<Particle> evrITZParticles;
+  ArrayList<Integer> partiallyParticlesId;
+  ArrayList<Integer> partiallyITZId;
+  //==================================
+  
+  private ArrayList<Integer> partialContainedPart;
+  private ArrayList<Integer> totalContainedPart;
+  private ArrayList<Integer> partialContainedITZ;
+  private ArrayList<Integer> totalContainedITZ;
+  private ArrayList<ArrayList<Integer>> groupsITZ;
+  
   private String particleType;
 
   private String distributionType;
   
   private ParticleGenerator pg;
-  private HalfEdgeDataStructure heds;
+
+
+private HalfEdgeDataStructure evrBoundaryEdges;
   
   private ParticleGenerator pgSample;
   private HalfEdgeDataStructure hedsSample;
@@ -75,6 +101,7 @@ public class RVE {
     
     this.aggregateDegeneration = "Aggregate";
     this.matrixDegeneration = "Matrix";
+    this.itzDegeneration ="ITZ";
   }
   
   
@@ -97,16 +124,20 @@ public class RVE {
     this.size = size;
     this.evrSizeFactor = evrSizeFactor;
     this.itz = transitionZone;
+    this.transitionZoneFactor = 0.1;
     this.minAggregateSizeCurve = sieves.get(0);
     this.maxAggregateSizeCurve = sieves.get(sieves.size()-1);
     this.particleFraction = particleFraction;
     this.distributionFactor = distributionFactor;
     this.particleType = ParticleGenerator.CIRCULAR;
     this.distributionType = ParticleGenerator.PRESCRIBED;;
+    
+    // Degenerations tags
     this.aggregateDegeneration = "Aggregate";
     this.matrixDegeneration = "Matrix";
     
     // creating sample
+    // In the sample, particles is random positioned
     pgSample = new ParticleGenerator();
     hedsSample = this.getHead(size);
         
@@ -121,16 +152,23 @@ public class RVE {
     pgSample.setHalfEdgeDataStructure(hedsSample);
     pgSample.init();
     
+	this.partialContainedPart = new ArrayList<Integer>();
+	this.partialContainedITZ = new ArrayList<Integer>();
+	this.totalContainedPart =  new ArrayList<Integer>();
+	this.totalContainedITZ =  new ArrayList<Integer>();
+	this.groupsITZ = new ArrayList<ArrayList<Integer>>();
+    
+    //
+    // Elaboration the statistics the evr.
+    //
     ArrayList<Particle> particleList = pgSample.getParticleList();
     this.minAggregateSizeCurve = round(particleList.get(particleList.size()-1).getCharacteristicDimension()*2, 3);
     this.maxAggregateSizeCurve = round(particleList.get(0).getCharacteristicDimension()*2, 3);
-
     this.evr_size =  round(pgSample.getParticleList().get(0).getCharacteristicDimension()*evrSizeFactor*2, 4);
-
     
     // Generating EVR
     this.pg = new ParticleGenerator();
-    this.heds = this.getHeadEVR(size, this.evr_size);
+    this.evrBoundaryEdges = this.getHeadEVR(size, this.evr_size);
     
     
     
@@ -142,238 +180,263 @@ public class RVE {
     
     pg.setDistributionFactor(distributionFactor);
     pg.setParticleFraction(particleFraction);
-    pg.setHalfEdgeDataStructure(heds);
+    pg.setHalfEdgeDataStructure(evrBoundaryEdges);
+    
+    evrParticles = new ArrayList<Particle>(); 
+    evrITZParticles = new ArrayList<Particle>();   
+    partiallyParticlesId = new ArrayList<Integer>();
+    partiallyITZId = new ArrayList<Integer>();
+    double t = ((this.transitionZoneFactor) *((this.minAggregateSizeCurve)));  
+    setItzMeshSize(t/4);
+    setItzThickness(t);
     
     initEVR();
     
     updateSpacingBetweenAggregates();
     
-    double t = ((distributionFactor) *(this.minAggregateSizeCurve*0.5)*0.95*0.5);
+    
+
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
     particleMeshSize = (this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5/5;
-    setItzMeshSize(t/4);
-    setItzThickness(t);
+
     
   }
  
-  private void initEVR() {
+  /**
+ * @return the partialContainedPart
+ */
+public ArrayList<Integer> getPartialContainedPart() {
+	return partialContainedPart;
+}
+
+
+/**
+ * @param partialContainedPart the partialContainedPart to set
+ */
+public void setPartialContainedPart(ArrayList<Integer> partialContainedPart) {
+	this.partialContainedPart = partialContainedPart;
+}
+
+
+
+
+
+private void initEVR() {
+    this.evrParticles =  pgSample.getParticleInPolygon(this.evrBoundaryEdges, 0.1);
+    int id = 0;
+    for (Particle particle : evrParticles) {
+      id += 1;
+      particle.setLabel(id);
+	}
     
-    ArrayList<Particle> particleList = pgSample.getParticleList();
-    ArrayList<Edge> boundaryEdges = this.pg.getHalfEdgeDataStructure().getBoundaryEdges();
-    HashMap<Double, Particle> particles_evr = new HashMap<Double, Particle>();
-    ArrayList<Double> sizes_order = new ArrayList<Double>();
+    initITZParticules();
+    initGroups();
+  }
+  
+  private void initITZParticules() {
+    evrITZParticles = new ArrayList<Particle>();
     
-    for (Particle particle : particleList) {
-      
-      boolean isParticleInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, particle.getPosition());
-      
-      if (isParticleInside) {
-        particles_evr.put(particle.getCharacteristicDimension(), particle);
-        sizes_order.add(particle.getCharacteristicDimension());
+    int id = evrParticles.size();
+    
+	for (Particle particle : evrParticles) {  
+	  id += 1;
+	  IPoint3d position = particle.getPosition();
+	  double characteristicDimension = particle.getCharacteristicDimension();
+	  Particle p = new CircularParticle(position, characteristicDimension + this.itzThickness);
+	  p.setLabel(id);
+	  evrITZParticles.add(p);
+	}
+  }
+  
+
+private void initGroups() {
+	  
+    double minDistLimiter = 0.001;
+	this.partialContainedPart = new ArrayList<Integer>();
+	this.partialContainedITZ = new ArrayList<Integer>();
+	this.totalContainedPart =  new ArrayList<Integer>();
+	this.totalContainedITZ =  new ArrayList<Integer>();
+	
+	for (int i = 0; i < evrParticles.size(); i++) {
+		
+	  Particle particle = evrParticles.get(i);
+	  IPoint3d center = particle.getPosition();
+	  double r = particle.getCharacteristicDimension();
+	  ArrayList<Edge> edges = evrBoundaryEdges.getBoundaryEdges();
+	  boolean isInPolygon = ComputationalGeometry.checkCircleInsidePolygon(center, r, edges, minDistLimiter);
+	  
+	  if (isInPolygon) {
+		  
+	    // Adiciona a Particula na lista da completamente contidas
+		totalContainedPart.add(particle.getLabel());
+		// verifica se a interface também está contida
+		Particle itzParticle = evrITZParticles.get(i);
+		r = itzParticle.getCharacteristicDimension();
+		boolean itzIsInPolygon = ComputationalGeometry.checkCircleInsidePolygon(center, r, edges, minDistLimiter);
+		
+		if (itzIsInPolygon) {
+		  totalContainedITZ.add(itzParticle.getLabel());
+		} else {
+		  partialContainedITZ.add(itzParticle.getLabel());
+		};
+		
+		
+	  } else {
+		  Particle itzParticle = evrITZParticles.get(i);
+		  partialContainedITZ.add(itzParticle.getLabel());
+		  partialContainedPart.add(particle.getLabel());
+	  };
+	}
+	groupsITZ = groupCircles();
+  }
+  
+
+
+
+//Method to find the root of a particle with path compression
+  private static int find(int[] parent, int x) {
+    if (parent[x] != x) {
+      parent[x] = find(parent, parent[x]); // Path compression
+    }
+    return parent[x];
+  }
+//=============================================================================
+  
+  public ArrayList<ArrayList<Integer>> groupCircles() {
+	  ArrayList<Particle> particles = evrITZParticles;
+      int n = particles.size();
+      int[] parent = new int[n];
+      int[] rank = new int[n];
+
+      // Inicializa os arrays parent e rank
+      for (int i = 0; i < n; i++) {
+          parent[i] = i;
+          rank[i] = 0;
+      }
+
+      // Função find com compressão de caminho
+      java.util.function.IntUnaryOperator find = (x) -> {
+          while (parent[x] != x) {
+              parent[x] = parent[parent[x]]; // Compressão de caminho
+              x = parent[x];
+          }
+          return x;
+      };
+
+      // Função union com união por rank
+      BiConsumer<Integer, Integer> union = (x, y) -> {
+          int rootX = find.applyAsInt(x);
+          int rootY = find.applyAsInt(y);
+
+          if (rootX != rootY) {
+              if (rank[rootX] > rank[rootY]) {
+                  parent[rootY] = rootX;
+              } else if (rank[rootX] < rank[rootY]) {
+                  parent[rootX] = rootY;
+              } else {
+                  parent[rootY] = rootX;
+                  rank[rootX]++;
+              }
+          }
+      };
+
+      // Verifica interseções entre os círculos e une os conjuntos
+      for (int i = 0; i < n; i++) {
+        IPoint3d center1  = particles.get(i).getPosition(); 
+        double radius1  = particles.get(i).getCharacteristicDimension(); 
+        for (int j = i + 1; j < n; j++) {
+          IPoint3d center2  = particles.get(j).getPosition();  
+          double radius2 = particles.get(j).getCharacteristicDimension(); 
+          if (ComputationalGeometry.checkCircleOverlapCircle(center1, radius1, center2, radius2, 0.0)) {
+            union.accept(i, j);
+          }
+        }
+      }
+
+      // Agrupa os círculos pelos seus representantes
+      Map<Integer, ArrayList<Integer>> groups = new HashMap<>();
+      for (int i = 0; i < n; i++) {
+          int root = find.applyAsInt(i);
+          groups.putIfAbsent(root, new ArrayList<>());
+          groups.get(root).add(particles.get(i).getLabel());
+      }
+
+      return new ArrayList<>(groups.values());
+  }
+  
+//============================================================================= 
+  /**
+   * Groups particles that intersect using the Union-Find algorithm.
+   *
+   * @param particulas the list of particles to group
+   * @return a list of groups, where each group is a list of particle IDs that are interconnected
+   */
+  public ArrayList<ArrayList<Integer>> groupParticles() {
+	  
+	 ArrayList<Particle> particleList = evrITZParticles;
+    int n = particleList.size();
+    int[] parent = new int[n];
+    int[] rank = new int[n];
+
+    // Initialize Union-Find
+    for (int i = 0; i < n; i++) {
+      parent[i] = i;
+      rank[i] = 0;
+    }
+
+    // Union operation with union by rank
+    for (int i = 0; i < n; i++) {
+      for (int j = i + 1; j < n; j++) {
+        IPoint3d center1  = particleList.get(i).getPosition(); 
+        double radius1  = particleList.get(i).getCharacteristicDimension();  
+        IPoint3d center2  = particleList.get(j).getPosition();  
+        double radius2 = particleList.get(j).getCharacteristicDimension();  
+        if (ComputationalGeometry.checkCircleOverlapCircle(center1, radius1, center2, radius2, 0.0)) {
+          int rootI = find(parent, i);
+          int rootJ = find(parent, j);
+          if (rootI != rootJ) {
+            if (rank[rootI] > rank[rootJ]) {
+                parent[rootJ] = rootI;
+            } else if (rank[rootI] < rank[rootJ]) {
+                parent[rootI] = rootJ;
+            } else {
+                parent[rootJ] = rootI;
+                rank[rootI]++;
+            }
+          }
+        }
       }
     }
-    Collections.sort(sizes_order, Collections.reverseOrder());   
-    takeAndPlace(particles_evr, sizes_order);
+
+    // Map groups
+    Map<Integer, ArrayList<Integer>> groups = new HashMap<>();
+    for (int i = 0; i < n; i++) {
+      int root = find(parent, i);
+      groups.computeIfAbsent(root, k -> new ArrayList<>()).add(particleList.get(i).getLabel());
+    }
+    return new ArrayList<>(groups.values()); 
   }
   
-  
-  
-  /**
-   * This method generates and places random size and position particles inside
-   * the domain of the model. It uses a heuristic-stochastic algorithm
-   * (take-and-place algorithm) to place the random particles one by one.
-   * 
-   * <p>Three conditions are necessary:
-   * 
-   * <p>(1) The random particle position must lie inside the domain;
-   * 
-   * <p>(2) The distances particle-to-particle and particle-to-boundary must
-   * respect a minimum width;
-   * 
-   * <p>(3) The particles cannot overlap.
-   * 
-   * <p>Condition (1) is verified by a 'point-in-polygon'-like algorithm.
-   * Conditions (2) and (3) are checked by enlarging the size of the current
-   * particle by a factor (1 + distributionFactor) which represents a distance
-   * limiter. Smaller factor values lead to more packed distributions.
-   * 
-   * <p>Attention should be paid to the values of particleFraction and
-   * distributionFactor. Larger particleFraction(s) demand smaller
-   * distributionFactor(s). In general, bad prescribed grading curves, i.e.,
-   * open and gap gradations, cause problems in the placement process.
-   * 
-   * <p>(see Wang, Z., Kwan, A. and Chan, H. (1999); Wriggers, P. and Moftah, S.
-   * (2006))
-   * 
-   */
-  public void takeAndPlace(HashMap<Double, Particle> particles, ArrayList<Double>sizes_order) {
-    
-    // 
-    int pos = 0;
-    int unpos = 0;
-    // EVR particle list
-    ArrayList<Particle> evrParticleList = this.pg.getParticleList();
+  public ArrayList<Particle> getParticles_evr() {
+	return evrParticles;
+}
 
-    // Picking the domain
-    ArrayList<Edge> boundaryEdges = this.heds.getBoundaryEdges();
-    ArrayList<Vertex> boundaryVertices = new ArrayList<>(this.heds.getVerticesList(boundaryEdges));
+public void setParticles_evr(ArrayList<Particle> particles_evr) {
+	this.evrParticles = particles_evr;
+}
 
-    // Getting the domain bounding box
-    double[] boundBox = ComputationalGeometry.getAxisAlignedBoundingBox(boundaryVertices);
-    double minX = boundBox[0];
-    double maxX = boundBox[1];
-    double minY = boundBox[2];
-    double maxY = boundBox[3];
+public boolean isItz() {
+	return itz;
+}
 
-    // Getting the domain area
-    ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>();
-    for (Vertex boundVert : boundaryVertices) {
-      // Changing Vertex to IPoint3d
-      IPoint3d boundPoint = boundVert.getCoords();
-      boundaryPoints.add(boundPoint);
-    }
-    double domainArea = ComputationalGeometry.getPolygonArea(boundaryPoints);
-    double aggregateArea = 0;
-    System.out.println("===============================================");
-    System.out.println("Number of particles in EVR: " + sizes_order.size());
-    
-    for (double size : sizes_order) {
+public void setItz(boolean itz) {
+	this.itz = itz;
+}
 
-      Particle particle =  particles.get(size);
-      boolean positioned = false; 
-      int cont = 0;
-      placeLoop: while(!positioned) {
-        cont += 1;
-        // Generating a random position inside the domain bounding box
-        double randX = Math.random();
-        double randY = Math.random();
-  
-        // Random coordinates for the position of the particle
-        double coordX = minX + randX * (maxX - minX);
-        double coordY = minY + randY * (maxY - minY);
-        IPoint3d position = new IPoint3d(coordX, coordY, 0);
-  
-        // Checking if the generated coordinates are inside the original
-        // domain
-        boolean isPointInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, position);
-  
-        if (isPointInside) {
-  
-          // put the part in the position
-          particle.setPosition(position);
-          //particleArea = particle.getArea();
-              
-          /*
-           * Checking if the generated particle is completely inside the
-           * domain; verifies a minimum distance between particle and
-           * boundary.
-           */
-          boolean isParticleInside = isParticleInside(particle, boundaryEdges, this.distributionFactor);
-
-          if (isParticleInside) {
-
-            // First particle (just add it to the list and start again)
-            if (evrParticleList.size() == 0) {
-              this.pg.getParticleList().add(particle);
-              System.out.println("Positioned particle : " + particle.getLabel());
-              pos += 1;
-              aggregateArea += particle.getArea();
-              positioned = true;
-              continue placeLoop;
-            }
-  
-            // For the other particles, check the overlapping
-            ListIterator<Particle> particleListIter = evrParticleList.listIterator();
-            while (particleListIter.hasNext()) {
-  
-              // Checking if there is overlapping
-              Particle particleFromList = particleListIter.next();
-              boolean overlap = pg.checkOverlap(particle, particleFromList);
-  
-              /*
-               * If the current particle overlap any already placed particle
-               * in the list, break this inner loop
-               */
-              if (overlap) {
-                if (cont > 100) {
-                  System.out.println("unpositioned particle : " + particle.getLabel());
-                  unpos += 1;
-                  positioned = true;
-                } 
-                continue placeLoop;
-                // TODO Verify: resize the particles
-              } // end if overlap check
-            } // end while particlListIterator (overlapLoop)
-  
-            /*
-             * Add the particle to the list and subtract the particle area
-             * from the remaining area
-             */
-            evrParticleList.add(particle);
-            aggregateArea += particle.getArea();
-            System.out.println("Positioned particle : " + particle.getLabel());
-            pos += 1;
-            positioned = true;
-          } else {
-            if (cont > 100) {
-              System.out.println("Unpositioned particle : " + particle.getLabel());
-              unpos += 1;
-              positioned = true;
-            } 
-            continue placeLoop;
-          } // end if isParticleInside
-
-        } else {
-          if (cont > 100) {
-            System.out.println("Unpositioned particle : " + particle.getLabel());
-            unpos += 1;
-            positioned = true;
-          } 
-          continue placeLoop;
-        } // end if isPointInside
-      } // end while placeLoop
-    }
-    this.particleFraction =  round(aggregateArea/domainArea, 3);
-    System.out.println("===============================================");
-    System.out.println("Particle Fraction : " + this.particleFraction);
-    System.out.println("Total Positioned Particles: " + pos);
-    System.out.println("Total Non-Positioned Particles: " + unpos);
-  };
-  
-  /**
-   * Verifies whether a particle is inside a domain or not.
-   * 
-   * @param particle The particle in case.
-   * @param boundaryEdges The boundary of the domain.
-   * @param minDistLimiter A minimum distance limiter.
-   * @return <code>true</code> if it is inside; <code>false</code> otherwise.
-   */
-  public boolean isParticleInside(Particle particle, ArrayList<Edge> boundaryEdges, double minDistLimiter) {
-    boolean isParticleInside = false;
-  
-    if (particle instanceof CircularParticle) {
-      // Triggering the computational geometry method to perform the check
-      isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(particle.getPosition(),
-          particle.getCharacteristicDimension(), boundaryEdges, minDistLimiter);
-    }
-  
-    if (particle instanceof PolygonalParticle) {
-      // Extracting the shape of the particle
-      ArrayList<IPoint3d> points = ((IPolygon) particle.getShape()).getPointsList();
-  
-      // Triggering the computational geometry method to perform the check
-      isParticleInside = ComputationalGeometry.checkPolygonInsidePolygon(points, boundaryEdges, minDistLimiter,
-          particle.getCharacteristicDimension());
-    }
-  
-    return isParticleInside;
-  }
-  
-  
   public void init() {
     
     pg = new ParticleGenerator();
-    heds =this.getHead(size);
+    evrBoundaryEdges =this.getHead(size);
     
     pg.setMinSieveSize(minAggregateSizeCurve);
     pg.setMaxSieveSize(maxAggregateSizeCurve);
@@ -382,7 +445,7 @@ public class RVE {
     pg.setFullerExp(fullerExp);
     pg.setDistributionFactor(distributionFactor);
     pg.setParticleFraction(particleFraction);
-    pg.setHalfEdgeDataStructure(heds);
+    pg.setHalfEdgeDataStructure(evrBoundaryEdges);
     
     pg.init();
     updateEVRAggregateLimits();
@@ -392,15 +455,15 @@ public class RVE {
   }
   
   public ArrayList<Edge> getBoundaryEdges(){
-    return heds.getBoundaryEdges();
+    return evrBoundaryEdges.getBoundaryEdges();
   }
   
   public int getNumberOfParticles() {
-    return pg.getParticleList().size();  
+    return evrParticles.size();  
   }
   
   public ArrayList<Particle> getParticleList(){
-    return pg.getParticleList();
+    return evrParticles;
   };
   
   public ArrayList<Particle> getSampleParticleList(){
@@ -408,7 +471,7 @@ public class RVE {
   };
   
   public LinkedList<Vertex> getVerticesList(){
-    return heds.getVerticesList();
+    return evrBoundaryEdges.getVerticesList();
   }
 
   public String[] getAgregatesIdList() {
@@ -434,8 +497,8 @@ public class RVE {
   
   private void updateSpacingBetweenAggregates() {
     
-    this.spEVR = this.getDistributionOfSpacesBetweenParticles(pg);
-    this.spCurve = this.getDistributionOfSpacesBetweenParticles(pgSample);
+    this.spEVR = this.getDistributionOfSpacesBetweenParticles(this.evrParticles);
+    this.spCurve = this.getDistributionOfSpacesBetweenParticles(pgSample.getParticleList());
     
     double[] values= new double[spEVR.values().size()];
     int i = 0;
@@ -467,11 +530,10 @@ public class RVE {
     }
   }
   
-  public HashMap<String, Double> getDistributionOfSpacesBetweenParticles(ParticleGenerator pg ) {
+  public HashMap<String, Double> getDistributionOfSpacesBetweenParticles(ArrayList<Particle> particleList) {
     
     double r;
    
-    ArrayList<Particle> particleList = pg.getParticleList();
     ArrayList<Particle> particleListTotal = new ArrayList<Particle> ();
     HalfEdgeDataStructure heds = pg.getHalfEdgeDataStructure();
     HashMap<String, Double> spacing = new HashMap<String, Double>();
@@ -630,7 +692,8 @@ public class RVE {
     return null;
   }
   
-  /**
+
+/**
    * Documentar: gera o contorno do elemento
    */
   private HalfEdgeDataStructure getHead(double specimenSize ) {
@@ -710,6 +773,7 @@ public class RVE {
   /**
    * @param matrixDegeneration the matrixDegeneration to set
    */
+  
   public void setMatrixDegeneration(String matrixDegeneration) {
     this.matrixDegeneration = matrixDegeneration;
   }
@@ -832,7 +896,8 @@ public class RVE {
     this.particleType = particleType;
   }
 
-  /**
+
+/**
    * @return the distributionType
    */
   public String getDistributionType() {
@@ -916,7 +981,14 @@ public class RVE {
     return standardDev; 
   }
   
-  
+	public ArrayList<Particle> getEvrParticles() {
+		return evrParticles;
+	}
+
+
+	public void setEvrParticles(ArrayList<Particle> evrParticles) {
+		this.evrParticles = evrParticles;
+	}
   /**
    * @return the characteristicSpacingBetweenAggregates
    */
@@ -1061,6 +1133,52 @@ public class RVE {
     return bd.doubleValue();
   }
 
+  /**
+   * @return the totalContainedPart
+   */
+  public ArrayList<Integer> getTotalContainedPart() {
+  	return totalContainedPart;
+  }
+
+
+  /**
+   * @param totalContainedPart the totalContainedPart to set
+   */
+  public void setTotalContainedPart(ArrayList<Integer> totalContainedPart) {
+  	this.totalContainedPart = totalContainedPart;
+  }
+
+
+  /**
+   * @return the partialContainedITZ
+   */
+  public ArrayList<Integer> getPartialContainedITZ() {
+  	return partialContainedITZ;
+  }
+
+
+  /**
+   * @param partialContainedITZ the partialContainedITZ to set
+   */
+  public void setPartialContainedITZ(ArrayList<Integer> partialContainedITZ) {
+  	this.partialContainedITZ = partialContainedITZ;
+  }
+
+
+  /**
+   * @return the totalContainedITZ
+   */
+  public ArrayList<Integer> getTotalContainedITZ() {
+  	return totalContainedITZ;
+  }
+
+
+  /**
+   * @param totalContainedITZ the totalContainedITZ to set
+   */
+  public void setTotalContainedITZ(ArrayList<Integer> totalContainedITZ) {
+  	this.totalContainedITZ = totalContainedITZ;
+  }
 
   public double getItzMeshSize() {
     return itzMeshSize;
@@ -1081,7 +1199,20 @@ public class RVE {
     this.itzThickness = itzThickness;
   }
 
+  /**
+ * @return the groupsITZ
+ */
+  public ArrayList<ArrayList<Integer>> getGroupsITZ() {
+	return groupsITZ;
+  }
 
+
+  /**
+   * @param groupsITZ the groupsITZ to set
+   */
+  public void setGroupsITZ(ArrayList<ArrayList<Integer>> groupsITZ) {
+	this.groupsITZ = groupsITZ;
+}
 public boolean transitionZone() {
 	return itz;
 }
@@ -1089,6 +1220,31 @@ public boolean transitionZone() {
 
 public void transitionZone(boolean itz) {
 	this.itz = itz;
+}
+
+
+public String getItzDegeneration() {
+	return itzDegeneration;
+}
+
+
+public void setItzDegeneration(String itzDegeneration) {
+	this.itzDegeneration = itzDegeneration;
+}
+
+/**
+* @return the evrITZParticles
+*/
+public ArrayList<Particle> getEvrITZParticles() {
+	return evrITZParticles;
+}
+
+
+/**
+* @param evrITZParticles the evrITZParticles to set
+*/
+public void setEvrITZParticles(ArrayList<Particle> evrITZParticles) {
+	this.evrITZParticles = evrITZParticles;
 }
 }
 

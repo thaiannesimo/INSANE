@@ -38,10 +38,10 @@ public class MeshStudy {
 	public static void main(String[] args) {
 		
 	    // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-	    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical simulation\\exp_2.db";
+	    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\pf_ml\\Brazilian_discs\\noteched_plate_with_hole_R1.db";
 	    
 	    // caminho dos arquivos a serem executados
-	    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical simulation";
+	    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\pf_ml\\4_point_shearing_test_R0";
 	    
 	    /**
 	     * ========================================================================================================
@@ -73,12 +73,12 @@ public class MeshStudy {
 	    itzMaterial.put("elasticity", 17500.8);
 	    itzMaterial.put("poisson", 0.2);
 	    itzMaterial.put("gf", 0.0118);
-	    itzMaterial.put("l0", 0.051074375);
+	    itzMaterial.put("l0", 0.10775/2);
 	    
 	    // MEF model setup
 	    SetUpXMLFile setup = new SetUpXMLFile();
 
-	    setup.setNumMaxSteps(1000);
+	    setup.setNumMaxSteps(800);
 	    setup.setNumMaxIterations(200);
 	    
 	    setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");
@@ -91,7 +91,7 @@ public class MeshStudy {
 	    setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
 	    setup.setAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
 	    setup.setConstitutiveModel("StgPfIsotropicConstModel");
-	    setup.setLoadFactor(2.5e-5);
+	    setup.setLoadFactor(5e-5);
 	    setup.setNodeLoad(1.0);
 	    	    	                       
         // Setup Materials
@@ -188,15 +188,19 @@ public class MeshStudy {
         setup.setDegenerations(degenerations);
                
         //Mesh Setup ====================================================================================================================================
-        String name = "EVR0001_Malha2_incr2" + ".xml";
+        String name = "4_point_shearing_test_R0" + ".xml";
         String file = path +  name;
-        String path_geo = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical_simulationEVR0001_Malha2_incr2.geo";
+        String path_geo = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\pf_ml\\4_point_shearing_test\\4_point_shearing_test_R0.geo";
         ModelManager manager = new ModelManager(path_geo, setup);
         
         manager.setInsaneMaterialList(materials);
         manager.setInsaneDegenerationList(degenerations);    
         generateFEMModel(manager);
-        persistEVRModel(manager, file);
+        persistEVRModel(manager, file); 
+        
+        
+        
+        
         long startTime = System.currentTimeMillis();
         runAsCsv(path, name);
 
@@ -264,6 +268,7 @@ public class MeshStudy {
 		  }
 		  
 		  public static void generateFEMModel(ModelManager manager) {
+			  
 		    manager.createMshFile();
 		    manager.fillGmshModel();
 		    manager.fillInsaneModel();

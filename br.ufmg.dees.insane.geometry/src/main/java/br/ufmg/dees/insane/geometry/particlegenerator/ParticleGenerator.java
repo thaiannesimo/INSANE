@@ -8,6 +8,7 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Locale;
 import java.util.Random;
@@ -981,6 +982,34 @@ public class ParticleGenerator {
 
       return placeRatio;
     }
+    
+    /**
+     * Escrever documentação.
+     * 
+     * @author Saulo S Castro
+     * 
+     * @param center The circle center.
+     * @return .
+     */
+    public ArrayList<Particle> getParticleInPolygon(HalfEdgeDataStructure polygon, double minFractionInside) {
+    	double minDistLimiter = 10e-3;
+    	ArrayList<Particle> particleListInPolygon = new ArrayList<Particle>(); 
+    	for (Particle particle : this.particleList) {
+    	  IPoint3d center = particle.getPosition();
+    	  double r = particle.getCharacteristicDimension();
+    	  boolean isInPolygon = ComputationalGeometry.checkCircleInsidePolygon(center, r, polygon.getBoundaryEdges(), minDistLimiter);
+    	  if (isInPolygon) {
+    	    particleListInPolygon.add(particle);
+		  } else {
+		      isInPolygon = ComputationalGeometry.isCirclePartiallyContainedInPolygon(center, r, polygon.getVerticesList(), minFractionInside);
+		      if (isInPolygon) {
+		        particleListInPolygon.add(particle);
+			}
+		  }
+		}
+  	  return particleListInPolygon;
+    }
+    
     // # END GETTERS AND SETTERS #
 
 
