@@ -58,6 +58,8 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 
+import CGAL.Kernel.Point_3;
+
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
@@ -2772,7 +2774,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
   
-  public List<IVector> getS() {
+  public IVector getS() {
     return null;
   }
 

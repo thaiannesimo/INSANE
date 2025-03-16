@@ -118,7 +118,7 @@ public class SphericalArcLengthControlWithZeroSIFCondition2 extends IterativeStr
     // teste 1
 
     // teste 2
-    IVector s = step.getAssembler().getS().get(0);
+    IVector s = step.getAssembler().getS();
     double sqi = s.dot(qi);
     double sqe = s.dot(qe);
     if (sqe != 0) {

@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
@@ -39,6 +40,7 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeLoad;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityGeometryHandler3D;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -59,6 +61,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
+
+import CGAL.Kernel.Point_3;
 
 /**
  * Assembler for Generalizes Finite Element Method.
@@ -883,214 +887,92 @@ public class GFemAssembler extends FemAssembler {
   }
   
   /**
-  * Returns the row matrix S of this assembler. 
-  * If the model's elements contains a cohesive crack tip, computes the nodal stress 
-  * projection vector in the normal direction of the fictitious crack at its tip. 
-  * For the cohesive crack problems, the stress projection at the crack tip is required 
-  * to be equal to the tensile strength of the material.
-  */
-  // teste 1
-  /*public List<IVector> getS() {
-    List<IVector> sList = new ArrayList<IVector>();
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
-      if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
-        IVector sFinal = new IVector(this.getSizeOfXu());
-        sFinal.zero();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix s = null;
-        try {
-          s = ((GFemElement) element).getS();
-          //System.out.println("s-" + element.getLabel() + " = " + s.toString());
-        } catch (Exception e) {
-          // TODO Auto-generated catch block
-          e.printStackTrace();
-        }
-        // Adding elements' equivalent DualVariable vector to model's equivalent
-        // DualVariable vector
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          int a = redEquations[i];
-          if (a > 0) {
-            sFinal.setElement(a - 1, s.getElement(0, i));
-          }
-        }
-        //System.out.println("sFinal-" + element.getLabel() + " = " + sFinal.toString());
-        sList.add(sFinal);
-      }
-    }
-    if (sList.isEmpty()) {
-      IVector sFinal = new IVector(this.getSizeOfXu());
-      sFinal.zero();
-      sList.add(sFinal);
-    }
-    return sList;
-  }*/
-  // teste 1
-  
-  /**
    * Returns the row matrix S of this assembler. 
    * If the model's elements contains a cohesive crack tip, computes the nodal stress 
    * projection vector in the normal direction of the fictitious crack at its tip. 
    * For the cohesive crack problems, the stress projection at the crack tip is required 
    * to be equal to the tensile strength of the material.
    */
-  public List<IVector> getS() {
-    List<IVector> sList = new ArrayList<IVector>();
+  public IVector getS() {
     IVector sFinal = new IVector(this.getSizeOfXu());
     sFinal.zero();
-    SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) this.getModel()).getDiscontinuities2().get(0);
-    boolean isMultiplePointsComputation = surfaceDiscontinuity.isComputeCohesiveCrackTipNodalStressesInMultiplePoints();
-    if (isMultiplePointsComputation == true) {
-      ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
-          IMatrix s = null;
-          try {
-            s = ((GFemElement) element).getS();
-          } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-          }
-          // Adding elements' equivalent DualVariable vector to model's equivalent
-          // DualVariable vector
-          int[] redEquations = this.getElementEquations(element);
-          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-            int a = redEquations[i];
-            if (a > 0) {
-              sFinal.setElement(a - 1, sFinal.getElement(a - 1) + s.getElement(0, i));
-            }
-          }
-        }
-      }
-    } else {
-      Element selectedElement = null;
-      IMatrix selectedS = null;
-      double shortDistance = Double.MAX_VALUE;
-      ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-      while (elements.hasNext()) {
-        Element element = elements.next();
-        if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
-          IMatrix s = null;
-          try {
-            s = ((GFemElement) element).getS();
-          } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-          }
-          double distanceFromCentroid = (double) element.getElementValues("CRACK_TIP_POINT_DISTANCE_FROM_CRACK_TIP_CENTROID");
-          if (distanceFromCentroid < shortDistance) {
-            shortDistance = distanceFromCentroid;
-            selectedElement = element;
-            selectedS = s;
-          }
-        }
-      }
-      if (selectedS != null) {
-        // Adding elements' equivalent DualVariable vector to model's equivalent
-        // DualVariable vector
-        int[] redEquations = this.getElementEquations(selectedElement);
-        for (int i = 0; i < selectedElement.getNumberOfDegreesOfFreedom(); i++) {
-          int a = redEquations[i];
-          if (a > 0) {
-            sFinal.setElement(a - 1, sFinal.getElement(a - 1) + selectedS.getElement(0, i));
-          }
-        }
-      }
+    SurfaceDiscontinuityByGfem sD = ((GFemModel) this.getModel()).getDiscontinuities2().get(0);
+    DiscontinuityGeometryHandler3D gH = sD.getGeometryHandler();
+    ListIterator<Vertex> fullCrackTipVertices = sD.getSurfaceTip().listIterator();
+    List<Point_3> fullCrackTipPoints = new ArrayList<Point_3>();
+    while (fullCrackTipVertices.hasNext()) {
+      Vertex vtx = fullCrackTipVertices.next();
+      Point_3 vtxPoint = new Point_3(vtx.getCoords().getX(), vtx.getCoords().getY(), vtx.getCoords().getZ());
+      fullCrackTipPoints.add(vtxPoint);
     }
-    
-    sList.add(sFinal);
-    return sList;
-  }
-  
-  //teste 2
-  /*public List<IVector> getS() {
-    List<IVector> sList = new ArrayList<IVector>();
-    IVector sFinal = new IVector(this.getSizeOfXu());
-    sFinal.zero();
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    Point_3 centroidOfFullCrackTipVertices = sD.getGeometryHandler().getCentroidOfPoints(fullCrackTipPoints);
+    Element selectedElement = null;
+    ListIterator<Element> elements = sD.getElemDiscontinuity().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
-      if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix s = null;
-        try {
-          s = ((GFemElement) element).getS();
-        } catch (Exception e) {
-          // TODO Auto-generated catch block
-          e.printStackTrace();
-        }
-        // Adding elements' equivalent DualVariable vector to model's equivalent
-        // DualVariable vector
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          int a = redEquations[i];
-          if (a > 0) {
-            sFinal.setElement(a - 1, sFinal.getElement(a - 1) + s.getElement(0, i));
-          }
-        }
+      if (gH.pointsInsideElement(centroidOfFullCrackTipVertices, element)) {
+        selectedElement = element; 
       }
     }
-    sList.add(sFinal);
-    return sList;
-  }*/
-  //teste 2
-
-  /*public List<IVector> getS() {
-    List<IVector> sList = new ArrayList<IVector>();
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
-      if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
-        IVector sFinal = new IVector(this.getSizeOfXu());
-        sFinal.zero();
-        int[] redEquations = this.getElementEquations(element);
-        IMatrix s = null;
-        try {
-          s = ((GFemElement) element).getS();
-        } catch (Exception e) {
-          // TODO Auto-generated catch block
-          e.printStackTrace();
-        }
-        // Adding elements' equivalent DualVariable vector to model's equivalent
-        // DualVariable vector
-        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          int a = redEquations[i];
-          if (a > 0) {
-            sFinal.setElement(a - 1, s.getElement(0, i));
-          }
-        }
-        sList.add(sFinal);
-      }
-    }
-    return sList;
-  }*/
-  
-  /*public IVector getS() {
-    IVector sFinal = new IVector(this.getSizeOfXu());
-    sFinal.zero();
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
-      int[] redEquations = this.getElementEquations(element);
-      IMatrix s = null;
+    IMatrix s = null;
+    if (selectedElement != null) {
       try {
-        s = ((GFemElement) element).getS();
+        s = ((GFemElement) selectedElement).getS(centroidOfFullCrackTipVertices);
       } catch (Exception e) {
         // TODO Auto-generated catch block
         e.printStackTrace();
       }
+    }
+    if (s != null) {
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable vector
-      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+      int[] redEquations = this.getElementEquations(selectedElement);
+      for (int i = 0; i < selectedElement.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
         if (a > 0) {
           sFinal.setElement(a - 1, sFinal.getElement(a - 1) + s.getElement(0, i));
         }
       }
     }
-    return (sFinal);
-  }*/
+    return sFinal;
+  }
+  
+  public void setAdditionalXu(IVector xu) {
+    Node node;
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      ArrayList<Double> tempStateVariable = new ArrayList<Double>();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+          tempStateVariable.add(xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+        } else if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+          tempStateVariable.add(0.0);
+        }
+      }
+      node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).setPointValueAsDouble(tempStateVariable);
+    }
+  }
+  
+  public IVector getAdditionalXu() {
+    IVector aux = new IVector(this.getSizeOfXu());
+    aux.zero();
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    // int j = 0;
+    int k;
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k > 0) {
+            aux.setElement(k - 1, node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+    return (aux);
+  }
 
   // /* (non-Javadoc)
   // * @see br.ufmg.dees.insane.assembler.FemAssembler#numberEquations()

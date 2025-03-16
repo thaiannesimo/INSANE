@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.solution.step;
 
+import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
@@ -49,10 +50,8 @@ private static final long serialVersionUID = 1L;
   public void execute() throws Exception {
     this.sD = (SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0);
     boolean cohesivePropagationWasStarted = sD.getCohesivePropagationWasStarted();
-    x = assembler.getXu();
     q_ZB = assembler.getXu();
     initial_q_ZB = q_ZB;
-    initialX = q_ZB;
     dq_ZB = new IVector(q_ZB.getSize());
     dqb_ZB = new IVector(q_ZB.getSize());
     s = new IVector(q_ZB.getSize());
@@ -82,6 +81,10 @@ private static final long serialVersionUID = 1L;
     solverAdapter.setAssembler(assembler);
     solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
+    
+    if (cohesivePropagationWasStarted) {
+      this.computeS();
+    } 
 
     stepCount++;
 
@@ -99,21 +102,21 @@ private static final long serialVersionUID = 1L;
         e.printStackTrace();
       }
       
-      if (cohesivePropagationWasStarted) {
-        this.computeAveragedS();
-      } 
+      /*if (cohesivePropagationWasStarted) {
+        this.computeS();
+      } */
       
-      //double sigmaTest = s.dot(q_ZB);
-      //System.out.println("Sigma from S calculus = " + sigmaTest);
+      double sigmaTest = s.dot(q_ZB);
+      System.out.println("Sigma from S calculus = " + sigmaTest);
       
       this.getDqAndDelta_Lambda();
       
       is.setIterationCounter(currentIteration);
       double lf;
-      if (currentIteration == 1 && !cohesivePropagationWasStarted) {
+      if (!cohesivePropagationWasStarted) {
         lf = is.getPredictor();
       } else {
-        lf = this.getCorrector();
+        lf = delta_lambda_ZB;
       }
       
       this.assignStepState(lf);
@@ -129,7 +132,6 @@ private static final long serialVersionUID = 1L;
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initial_q_ZB = this.q_ZB;
-        this.initialX = this.q_ZB;
         currentIteration = 1;
         return;
       }
@@ -137,17 +139,9 @@ private static final long serialVersionUID = 1L;
     
   }
   
-  private void computeAveragedS() {
+  private void computeS() {
     s.zero();
-    List<IVector> sList = assembler.getS();
-    ListIterator<IVector> it = sList.listIterator();
-    int n = 0;
-    while (it.hasNext()) {
-      IVector sVector = it.next();
-      s.add(sVector);
-      n++;
-    }
-    s.scale(1.0 / n);
+    s.set(assembler.getS());
   }
   
   /**
@@ -155,7 +149,7 @@ private static final long serialVersionUID = 1L;
    **/
   protected void getDqAndDelta_Lambda() {
     boolean cohesivePropagationWasStarted = ((SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0)).getCohesivePropagationWasStarted();
-    if (currentIteration == 1 && !cohesivePropagationWasStarted ) {
+    if (!cohesivePropagationWasStarted || currentIteration == 1) {
       double lf = 1.0;
       try {
         lf = is.getPredictor();
@@ -168,6 +162,7 @@ private static final long serialVersionUID = 1L;
       dq_ZB = sel.getXVector();
     } else {
       IMatrix KT_ZB = K_ZB.sub2(K_coh_ZB);
+      //IMatrix KT_ZB = K_ZB.add2(K_coh_ZB);
       sel.setSystem(KT_ZB.scale2(-1.0), r_ZB);
       sel.solveEquations();
       dqb_ZB = sel.getXVector();
@@ -180,9 +175,11 @@ private static final long serialVersionUID = 1L;
       if (sqe_ZB == 0) {
         delta_lambda_ZB = 0;
       } else {
-        delta_lambda_ZB = (ft - s.dot(q_ZB.add2(dqb_ZB))) / (sqe_ZB);
-        dq_ZB.set(dqb_ZB.add2(qe_ZB.scale2(delta_lambda_ZB)));
-      }
+        delta_lambda_ZB = (ft - s.dot(q_ZB.add2(dqb_ZB))) / (sqe_ZB); 
+      } 
+      
+      //dq_ZB.set(dqb_ZB.add2(qe_ZB.scale2(delta_lambda_ZB))); 
+      dq_ZB.add(dqb_ZB, qe_ZB.scale2(delta_lambda_ZB)); 
     }
     //System.out.println("delta_Lambda = " + delta_lambda_ZB);
     //System.out.println("delta_q = " + dq_ZB.toString());
@@ -193,7 +190,7 @@ private static final long serialVersionUID = 1L;
     solverAdapter.assignAndUpdateSolverVariables(lambda);
     q_ZB.add(dq_ZB);
     assembler.setXu(q_ZB);
-    x.set(q_ZB);
+    //x.set(q_ZB);
     r.add(p.scale2(lambda));
     ref_ZB.add(p.scale2(lambda));
     loadFactorTotal += lambda;
@@ -209,10 +206,6 @@ private static final long serialVersionUID = 1L;
     }
   }
   
-  private double getCorrector() throws Exception {
-    return delta_lambda_ZB;
-  }
-  
   @Override
   public void residue() throws Exception {
     boolean cohesivePropagationWasStarted = ((SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0)).getCohesivePropagationWasStarted();
@@ -221,6 +214,7 @@ private static final long serialVersionUID = 1L;
       f_int_ZB = assembler.getFp();
       //f_int_ZB = K_ZB.mul(q_ZB);
       this.f = f_int_ZB.sub2(f_coh_ZB);
+      //this.f = f_int_ZB.add2(f_coh_ZB);
       r_ZB.sub(this.f, ref_ZB);
       //r_ZB.sub(this.f ,f_ext_ZB.scale2(loadFactorTotal));
     } else {

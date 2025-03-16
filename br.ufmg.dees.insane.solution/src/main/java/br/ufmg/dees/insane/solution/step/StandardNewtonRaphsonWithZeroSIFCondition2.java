@@ -85,6 +85,10 @@ private static final long serialVersionUID = 1L;
     solverAdapter.setAssembler(assembler);
     solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
+    
+    if (cohesivePropagationWasStarted) {
+      this.computeS();
+    }
 
     stepCount++;
 
@@ -105,9 +109,9 @@ private static final long serialVersionUID = 1L;
         e.printStackTrace();
       }
       
-      if (cohesivePropagationWasStarted) {
-        this.computeAveragedS();
-      }
+      /*if (cohesivePropagationWasStarted) {
+        this.computeS();
+      } */
 
       double sigmaTest = s.dot(q_Zi);
       System.out.println("Sigma from S calculus = " + sigmaTest);
@@ -144,17 +148,9 @@ private static final long serialVersionUID = 1L;
     
   }
   
-  private void computeAveragedS() {
+  private void computeS() {
     s.zero();
-    List<IVector> sList = assembler.getS();
-    ListIterator<IVector> it = sList.listIterator();
-    int n = 0;
-    while (it.hasNext()) {
-      IVector sVector = it.next();
-      s.add(sVector);
-      n++;
-    }
-    s.scale(1.0 / n);
+    s.set(assembler.getS());
   }
   
   /**

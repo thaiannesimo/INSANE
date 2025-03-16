@@ -127,7 +127,7 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
           jac.setElement(lin, k.getNumCol(), -1.0 * f_ext_f.getElement(lin)); 
         }
 
-        s = assembler.getS().get(0);
+        s = assembler.getS();
         if (nCrackTipElms > 0 && isMultiplePointsComputation) {
           s.scale((1.0 / (double) nCrackTipElms));
         }
@@ -159,7 +159,7 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
       f_total.add(f_int_P, f_coh);
       //f_total.sub(f_int_P, f_coh);
       
-      s = assembler.getS().get(0);
+      s = assembler.getS();
       if (nCrackTipElms > 0 && isMultiplePointsComputation) {
         s.scale((1.0 / (double) nCrackTipElms));
       }

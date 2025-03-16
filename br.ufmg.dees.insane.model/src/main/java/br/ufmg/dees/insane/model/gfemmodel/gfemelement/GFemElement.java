@@ -60,6 +60,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
 
+import CGAL.Kernel.Point_3;
+
 /**
  * A class representing a generalized finite element method.
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
@@ -1493,6 +1495,45 @@ public class GFemElement extends ParametricElement {
   
   /**
    * Computes the global displacement jump vector at provided point on surface discontinuity using the GXFEM approximation.
+   * The displacement jump is computed as the enriched part of displacement approximation associated only to the external loading (the 
+   * cohesive displacements associated to the cohesive forces aren't included). This method works only for discontinuities pertaining to 
+   * the class SurfaceDiscontinuityByGfem.
+   * @param pointInLocalCoord The provided point on surface discontinuity (provided in local coordinates of this element).
+   * @param r the radius, in local system of the crack tip, measured from the provided point to the crack tip.
+   * @return The displacement jump vector at provided point.
+   */
+  public IVector getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuityForSIFsComputation(IPoint3d pointInLocalCoord, double r, Integer pointIsAbove) {
+    IVector globalDisplacementJump = null;
+    if (this.getDiscontinuityType().equals("SurfaceDiscontinuityByGfem")) {
+      SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) this.getElm().getElementValues("mSurfaceDiscontinuity");
+      double phiCCWAboveFactor = sD.getPhiCCWAboveFactor();
+      //IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, (Integer) 1, r);
+      //IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, r);
+      IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnCohesiveSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, r, phiCCWAboveFactor);
+      IMatrix nOnCrack = this.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
+      IVector discontinuousVariables = new IVector(nOnCrack.getNumCol());
+      discontinuousVariables.zero();
+      IVector totalVariables = new IVector(nOnCrack.getNumCol());
+      totalVariables.zero();
+      int cont = 0;
+      for (int i = 0; i < this.getIncidence().size(); i++) {
+        for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+          String dofLabel = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
+          if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
+            discontinuousVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(j));
+          }
+          totalVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(j));
+          cont++;
+        }
+      }
+      //globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
+      globalDisplacementJump = nOnCrack.mul(totalVariables);
+    }
+    return globalDisplacementJump;
+  }
+  
+  /**
+   * Computes the global displacement jump vector at provided point on surface discontinuity using the GXFEM approximation.
    * The displacement jump is computed as u(+) - u(-). This method works only for discontinuities
    * pertaining to the class SurfaceDiscontinuityByGfem.
    * @param pointInLocalCoord The provided point on surface discontinuity (provided in local coordinates of this element).
@@ -1529,16 +1570,17 @@ public class GFemElement extends ParametricElement {
    * projection vector in the normal direction of the fictitious crack at its tip. 
    * For the cohesive crack problems, the stress projection at the crack tip is required 
    * to be equal to the tensile strength of the material.
-   * @return The row matrix S of this Eelement in the global coords.
+   * @param point the crack tip point where the row matrix S is calculated
+   * @return The row matrix S of this element in global coordinates.
    * @throws Exception 
    */
-  public IMatrix getS() throws Exception {
+  public IMatrix getS(Point_3 point) throws Exception {
     IMatrix s = null;
     if (this.getProblemDriver() instanceof GFemPhysicallyNonLinearForCrackSurface) {
-      s = ((GFemPhysicallyNonLinearForCrackSurface) this.getProblemDriver()).getS(this);
+      s = ((GFemPhysicallyNonLinearForCrackSurface) this.getProblemDriver()).getS(this, point);
     }
     if (this.getProblemDriver() instanceof GFemPhysicallyNonLinearForCohesiveCrackSurface) {
-      s = ((GFemPhysicallyNonLinearForCohesiveCrackSurface) this.getProblemDriver()).getS(this);
+      s = ((GFemPhysicallyNonLinearForCohesiveCrackSurface) this.getProblemDriver()).getS(this, point);
     }
     return s;
   }

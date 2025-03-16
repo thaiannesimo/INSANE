@@ -3689,6 +3689,28 @@ public class DiscontinuityGeometryHandler3D {
   }
   
   /**
+   * Verifies if the provided point is inside the provided tetrahedral element. 
+   * @param point The provided point
+   * @param elm The provided element
+   * @return true if the provided point is inside the provided tetrahedral element and false if it isn't.
+   */
+  public boolean pointsInsideElement(Point_3 point, Element elm) {
+    boolean result = false;
+    if (elm.getIncidence().size() == 4) {
+      Point_3 p = new Point_3(elm.getIncidence().get(0).getX(), elm.getIncidence().get(0).getY(), elm.getIncidence().get(0).getZ());
+      Point_3 q = new Point_3(elm.getIncidence().get(1).getX(), elm.getIncidence().get(1).getY(), elm.getIncidence().get(1).getZ());
+      Point_3 r = new Point_3(elm.getIncidence().get(2).getX(), elm.getIncidence().get(2).getY(), elm.getIncidence().get(2).getZ());
+      Point_3 s = new Point_3(elm.getIncidence().get(3).getX(), elm.getIncidence().get(3).getY(), elm.getIncidence().get(3).getZ());
+      Polyhedron_3 tetrahedron = new Polyhedron_3() ;
+      tetrahedron.make_tetrahedron(p, q, r, s);
+      if (this.pointIsInsideTetrahedron(tetrahedron, point)) {
+        result = true;
+      } 
+    }
+    return result;
+  }
+  
+  /**
    * Returns a list of points composed by the intersection points between the provided tetrahedral element and the provided mesh surface.
    * @param elm the provided tetrahedral element
    * @param meshSurface the provided mesh surface

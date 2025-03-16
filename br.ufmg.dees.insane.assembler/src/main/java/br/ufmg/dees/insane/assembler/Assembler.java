@@ -45,6 +45,8 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import java.util.ArrayList;
 import java.util.List;
 
+import CGAL.Kernel.Point_3;
+
 /**
  * Assembler is the class responsible for assembling the matrix.
  * @author Roque Pitangueira, Flavio Fonseca, Luciana Camara
@@ -777,7 +779,7 @@ public interface Assembler {
    * For the cohesive crack problems, the stress projection at the crack tip is required 
    * to be equal to the tensile strength of the material.
    */
-   public abstract List<IVector> getS();
+   public abstract IVector getS();
 
   /**
    * Assembler Factory class.

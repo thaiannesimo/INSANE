@@ -2812,7 +2812,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   @Override
-  public List<IVector> getS() {
+  public IVector getS() {
     // TODO Auto-generated method stub
     return null;
   }

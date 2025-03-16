@@ -146,7 +146,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       finalStiffnessMatrix.add(matrixT);
     }
     //IMatrix cohesiveIncrementalC = this.getCohesiveIncrementalC(e);
-    //finalStiffnessMatrix.sub(cohesiveIncrementalC);
+    //finalStiffnessMatrix.add(cohesiveIncrementalC);
     return (finalStiffnessMatrix);
   }
   
@@ -372,7 +372,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       internalForce.add(matrixT.mul(f));
     }
     //IVector cohesiveF = this.getCohesiveF(e);
-    //internalForce.sub(cohesiveF);
+    //internalForce.add(cohesiveF);
     return internalForce;
   }
   
@@ -774,99 +774,93 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
    * For the cohesive crack problems, the stress projection at the crack tip is required 
    * to be equal to the tensile strength of the material.
    * @param e the provided element.
+   * @param point the provided crack tip point where the row matrix S is calculated
    * @return the nodal stress projection vector in the normal direction of the fictitious
    * crack. 
    * @throws Exception 
    */
-  @SuppressWarnings("unchecked")
-  public IMatrix getS(Element e) throws Exception {
+  public IMatrix getS(Element e, Point_3 point) throws Exception {
     IMatrix sFinal = new IMatrix(1, e.getNumberOfDegreesOfFreedom());
     sFinal.setZero();
-    List<Point_3> crackTipPointsList = (List<Point_3>) e.getElementValues().get("CRACK_TIP_POINTS");
-    if (e.getElementValues().containsKey("CRACK_TIP_POINTS") && !crackTipPointsList.isEmpty()) {
-      SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
-      GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
-      EnrichedShape3D shape = (EnrichedShape3D) e.getShape();
-      Degeneration dg = e.getDegenerations().get(0);
-      List<Point_3> elmCrackTipPoints = ((List<Point_3>) e.getElementValues("CRACK_TIP_POINTS"));
-      ListIterator<Vertex> fullCrackTipVertices = sD.getSurfaceTip().listIterator();
-      List<Point_3> fullCrackTipPoints = new ArrayList<Point_3>();
-      while (fullCrackTipVertices.hasNext()) {
-        Vertex vtx = fullCrackTipVertices.next();
-        Point_3 vtxPoint = new Point_3(vtx.getCoords().getX(), vtx.getCoords().getY(), vtx.getCoords().getZ());
-        fullCrackTipPoints.add(vtxPoint);
-      }
-      Point_3 centroidOfFullCrackTipVertices = sD.getGeometryHandler().getCentroidOfPoints(fullCrackTipPoints);
-      Point_3 selectedGlobalPoint = null;
-      if (elmCrackTipPoints.size() == 1) {
-        selectedGlobalPoint = elmCrackTipPoints.get(0);
-      } else {
-          selectedGlobalPoint = sD.getGeometryHandler().getPointNearestFromProvidedPoint(centroidOfFullCrackTipVertices, elmCrackTipPoints);
-      }
-      double distance = CGAL.Kernel.CGAL_Kernel.squared_distance(selectedGlobalPoint, centroidOfFullCrackTipVertices);
-      e.setElementValues("CRACK_TIP_POINT_DISTANCE_FROM_CRACK_TIP_CENTROID", distance); 
-      
-      // Verifies if the selected global point is located on a crack tip vertex or between crack tip vertices
-      double[] gPoint = new double[3];
-      gPoint[0] = selectedGlobalPoint.x();
-      gPoint[1] = selectedGlobalPoint.y();
-      gPoint[2] = selectedGlobalPoint.z();
-      List<Facet> currentFacetsFront = sD.getCurrentFacetsFront();
-      List<Facet> candidateFacets = sD.getFacetsThatContainsPoint(currentFacetsFront, gPoint);
-      IVector globalNormalVector = null;
-      if (candidateFacets.size() == 1) { // the selected global point is located between the crack tip vertices
-        Facet selectedFacet = candidateFacets.get(0);
-        globalNormalVector = selectedFacet.getNormalVector();
-      } else { // the selected global point is located on a crack tip vertex
-        List<Vertex> crackTipVertices = sD.getSurfaceTip();
-        Vertex nearestVertex = sD.getVertexNearestFromProvidedPoint(selectedGlobalPoint, crackTipVertices);
-        globalNormalVector = nearestVertex.getNormalVector();
-      }
-      
-      //////////////////////////////////////////////////////////////////////////////////////////////////
-      String key = "GLOBAL_DISPLACEMENT_JUMP_SIGNAL_HAS_BEEN_CHANGED";
-      boolean elementValuesContainsKey = ((GFemElement) e).elementValuesContainsKey(key);
-      if (elementValuesContainsKey) {
-        boolean globalDisplacementJumpSignalHasBeenChanged = (Boolean) ((GFemElement) e).getElementValues(key);
-        if (globalDisplacementJumpSignalHasBeenChanged) {
-          sD.setGlobalDisplacementJumpSignalHasBeenChanged(true);
-        } else {
-          sD.setGlobalDisplacementJumpSignalHasBeenChanged(false);
-        }
-      }
-      //////////////////////////////////////////////////////////////////////////////////////////////////
-      
-      // transform the crack tip point in global coords to local coords of parent tetrahedron element
-      IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-      double[] localPoint = ((Tetra4) e.getShape().getOriginalShape()).cartesianCoordsToNaturalCoords(gPoint, cartesianNodalCoordsMatrix);
-      double nx = globalNormalVector.getElement(0);
-      double ny = globalNormalVector.getElement(1);
-      double nz = globalNormalVector.getElement(2);
-      IMatrix matrixM = new IMatrix(6, 1);
-      matrixM.setElement(0, 0, Math.pow(nx, 2.0));
-      matrixM.setElement(1, 0, Math.pow(ny, 2.0));
-      matrixM.setElement(2, 0, Math.pow(nz, 2.0));
-      matrixM.setElement(3, 0, 2.0 * nx * ny);
-      matrixM.setElement(4, 0, 2.0 * nx * nz);
-      matrixM.setElement(5, 0, 2.0 * ny * nz);
-      
-      
-      IMatrix shapeFunction = shape.getShapeFunction(localPoint, e);
-      //IMatrix shapeFunction = shape.getShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(localPoint, e);
-      //IMatrix derivedShapeFunction = shape.getDerivedShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(localPoint, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      //IMatrix matrixC = dg.mountC();
-      //IMatrix matrixC = dg.mountCs();
-      IMatrix matrixC = dg.mountCs();
-      
-      IMatrix sCurrent = new IMatrix(matrixM.getNumCol(), matrixB.getNumCol());
-      IMatrix s1 = new IMatrix(matrixM.getNumCol(), matrixC.getNumCol());
-      s1.mulTransposeLeft(matrixM, matrixC);
-      sCurrent.mul(s1, matrixB);
-      sFinal.add(sCurrent);
+
+    SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+    EnrichedShape3D shape = (EnrichedShape3D) e.getShape();
+    Degeneration dg = e.getDegenerations().get(0);
+
+    Point_3 selectedGlobalPoint = point;
+
+    // Verifies if the selected global point is located on a crack tip vertex or between crack tip vertices
+    double[] gPoint = new double[3];
+    gPoint[0] = selectedGlobalPoint.x();
+    gPoint[1] = selectedGlobalPoint.y();
+    gPoint[2] = selectedGlobalPoint.z();
+    List<Facet> currentFacetsFront = sD.getCurrentFacetsFront();
+    List<Facet> candidateFacets = sD.getFacetsThatContainsPoint(currentFacetsFront, gPoint);
+    IVector globalNormalVector = null;
+    if (candidateFacets.size() == 1) { // the selected global point is located between the crack tip vertices
+      Facet selectedFacet = candidateFacets.get(0);
+      globalNormalVector = selectedFacet.getNormalVector();
+    } else { // the selected global point is located on a crack tip vertex
+      List<Vertex> crackTipVertices = sD.getSurfaceTip();
+      Vertex nearestVertex = sD.getVertexNearestFromProvidedPoint(selectedGlobalPoint, crackTipVertices);
+      globalNormalVector = nearestVertex.getNormalVector();
     }
+
+    //////////////////////////////////////////////////////////////////////////////////////////////////
+    String key = "GLOBAL_DISPLACEMENT_JUMP_SIGNAL_HAS_BEEN_CHANGED";
+    boolean elementValuesContainsKey = ((GFemElement) e).elementValuesContainsKey(key);
+    if (elementValuesContainsKey) {
+      boolean globalDisplacementJumpSignalHasBeenChanged = (Boolean) ((GFemElement) e).getElementValues(key);
+      if (globalDisplacementJumpSignalHasBeenChanged) {
+        sD.setGlobalDisplacementJumpSignalHasBeenChanged(true);
+      } else {
+        sD.setGlobalDisplacementJumpSignalHasBeenChanged(false);
+      }
+    }
+    //////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // transform the crack tip point in global coords to local coords of parent tetrahedron element
+    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+    double[] localPoint = ((Tetra4) e.getShape().getOriginalShape()).cartesianCoordsToNaturalCoords(gPoint, cartesianNodalCoordsMatrix);
+    double nx = globalNormalVector.getElement(0);
+    double ny = globalNormalVector.getElement(1);
+    double nz = globalNormalVector.getElement(2);
+    IMatrix matrixM = new IMatrix(6, 1);
+    matrixM.setElement(0, 0, Math.pow(nx, 2.0));
+    matrixM.setElement(1, 0, Math.pow(ny, 2.0));
+    matrixM.setElement(2, 0, Math.pow(nz, 2.0));
+    matrixM.setElement(3, 0, 2.0 * nx * ny);
+    matrixM.setElement(4, 0, 2.0 * nx * nz);
+    matrixM.setElement(5, 0, 2.0 * ny * nz);
+
+
+    IMatrix shapeFunction = shape.getShapeFunction(localPoint, e);
+    //IMatrix shapeFunction = shape.getShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);
+    IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(localPoint, e);
+    //IMatrix derivedShapeFunction = shape.getDerivedShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);
+    IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(localPoint, cartesianNodalCoordsMatrix);
+    IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+    //IMatrix matrixC = dg.mountC();
+    //IMatrix matrixC = dg.mountCs();
+    IMatrix matrixC = dg.mountCt();
+
+    IMatrix sCurrent = new IMatrix(matrixM.getNumCol(), matrixB.getNumCol());
+    IMatrix s1 = new IMatrix(matrixM.getNumCol(), matrixC.getNumCol());
+    s1.mulTransposeLeft(matrixM, matrixC);
+    sCurrent.mul(s1, matrixB);
+    sFinal.add(sCurrent);
+
+    ///// TEST
+    IVector stresses = e.getPointDualInternalVariables(localPoint);
+    //double[] displacements = e.getStateVariables();
+    matrixM.transpose();
+    IVector ftest = matrixM.mul(stresses);
+    //System.out.println(" M = " + matrixM.toString());
+    System.out.println(" Stresses = " + stresses.toString());
+    System.out.println(" Result = " + ftest.toString());
+    ///// TEST
+   
     return sFinal;
   }
   
@@ -962,9 +956,9 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       matrixM.setElement(0, 0, Math.pow(nx, 2.0));
       matrixM.setElement(1, 0, Math.pow(ny, 2.0));
       matrixM.setElement(2, 0, Math.pow(nz, 2.0));
-      matrixM.setElement(3, 0, 2.0 * ny * nz);
+      matrixM.setElement(3, 0, 2.0 * nx * ny);
       matrixM.setElement(4, 0, 2.0 * nx * nz);
-      matrixM.setElement(5, 0, 2.0 * nx * ny);
+      matrixM.setElement(5, 0, 2.0 * ny * nz);
       
       IMatrix shapeFunction = shape.getShapeFunction(localPoint, e);
       //IMatrix shapeFunction = shape.getShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);

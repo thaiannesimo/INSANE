@@ -2045,7 +2045,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
   }
 
   @Override
-  public List<IVector> getS() {
+  public IVector getS() {
     // TODO Auto-generated method stub
     return null;
   }

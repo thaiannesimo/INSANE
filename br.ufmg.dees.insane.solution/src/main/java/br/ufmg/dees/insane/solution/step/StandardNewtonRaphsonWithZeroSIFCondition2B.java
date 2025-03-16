@@ -132,15 +132,7 @@ private static final long serialVersionUID = 1L;
   
   private void computeAveragedS() {
     s.zero();
-    List<IVector> sList = assembler.getS();
-    ListIterator<IVector> it = sList.listIterator();
-    int n = 0;
-    while (it.hasNext()) {
-      IVector sVector = it.next();
-      s.add(sVector);
-      n++;
-    }
-    s.scale(1.0 / n);
+    s.set(assembler.getS());
   }
   
   /**

@@ -114,6 +114,7 @@ import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
 import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.apache.commons.math3.exception.NoBracketingException;
 
 import CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle;
 import CGAL.AABB_tree.Object_and_Polyhedron_3_Facet_handle;
@@ -656,9 +657,9 @@ public class SurfaceDiscontinuityByGfem {
     this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
       cohesiveCrackIntegrationOrder = 3;
@@ -821,9 +822,9 @@ public class SurfaceDiscontinuityByGfem {
     this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
       cohesiveCrackIntegrationOrder = 3;
@@ -3594,6 +3595,17 @@ public class SurfaceDiscontinuityByGfem {
     ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
     List<Node> nodesToBeEnrichedWithPolynomialFunction = new ArrayList<Node>();
     ListIterator<Node> nodesFromGfemModel = model.getNodesList().listIterator();
+    
+    // Add ADDITIONAL_STATE_VARIABLE to each node pertaining to the GFemModel - The additional state variables are used only for SIF computation
+    nodesFromGfemModel = model.getNodesList().listIterator();
+    while (nodesFromGfemModel.hasNext()) {
+      Node node = nodesFromGfemModel.next();
+      if (!node.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        DoublePointValues preStateVariables = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE));
+        node.getNodeValues().put(Node.ADDITIONAL_STATE_VARIABLE, preStateVariables); 
+      }
+    }
+    
     if (this.polynomialEnrichmentDegree > 1 && this.polyEnrichedNodes.isEmpty()) {
       ///////////////////////
       //CUBOID REGION FOR POLYNOMIAL ENRICHMENT
@@ -3832,6 +3844,15 @@ public class SurfaceDiscontinuityByGfem {
         }
         twiceEnrichedNode.getNodeValues().replace(Node.STATE_VARIABLE, trimList);
       }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.ADDITIONAL_STATE_VARIABLE, trimList);
+      }
       if (twiceEnrichedNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
         DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.DERIVED_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
@@ -3984,7 +4005,7 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
 
-      // Includes pre derivede state variable relating to polynomial enrichment, if the
+      // Includes pre derived state variable relating to polynomial enrichment, if the
       // node requires this information.
       if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -4001,6 +4022,16 @@ public class SurfaceDiscontinuityByGfem {
         for (int j = 0; j < dofLabels.size(); j++) {
           for (int k = 0; k < nAdditionalPolyDofs; k++) {
             ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
+      
+      // Includes additional state variable relating to polynomial enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
       }
@@ -4202,6 +4233,17 @@ public class SurfaceDiscontinuityByGfem {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
           for (int k = 0; k < nAdditionalSignDofs; k++) {
             ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
+      
+      // Includes additional state variable relating to sign enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
       }
@@ -4499,6 +4541,23 @@ public class SurfaceDiscontinuityByGfem {
           }
         }
       }
+      
+      // Includes additional state variable relating to enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
 
       // Includes derived state variable relating to enrichment, if the node
       // requires this information.
@@ -4605,7 +4664,7 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
     }
-
+    
     /*System.out.println(" POLY ENRICHED NODES: " + " STEP " + this.getnStep());
     ListIterator<Node> polyList = nodesToBeEnrichedWithPolynomialFunction.listIterator();
     while (polyList.hasNext()) {
@@ -4695,13 +4754,21 @@ public class SurfaceDiscontinuityByGfem {
                 computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
                 sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
               }
-              double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
-              double psi = this.getCrackDeflectionAnglePsi(phi, sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2], nu);
-              System.out.println("Tip Vertex " + currentTipVertex.getLabel() + " phi = " + phi + " psi = " + psi);
-              currentTipVertex.setCrackDeflectionAnglePhi(phi);
-              currentTipVertex.setCrackDeflectionAnglePsi(psi);
-              initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
-              numberOfInitialBeta++;
+              double sIF0 = sIFsAtVertex[0];
+              double sIF1 = sIFsAtVertex[1];
+              double sIF2 = sIFsAtVertex[2];
+              System.out.println("SIFs : " + sIF0 + "  " + sIF1 + "  " + sIF2);
+              if (Double.isNaN(sIF0) || Double.isNaN(sIF1) || Double.isNaN(sIF2)) {
+                System.out.println("SIF is NaN!!!" );
+              } else {
+                double phi = this.getCrackDeflectionAnglePhi(sIF0, sIF1, sIF2);
+                double psi = this.getCrackDeflectionAnglePsi(phi, sIF0, sIF1, sIF2, nu);
+                System.out.println("Tip Vertex " + currentTipVertex.getLabel() + " phi = " + phi + " psi = " + psi);
+                currentTipVertex.setCrackDeflectionAnglePhi(phi);
+                currentTipVertex.setCrackDeflectionAnglePsi(psi);
+                initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
+                numberOfInitialBeta++;
+              }
             }
 
             if (!currentTipVertex.isOnBoundary()) {
@@ -4941,11 +5008,13 @@ public class SurfaceDiscontinuityByGfem {
           if (this.isCohesiveCrack()) {
             if (!this.cohesivePropagationWasStarted) {
               this.cohesivePropagationWasStarted = true;
+              //firstCohesivePropagationIsOver = true;
             }
-            if (firstCohesivePropagationIsOver) {
+            /*if (firstCohesivePropagationIsOver) {
               propagation = false;
-            }
+            } */
           }
+          
           ////////////////
           //this.cohesivePropagationWasStarted = true;
           ////////////////
@@ -6786,7 +6855,7 @@ public class SurfaceDiscontinuityByGfem {
             GFemElement elm = (GFemElement) currentElmThatHasPga;
             double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(pga)).getCoords();
             //IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnSurfaceDiscontinuity2(new IPoint3d(naturalCoords), raTotal);
-            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
+            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuityForSIFsComputation(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
             // test - 25/12/2020 - end
             Facet currentFacet = getFacetThatContainsPoint(pga);
             IVector currentFacetNormalVector = null;
@@ -7341,9 +7410,16 @@ public class SurfaceDiscontinuityByGfem {
   private double getCrackDeflectionAnglePhi(double k1, double k2, double k3) {
     UnivariateFunction fct = new SchollmannFunction(k1, k2, k3);
     BrentSolver solver = new BrentSolver(1.0e-16);
-    //double phi = solver.solve(100, fct, -1.0 * Math.PI / 2.0, 1.0 * Math.PI / 2.0);
-    //double phi = solver.solve(100, fct, -1.0 * Math.PI / 2.4, Math.PI / 2.4);
-    double phi = solver.solve(100, fct, 0.0);
+    double phi = 0;
+    try {
+      //phi = solver.solve(100, fct, 0.0);
+      phi = solver.solve(100, fct, -1.0 * Math.PI / 2.0, 1.0 * Math.PI / 2.0);
+      //phi = solver.solve(100, fct, -1.0 * Math.PI / 2.4, Math.PI / 2.4);
+    }
+    catch (NoBracketingException e) {
+      System.err.println("No bracketing exception error. Likely cause: No root in interval [-PI/2...PI/2]");
+      System.err.println(e.getMessage());
+    }
     return phi;
   }
   
@@ -7671,15 +7747,15 @@ public class SurfaceDiscontinuityByGfem {
   public boolean verifiesPropagationCriterion(double ft, double currentCrackFrontAdvance, boolean propagation) throws Exception {
     boolean result = false;
     if (this.isCohesiveCrack) {
-      if (firstCohesivePropagationIsOver) {
+      /*if (firstCohesivePropagationIsOver) {
         result = true;
       } else {
-      //result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
         result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
         if (this.cohesivePropagationWasStarted && result == false) {
           firstCohesivePropagationIsOver = true;
         } 
-      } 
+      } */
+      result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
       if (this.crackAlmostSplitTheSolid) {
         if (this.crackMustCompletelySplitTheSolid) {
           this.crackCompletelySplitTheSolid = true;
