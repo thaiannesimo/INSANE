@@ -17,7 +17,6 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
-import br.ufmg.dees.insane.simulationmanager.vtkwriter.VtkWriter;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -46,18 +45,10 @@ import java.util.ListIterator;
 import java.util.Observable;
 
 public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulationManager {
-
-  private String MicroModelOutputPath = "C:\\temp\\MicroModels";
-  private final String NEW_LINE_SEPARATOR = "\n";
-  private final String COMMA_DELIMITER = ",";
-  private HashMap<String, VtkWriter> vtkWriters = new HashMap<String, VtkWriter>();
-  private double maxLoadFactor = -1.0;
   
   public MultiscaleSimulationManagerOnlyMicroPF() {
     super();
   }
-
- 
   
   private void downscaleDisplacements() {
     MultiscaleDataManager dm = this.getDataManager();
@@ -70,7 +61,7 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
         IPoint3d center = dm.getModelCenter(dg.getLabel());
-        //Reset (conferir, acho que deve voltar para último ponto de equilíbrio) 
+        //Reset 
         stp.resetDpToDefaultValues(microModel);
         stp.resetPfToDefaultValues(microModel);
         for(Node node : boundary) {

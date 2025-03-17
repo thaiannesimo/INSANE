@@ -17,7 +17,6 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
-import br.ufmg.dees.insane.simulationmanager.vtkwriter.VtkWriter;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -45,9 +44,6 @@ import simulationManagerMessages.SolutionOutputMessage;
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
 
-  private String MicroModelOutputPath = "C:\\temp\\MicroModels";
-  private final String NEW_LINE_SEPARATOR = "\n";
-  private final String COMMA_DELIMITER = ",";
 
   /**
    * Constructor.

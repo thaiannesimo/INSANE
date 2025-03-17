@@ -60,6 +60,7 @@ import vtk.vtkPoints;
 import vtk.vtkPolyData;
 import vtk.vtkPolygon;
 import vtk.vtkStringArray;
+import vtk.vtkUnsignedCharArray;
 import vtk.vtkXMLMultiBlockDataWriter;
 import vtk.vtkUnstructuredGrid;
 import vtk.vtkUnstructuredGridWriter;
@@ -665,6 +666,9 @@ public class VtkWriter {
       femPolyData.SetPolys(this.elementsList);
       this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
       this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
+      if(vtkPath.contains("MicroModels")) {
+        this.fillElementsToHomogenize(femPolyData, elementsList);
+      } 
       vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
       writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");
@@ -700,6 +704,24 @@ public class VtkWriter {
     writer.Write();
     t1 = System.currentTimeMillis();
     System.out.println("Writing vtk files: " + (t1 - t0) + " ms.");
+  }
+  
+  private void fillElementsToHomogenize(vtkPolyData femPolyData, ArrayList<Element> elementList) {
+    vtkUnsignedCharArray cellColors = new vtkUnsignedCharArray();
+    cellColors.SetName("HomogenizationCell"); // Defines the array number
+    cellColors.SetNumberOfComponents(1); // 1 component
+
+    for(int i = 0; i < elementList.size(); i++) {
+      Element e = elementList.get(i);
+      if(e.isHomogenizationFlag()) {
+        cellColors.InsertNextTuple1(1);
+      } else {
+        cellColors.InsertNextTuple1(0);
+      }
+    }
+    
+    // Associando o array de cores ao vtkPolyData.
+    femPolyData.GetCellData().SetScalars(cellColors);
   }
   
   /**
