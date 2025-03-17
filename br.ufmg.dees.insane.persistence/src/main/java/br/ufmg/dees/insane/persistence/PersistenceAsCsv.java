@@ -83,7 +83,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     if (o instanceof MultiscaleSimulationManager) {
       SolutionOutputMessage message = (SolutionOutputMessage) arg;
       setPersistence(message);
-      writeFiles();
+      writeFiles(message);
     } else {
       writeFiles();
     }
@@ -93,7 +93,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     setCsvDirectories(message);
     this.model = message.getCurrentModel();
   }
-
+  
   private void writeFiles() {
     if (this.getStep() == 0) {
       this.initVtkWriter();
@@ -101,6 +101,21 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
     // Writing csv files
     this.fillFileFromModelOutputData();
+
+    // Writting vtk files
+    this.writeVtkFiles();
+
+    this.setChanged();
+    this.notifyObservers();
+  }
+
+  private void writeFiles(SolutionOutputMessage message) {
+    if (this.getStep() == 0) {
+      this.initVtkWriter();
+    }
+
+    // Writing csv files
+    this.fillFileFromModelOutputData(message);
 
     // Writting vtk files
     this.writeVtkFiles();
@@ -142,6 +157,14 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvStepsInfo();
+  }
+  
+  public void fillFileFromModelOutputData(SolutionOutputMessage message) {
+    this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
+    if(!message.isMicroscaleModel()) {
+      this.fillCsvStepsInfo();      
+    }
   }
 
   public void fillCsvStepsInfo() {
@@ -1137,15 +1160,11 @@ public class PersistenceAsCsv extends PersistenceAsXml {
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_11,
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_22,
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_33};
-              // cvLabels = new String[] {
-              // PhaseFieldStaggeredConstitutiveModel.Y,
-              // PhaseFieldStaggeredConstitutiveModel.Y_MAX,
-              // PhaseFieldStaggeredConstitutiveModel.DW_DPHI,
-              // PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM,
-              // PhaseFieldMacroscaleConstitutiveModel.PHI_HOM,
-              // PhaseFieldMacroscaleConstitutiveModel.Q_NORM,
-              // PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM,
-              // PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI};
+              cvLabels = new String[] {
+                PhaseFieldStaggeredConstitutiveModel.PHI,
+                PhaseFieldStaggeredConstitutiveModel.STRESS,
+                PhaseFieldStaggeredConstitutiveModel.STRAINS
+              };
 
             } else {
               cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI,
