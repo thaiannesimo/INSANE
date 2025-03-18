@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
 import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManager;
+import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManagerOnlyMicroPF;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
@@ -227,9 +228,13 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       int dpIteration = 1;
 
       if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-        iteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getCurrentGlobalIteration();
-        pfIteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getTotalIterationsFi();
-        dpIteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getTotalIterationsDp();
+        if(this.getSimulationManager() instanceof MultiscaleSimulationManagerOnlyMicroPF) {
+          iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
+        } else {
+          iteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getCurrentGlobalIteration();
+          pfIteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getTotalIterationsFi();
+          dpIteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getTotalIterationsDp();
+        }
       } else {
         iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
       }
