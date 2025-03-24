@@ -88,6 +88,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   private void initHomogenizationFlag(Model microModel) {
     for (Element e : microModel.getElementsList()) {
       e.setHomogenizationFlag(true);
+      e.setLastEquilibriumHomogenizationFlag(true);
     }
   }
 
@@ -133,6 +134,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         IPoint3d center = dm.getModelCenter(dg.getLabel());
         // Reset
         stp.resetDpToDefaultValues(microModel);
+        stp.resetHomogenizationFlagToDefaultValues(microModel);
         for (Node node : boundary) {
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
@@ -494,6 +496,13 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           node.setNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE, new DoublePointValues(dpv));
         }
       }
+    }
+  }
+  
+  protected void setLastEquilibriumHomogenizationRegionValues() {
+    Model macro = this.getDataManager().getModel();
+    for (Element e : macro.getElementsList()) {
+      e.setLastEquilibriumHomogenizationFlag(e.isHomogenizationFlag());      
     }
   }
 

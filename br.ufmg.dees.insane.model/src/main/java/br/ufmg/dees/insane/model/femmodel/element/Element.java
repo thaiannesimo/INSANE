@@ -216,6 +216,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** Tag that indicates whether any dgn of this element had changed or not. */
   private boolean hasChangedDegeneration = false; // RandomParticleDistributionModel
   private boolean homogenizationFlag;
+  private boolean previousHomogenizationFlag;
+  private boolean lastEquilibriumHomogenizationFlag;
 
 
   /**
@@ -2256,5 +2258,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
     return homogenizationFlag;
   }
   
+  public void setPreviousHomogenizationFlag(boolean previousHomogenizationFlag) {
+    this.previousHomogenizationFlag = previousHomogenizationFlag;
+  }
+  
+  public boolean isPreviousHomogenizationFlag() {
+    return previousHomogenizationFlag;
+  }
 
+  public boolean isLastEquilibriumHomogenizationFlag() {
+    return lastEquilibriumHomogenizationFlag;
+  }
+
+  public void setLastEquilibriumHomogenizationFlag(boolean lastEquilibriumHomogenizationFlag) {
+    this.lastEquilibriumHomogenizationFlag = lastEquilibriumHomogenizationFlag;
+  }
+  
 }

@@ -79,6 +79,15 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     }
     
   }
+  
+  public void resetHomogenizationFlagToDefaultValues(Model model) {        
+    if(model instanceof FemModel) {
+      for(Element element : model.getElementsList()) {
+        element.setHomogenizationFlag(element.isLastEquilibriumHomogenizationFlag());
+      }
+    }
+    
+  }
 
   @Override
   public void applyBoundaryConditions(Model model, Solution solution, Conditions conditions, String stateVarBcId, String dualVarBcId) {
@@ -876,13 +885,16 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
   
   public static void setModelForHomogenization(Model model) {
-//    Descomentar essas linhas e comentar as demais caso não queira homogeneização seletiva
-//    for(Element e : model.getElementsList()) {
-//      e.setHomogenizationFlag(true);
-//    }
     double average = getAverageRVEScalar(model, PhaseFieldStaggeredConstitutiveModel.SHAO);
     int count_elements = 0;
     for(Element e : model.getElementsList()) {
+      
+//      e.setPreviousHomogenizationFlag(e.isHomogenizationFlag());
+//      
+//      if(!e.isHomogenizationFlag()) {
+//        continue;
+//      }
+      
       if(willHomogenize(e, average)) {
         e.setHomogenizationFlag(true);
         count_elements = count_elements + 1;

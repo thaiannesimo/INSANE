@@ -294,6 +294,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
     }
     this.currentError = conv.getError();
+    System.out.println("Macroescala ====> Iteração: " + currentIteration + "; Erro: " + currentError);
   }
 
   @Override

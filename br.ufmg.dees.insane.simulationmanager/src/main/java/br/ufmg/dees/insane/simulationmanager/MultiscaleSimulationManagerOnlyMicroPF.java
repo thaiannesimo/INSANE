@@ -43,6 +43,7 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
         //Reset 
         stp.resetDpToDefaultValues(microModel);
         stp.resetPfToDefaultValues(microModel);
+        stp.resetHomogenizationFlagToDefaultValues(microModel);
         for(Node node : boundary) {
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
@@ -193,8 +194,9 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
       setLastEquilibriumPfValues();
       setLastEquilibriumDpValues();
+      setLastEquilibriumHomogenizationRegionValues();
       updateMicroscaleModels();
-      setModelsForHomogenization();
+      //setModelsForHomogenization();
 
       generateMacroModelOutput();
       generateMicroModelOutput();
@@ -202,6 +204,7 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
     else if(o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
       runMicroscaleModels("Displacements");
+      setModelsForHomogenization();
       upscaleDisplacements();
     }
   }
