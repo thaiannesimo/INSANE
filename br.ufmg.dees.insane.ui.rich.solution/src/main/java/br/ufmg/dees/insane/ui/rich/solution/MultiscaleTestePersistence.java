@@ -12,11 +12,11 @@ import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetu
 import br.ufmg.dees.insane.solution.Solution;
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.HashMap;
 
 import javax.xml.namespace.QName;
 
-import org.apache.axiom.om.OMAttribute;
 import org.apache.axiom.om.OMElement;
 import org.apache.commons.math3.util.Pair;
 
@@ -24,11 +24,11 @@ public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
 
-  static final String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\65x65_Dist1_Mesh=1.5RVE1.xml", "C:\\temp\\65x65_Dist1_Mesh=1.5RVE2.xml" };
-  static final String MACROSCALE_PATH = "C:\\temp\\MacroBharaliMicroHtrg.xml";
+  private static String[] MICROSCALE_PATHS = new String[] { "65x65_Dist1_Mesh=1.5RVE1.xml", "65x65_Dist1_Mesh=1.5RVE2.xml" };
+  private static String MACROSCALE_PATH = "MacroBharaliMicroHtrg.xml";
 
   public static void main(String[] args) throws Exception {
-
+    SetPaths(args);
     final long startTimeAnalysis = System.currentTimeMillis();
 
     PersistenceAsCsv p = new PersistenceAsCsv();
@@ -137,6 +137,15 @@ public class MultiscaleTestePersistence {
       e.printStackTrace();
     }
     return map;
+  }
+  
+  private static void SetPaths(String[] args) {
+    if(args.length > 1) {
+      MACROSCALE_PATH = args[0];
+      MICROSCALE_PATHS = Arrays.copyOfRange(args, 1, args.length - 1);
+    }
+    System.out.println("Macroscale file :" + MACROSCALE_PATH);
+    System.out.println("Microscale files :" + MICROSCALE_PATHS.toString());
   }
 
   // private static HashMap<String,Model>
