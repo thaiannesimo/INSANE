@@ -24,8 +24,8 @@ public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
 
-  private static String[] MICROSCALE_PATHS = new String[] { "65x65_Dist1_Mesh=1.5RVE1.xml", "65x65_Dist1_Mesh=1.5RVE2.xml" };
-  private static String MACROSCALE_PATH = "MacroBharaliMicroHtrg.xml";
+  private static String[] MICROSCALE_PATHS = new String[] { "/home/hugo/input-files/65x65_Dist1_Mesh=1.5RVE1.xml", "/home/hugo/input-files/65x65_Dist1_Mesh=1.5RVE2.xml" };
+  private static String MACROSCALE_PATH = "/home/hugo/input-files/MacroBharaliMicroHtrg.xml";
 
   public static void main(String[] args) throws Exception {
     SetPaths(args);
@@ -140,12 +140,13 @@ public class MultiscaleTestePersistence {
   }
   
   private static void SetPaths(String[] args) {
+    System.out.println("args :" + String.join(",", args));
     if(args.length > 1) {
       MACROSCALE_PATH = args[0];
-      MICROSCALE_PATHS = Arrays.copyOfRange(args, 1, args.length - 1);
+      MICROSCALE_PATHS = Arrays.copyOfRange(args, 1, args.length);
     }
     System.out.println("Macroscale file :" + MACROSCALE_PATH);
-    System.out.println("Microscale files :" + MICROSCALE_PATHS.toString());
+    System.out.println("Microscale files :" + String.join(",", MICROSCALE_PATHS));
   }
 
   // private static HashMap<String,Model>
