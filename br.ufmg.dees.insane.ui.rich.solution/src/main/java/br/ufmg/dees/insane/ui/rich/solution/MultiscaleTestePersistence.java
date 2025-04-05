@@ -46,6 +46,7 @@ public class MultiscaleTestePersistence {
       p.setId("Main");
       p.init();
       MultiscaleSimulationManager sm = (MultiscaleSimulationManager) p.getSimulationManager();
+      sm.setNumberOfThreads(p.getNumberOfThreads(MACROSCALE_PATH));
       sm.addObserver(p);
 
       SinglePhysicsMultiscaleSetuper setuper = sm.getSetuper();

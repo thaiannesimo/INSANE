@@ -15824,6 +15824,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  public int getNumberOfThreads(String fileName) throws Exception {
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement sm = elementRoot.getFirstChildWithName(new QName(ns, "SimulationManager"));
+      OMElement nt = sm.getFirstChildWithName(new QName(ns, "NumberOfThreads"));
+      return Integer.parseInt(nt.getText());
+      
+    } catch(Exception e) {
+      System.out.println("Error in defining number of threads. Returning 1 as default.");
+      return 1;
+    }
+  }
+  
   // END OF FILLFILEFROMMODEL
 
   /**
@@ -16093,10 +16106,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         Exception e = new Exception(validationMsg);
-        IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-        IConsole.println("Exception:\n" + e.getMessage());
-        IConsole.setShow(true);
-        IConsole.getConsole().setVisible(true);
+        //IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+        //IConsole.println("Exception:\n" + e.getMessage());
+        //IConsole.setShow(true);
+        //IConsole.getConsole().setVisible(true);
       }
       parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
@@ -16112,10 +16125,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // docElement=builder.getDocument();
       return elem;
     } catch (Exception e) {
-      IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-      IConsole.println("Exception:\n" + e.getLocalizedMessage());
-      IConsole.setShow(true);
-      IConsole.getConsole().setVisible(true);
+      //IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+      //IConsole.println("Exception:\n" + e.getLocalizedMessage());
+      //IConsole.setShow(true);
+      //IConsole.getConsole().setVisible(true);
       throw new Exception(e.getLocalizedMessage());
     }
   } // end of readXmlFile

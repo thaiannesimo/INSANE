@@ -35,6 +35,7 @@ import simulationManagerMessages.SolutionOutputMessage;
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
 
+  private int numberOfThreads = 1;
 
   /**
    * Constructor.
@@ -316,7 +317,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     var step = solution.getStep();
     try {
 
-      System.out.println("Checking global convergence of model: " + step.getAssembler().getModel().getLabel());
+      //System.out.println("Checking global convergence of model: " + step.getAssembler().getModel().getLabel());
 
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).residue();
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).getXpAndXq();
@@ -526,6 +527,14 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         notifyObservers(new SolutionOutputMessage(micro, true));
       }
     }
+  }
+
+  public int getNumberOfThreads() {
+    return numberOfThreads;
+  }
+
+  public void setNumberOfThreads(int numberOfThreads) {
+    this.numberOfThreads = numberOfThreads;
   }
 
 }

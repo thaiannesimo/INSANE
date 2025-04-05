@@ -307,13 +307,12 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     }
     this.currentError = conv.getError();
     
-    DecimalFormat fmt = new DecimalFormat();
-    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-    fsym.setDecimalSeparator('.');
-    fmt.setDecimalFormatSymbols(fsym);
-    fmt.applyPattern("0.0000E00");
-    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
-        ", Disp. Ite. = " + currentIteration + ", Disp. Error = " + fmt.format(conv.getError()));
+    //DecimalFormat fmt = new DecimalFormat();
+    //DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    //fsym.setDecimalSeparator('.');
+    //fmt.setDecimalFormatSymbols(fsym);
+    //fmt.applyPattern("0.0000E00");
+    //System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + ", Disp. Ite. = " + currentIteration + ", Disp. Error = " + fmt.format(conv.getError()));
   }
 
   /**
@@ -323,13 +322,12 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     Convergence conv = new Convergence(tolerance);
     convResultFi = conv.checkConvergence(dxFi, xFi);
     
-    DecimalFormat fmt = new DecimalFormat();
-    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-    fsym.setDecimalSeparator('.');
-    fmt.setDecimalFormatSymbols(fsym);
-    fmt.applyPattern("0.0000E00");
-    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
-        ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(conv.getError()));
+    //DecimalFormat fmt = new DecimalFormat();
+    //DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    //fsym.setDecimalSeparator('.');
+    //fmt.setDecimalFormatSymbols(fsym);
+    //fmt.applyPattern("0.0000E00");
+    //System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(conv.getError()));
   }
   
   /**
@@ -347,12 +345,12 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       bothConvergence = false;
     }
     
-    DecimalFormat fmt = new DecimalFormat();
-    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-    fsym.setDecimalSeparator('.');
-    fmt.setDecimalFormatSymbols(fsym);
-    fmt.applyPattern("0.0000E00");
-    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + ", G. Error = " + fmt.format(conv.getError()));
+    //DecimalFormat fmt = new DecimalFormat();
+    //DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    //fsym.setDecimalSeparator('.');
+    //fmt.setDecimalFormatSymbols(fsym);
+    //fmt.applyPattern("0.0000E00");
+    //System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + ", G. Error = " + fmt.format(conv.getError()));
   }
 
   /**
