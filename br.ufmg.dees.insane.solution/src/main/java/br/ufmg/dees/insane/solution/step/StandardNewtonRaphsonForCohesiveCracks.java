@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.solution.step;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -55,6 +56,8 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   protected IVector dx_ext;
   protected IVector dxp_ext;
   protected IVector dxq_ext;
+  //protected double lambda_ext;
+  //protected double loadFactorTotal_ext;
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
 
@@ -62,6 +65,8 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   
   public StandardNewtonRaphsonForCohesiveCracks() {
     super(); 
+    //lambda_ext = 0;
+    //loadFactorTotal_ext = 0;
   }
 
   @Override
@@ -90,6 +95,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     r.add(getConstantLoad());
     
     r_ext = new IVector(getProportionalLoad());
+    //r_ext.scale(loadFactorTotal_ext);
     r_ext.scale(loadFactorTotal);
     r_ext.add(getConstantLoad());
 
@@ -135,6 +141,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         }
       } else {
         lf = is.getCorrector();
+        //this.setExternalLambda();
       }
       
       this.assignStepState(lf);
@@ -196,12 +203,15 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     assembler.setXu(x);
     r.add(p.scale2(lambda));
     
+    //dx_ext.add(dxp_ext.scale2(lambda_ext), dxq_ext);
     dx_ext.add(dxp_ext.scale2(lambda), dxq_ext);
     x_ext.add(dx_ext);
     ((GFemAssembler) assembler).setAdditionalXu(x_ext);
+    //r_ext.add(p.scale2(lambda_ext));
     r_ext.add(p.scale2(lambda));
     
     loadFactorTotal += lambda;
+    //loadFactorTotal_ext += lambda_ext;
   }
   
   @Override
@@ -216,5 +226,16 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     this.f_ext = assembler.getFp();
     q_ext.sub(r_ext, this.f_ext);
   }
+  
+  /*protected void setExternalLambda() {
+    double lmbd = 0;
+    if (this.is instanceof DisplacementControl) {
+      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
+      double control = ((DisplacementControl) this.is).getLoadFactorControl();
+      lmbd = (-this.dxq_ext.getElement(eqCtrl - 1) / this.dxp_ext.getElement(eqCtrl - 1));
+      lmbd = lmbd * control;
+    }
+    this.lambda_ext = lmbd;
+  } */
 
 }

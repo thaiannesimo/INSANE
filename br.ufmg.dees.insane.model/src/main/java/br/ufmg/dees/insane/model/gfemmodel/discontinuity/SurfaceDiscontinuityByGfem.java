@@ -4744,22 +4744,24 @@ public class SurfaceDiscontinuityByGfem {
           currentCrackTipPointsOutside.clear();
           List<Vertex> currentTipVertices = this.getSurfaceTip();
           ListIterator<Vertex> currentTipVerticesIt = currentTipVertices.listIterator();
+          int nOfNegativeSIFs = 0;
           while (currentTipVerticesIt.hasNext()) {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
             if (this.computeCrackDirectionUsingSiFs == true) {
               // Computation of SIFs
+              computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
               double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
-              if (sIFsAtVertex == null) {
-                computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
-                sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
-              }
+              
               double sIF0 = sIFsAtVertex[0];
               double sIF1 = sIFsAtVertex[1];
               double sIF2 = sIFsAtVertex[2];
               System.out.println("SIFs : " + sIF0 + "  " + sIF1 + "  " + sIF2);
               if (Double.isNaN(sIF0) || Double.isNaN(sIF1) || Double.isNaN(sIF2)) {
                 System.out.println("SIF is NaN!!!" );
+              } else if (sIF0 < 0) {
+                System.out.println("SIF for Mode I is negative! " + "SIF = " + sIF0);
+                nOfNegativeSIFs++;
               } else {
                 double phi = this.getCrackDeflectionAnglePhi(sIF0, sIF1, sIF2);
                 double psi = this.getCrackDeflectionAnglePsi(phi, sIF0, sIF1, sIF2, nu);
@@ -4768,6 +4770,13 @@ public class SurfaceDiscontinuityByGfem {
                 currentTipVertex.setCrackDeflectionAnglePsi(psi);
                 initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
                 numberOfInitialBeta++;
+              }
+              if (nOfNegativeSIFs == currentTipVertices.size()) {
+                System.out.println("Number of negative SIF Mode I = " + nOfNegativeSIFs);
+                System.out.println("Number of crack tip vertices = " + currentTipVertices.size());
+                System.out.println("SIF for Mode I is negative for all crack tip points!");
+                System.out.println("The crack direction will be computed WITHOUT SIFs");
+                this.computeCrackDirectionUsingSiFs = false;
               }
             }
 
@@ -4850,9 +4859,9 @@ public class SurfaceDiscontinuityByGfem {
               this.removePointsFromList(this.updatedSurfaceVerticesOutside, previousSurfaceTipPoints);
               int lastPosition = this.polyhedron3List.size() - 1;
               this.polyhedron3List.remove(lastPosition);
-              if (this.geometryHandler.treatGeometry1()) {
-                currentCrackFrontAdvance = 1.5 * currentCrackFrontAdvance;
-              }
+              currentCrackFrontAdvance = 0.5 * currentCrackFrontAdvance;
+              // slightly adjust the crack propagation direction in order to solve the geometry problem
+              
               this.geometryHandler.setTreatGeometry1(false);
               this.geometryHandler.setTreatGeometry2(false);
               System.out.println("There was treatment of the surface discontinuity geometry!!!");
@@ -4872,7 +4881,7 @@ public class SurfaceDiscontinuityByGfem {
             this.geometryHandler.initCut(this.totalUpdatedSurfaceOutsideBoundaries, this.numAddBranchEnrLayers, this.numberOfBranchFunctions);
             
             loopCounter++;
-          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 2);
+          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 3);
           
           if (this.checkIfCrackHasSplitSolidAlmostEntirely() == true && this.crackCompletelySplitTheSolid == false) {
             System.out.println("=================================================================");
@@ -6839,8 +6848,8 @@ public class SurfaceDiscontinuityByGfem {
         double raFinal = Double.POSITIVE_INFINITY;
         //System.out.println("Number of DCM points in only sign enriched list : " + raListOnlySignEnriched.size());
         double surfaceLength = raList.get(raList.size() - 1);
-        raInit = 0.1 * surfaceLength;
-        raFinal = 0.9 * surfaceLength;
+        raInit = 0.67 * surfaceLength;
+        raFinal = 0.99 * surfaceLength;
         ListIterator<Double> raTotalListIterator = raTotalList.listIterator();
         while (raTotalListIterator.hasNext()) {
           double raTotal = raTotalListIterator.next();
@@ -6854,8 +6863,16 @@ public class SurfaceDiscontinuityByGfem {
             //IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga, currentElmThatHasPga);
             GFemElement elm = (GFemElement) currentElmThatHasPga;
             double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(pga)).getCoords();
-            //IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnSurfaceDiscontinuity2(new IPoint3d(naturalCoords), raTotal);
-            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuityForSIFsComputation(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
+            IVector globalDispJumpRa;
+            if (this.isCohesiveCrack()) {
+              globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuityForSIFsComputation(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
+            } else {
+              globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
+            }
+            
+            //IVector globalDispJumpRa1 = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuityForSIFsComputation(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
+            //IVector globalDispJumpRa2 = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
+            
             // test - 25/12/2020 - end
             Facet currentFacet = getFacetThatContainsPoint(pga);
             IVector currentFacetNormalVector = null;
@@ -6866,8 +6883,22 @@ public class SurfaceDiscontinuityByGfem {
             }
             if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
               globalDispJumpRa.scale(-1.0);
-              //System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString() + " was multiplied by -1");
+              //System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString() + " is opposed to normal direction and was multiplied by -1");
             }
+            
+            /*
+             * if (globalDispJumpRa1.dot(currentFacetNormalVector) < 0) {
+             * System.out.println("======> The displacement jump 1 at " + pga[0]
+             * + " " + pga[1] + " " + pga[2] + " " + " = " +
+             * globalDispJumpRa1.toString() +
+             * " is opposed to normal direction"); } if
+             * (globalDispJumpRa2.dot(currentFacetNormalVector) < 0) {
+             * System.out.println("======> The displacement jump 2 at " + pga[0]
+             * + " " + pga[1] + " " + pga[2] + " " + " = " +
+             * globalDispJumpRa2.toString() +
+             * " is opposed to normal direction"); }
+             */
+            
             IMatrix rotation = new IMatrix(3, 3);
             rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
             rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
@@ -7143,7 +7174,11 @@ public class SurfaceDiscontinuityByGfem {
         double[] sIFs = this.getsIFsAtVertices().get(vertex);
         content.append("VERTEX ").append(vertex.getLabel()).append(" - COORDS = ").append(fmt1.format(vertex.getCoords().getX())).append(" ");
         content.append(fmt1.format(vertex.getCoords().getY())).append(" ").append(fmt1.format(vertex.getCoords().getZ())).append(" - ");
-        content.append("K_I = ").append(fmt1.format(sIFs[0])).append(" K_II = ").append(fmt1.format(sIFs[1])).append(" K_III = ").append(fmt1.format(sIFs[2]));
+        if (sIFs != null) {
+          content.append("K_I = ").append(fmt1.format(sIFs[0])).append(" K_II = ").append(fmt1.format(sIFs[1])).append(" K_III = ").append(fmt1.format(sIFs[2]));
+        } else {
+          content.append("K_I = null").append(" K_II = null").append(" K_III = null");
+        }
         content.append("\r\n");
       }
       
@@ -7449,9 +7484,14 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   private double getCrackDeflectionAnglePsi(double phi, double k1, double k2, double k3, double nu) {
-    return (1.0 / 2.0) * Math.atan((8.0 * k3 * Math.cos(phi / 2.0))
-        / (k1 * ((3.0 - 8.0 * nu) * Math.cos(phi / 2.0) + Math.cos(3.0 * phi / 2.0)) 
-            - k2 * ((3.0 - 8.0 * nu) * Math.sin(phi / 2.0) + 3.0 * Math.sin(3.0 * phi / 2.0))));
+    double psi = (1.0 / 2.0) * Math.atan((8.0 * k3 * Math.cos(phi / 2.0))
+          / (k1 * ((3.0 - 8.0 * nu) * Math.cos(phi / 2.0) + Math.cos(3.0 * phi / 2.0)) 
+              - k2 * ((3.0 - 8.0 * nu) * Math.sin(phi / 2.0) + 3.0 * Math.sin(3.0 * phi / 2.0))));
+    if (Double.isNaN(psi)) {
+      psi = 0;
+      System.out.println("PSI is NaN and was set to zero!!!");
+    }
+    return psi;
   }
   
   /**
@@ -7470,6 +7510,11 @@ public class SurfaceDiscontinuityByGfem {
       } 
       double wj = currentTipVertex.getVerticalDisplacementW();
       double phij = currentTipVertex.getCrackDeflectionAnglePhi();
+      if (this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) {
+        // slightly adjust the crack propagation direction in order to solve the geometry problem
+        phij = 1.1 * phij;
+        System.out.println("The crack deflection angle was slightly adjusted!");
+      }
       double dj1 = (deltaAj * Math.cos(phij)) -  (wj * Math.sin(phij));
       double dj2 = (deltaAj * Math.sin(phij)) +  (wj * Math.cos(phij));
       double dj3 = 0;
@@ -7964,7 +8009,7 @@ public class SurfaceDiscontinuityByGfem {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= 0.98 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria > (0.9 * numberOfTipVertices);
+    result = averagedSigma1 >= 1.0 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
@@ -10495,6 +10540,7 @@ public class SurfaceDiscontinuityByGfem {
   
   private void averageAdvanceVectorForAllTipVertices() {
     IVector averagedDjGlobal = new IVector(3);
+    IVector averagedNormalVector = new IVector(3);
     averagedDjGlobal.setAllElements(0.0);
     int nVertices = 0;
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
@@ -10503,25 +10549,26 @@ public class SurfaceDiscontinuityByGfem {
       if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
         IVector currentDjGlobal = currentTipVertex.getAdvanceVectorDj();
         averagedDjGlobal.set(averagedDjGlobal.add2(currentDjGlobal));
+        IVector currentNormalVector = currentTipVertex.getNormalVector();
+        averagedNormalVector.set(averagedNormalVector.add2(currentNormalVector));
         nVertices++;
       }
     }
     averagedDjGlobal.set(averagedDjGlobal.scale2(1.0 / (double) nVertices));
+    averagedNormalVector.set(averagedNormalVector.scale2(1.0 / (double) nVertices));
+    IVector orthoVector = averagedNormalVector.scaleVector(averagedDjGlobal.scaleVector(0.1).norm());
     
     boolean shiftAdvanceVector = false;
 
     currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
-      //if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
-        if (this.geometryHandler.treatGeometry2() && currentTipVertex.getAveragedPreviousAdvanceVectorDj() != null) {
-          IVector previousVector = currentTipVertex.getAveragedPreviousAdvanceVectorDj();
-          averagedDjGlobal.set(averagedDjGlobal.add2(previousVector.scale2(0.1)));
+        if (this.geometryHandler.treatGeometry2()) {
+          averagedDjGlobal.set(averagedDjGlobal.add2(orthoVector));
           shiftAdvanceVector = true;
         }
         currentTipVertex.setAdvanceVectorDj(averagedDjGlobal);
         currentTipVertex.setAveragedPreviousAdvanceVectorDj(averagedDjGlobal);
-      //}
     }
     if (shiftAdvanceVector) {
       System.out.println();
@@ -10540,6 +10587,10 @@ public class SurfaceDiscontinuityByGfem {
 
   public void setGlobalDisplacementJumpSignalHasBeenChanged(boolean globalDisplacementJumpSignalHasBeenChanged) {
     this.globalDisplacementJumpSignalHasBeenChanged = globalDisplacementJumpSignalHasBeenChanged;
+  }
+  
+  public void adjustCrackPropagationDirection() {
+    
   }
   
 }

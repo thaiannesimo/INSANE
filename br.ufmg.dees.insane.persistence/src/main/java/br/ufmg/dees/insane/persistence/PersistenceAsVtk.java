@@ -1651,7 +1651,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       int nStepAvgdStresses = surfaceDiscontinuity.getNumberOfStepsUsingAveragedStressesForCrackDirectionComputation();
       if (nStep >= nStepAvgdStresses || surfaceDiscontinuity.isComputeCrackDirectionUsingSiFs()) {
         surfaceDiscontinuity.clearsIFsAtVertices();
-        surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+        //surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
       }
     }
   }
