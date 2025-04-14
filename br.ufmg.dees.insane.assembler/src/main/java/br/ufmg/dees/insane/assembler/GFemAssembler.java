@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemMicromorphicMediaParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -378,7 +378,7 @@ public class GFemAssembler extends FemAssembler {
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable vector
      
-      IVector ePressureLoad = ((GFemMicromorphicMediaParametric) element.getProblemDriver()).getElementPressureLoad(element);
+      IVector ePressureLoad = ((GFemParametric) element.getProblemDriver()).getElementPressureLoad(element);
       
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];

@@ -2160,11 +2160,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         model.setProblemDriver(probDriver);
         
         // Read "<PressureLoad ...>"
-        if (probDriver instanceof GFemMicromorphicMediaParametric) {
+        if (probDriver instanceof GFemParametric) {
           try {
             OMElement pLoad = xmlElement.getFirstChildWithName(new QName(ns, "PressureLoad"));
             text = pLoad.getText().trim();
-            ((GFemMicromorphicMediaParametric) probDriver).setPressureLoadValue(Double.parseDouble(text));
+            ((GFemParametric) probDriver).setPressureLoadValue(Double.parseDouble(text));
 
           } catch (Exception e) {
             System.out.println("No pressure load!");

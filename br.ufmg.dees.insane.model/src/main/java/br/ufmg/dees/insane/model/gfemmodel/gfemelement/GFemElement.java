@@ -1300,7 +1300,12 @@ public class GFemElement extends ParametricElement {
 
     IVector crackDofs = new IVector(n.getNumCol());
 
-    int dominion = this.getAnalysisModel().getDominion();
+    int dominion;
+    if (this.getAnalysisModel() instanceof MicromorphicMediaPlane) {
+      dominion = 6;
+    } else {
+      dominion = this.getAnalysisModel().getDominion();
+    }
 
     PointValues dofLabels;
     PointValues degreesOfFreedom;
@@ -1317,6 +1322,7 @@ public class GFemElement extends ParametricElement {
     }
 
     final IVector globalDisplacements = n.mul(crackDofs);
+    
     IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
     IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
 //    if (discontinuityType.equals("DiscontinuityByGFEM")) {
@@ -1334,7 +1340,7 @@ public class GFemElement extends ParametricElement {
     // The transformation matrix of the global system (XYZ) to the crack local
     // system (normal x tangential).
     IMatrix l = new IMatrix(dominion, dominion);
-    if (dominion == 2) {
+    if (this.getAnalysisModel().getDominion() == 2) {
       double cos = crackOrientation.getElement(1);
       double sin = -crackOrientation.getElement(0);
       l.setElement(0, 0, cos);

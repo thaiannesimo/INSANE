@@ -54,17 +54,15 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
 
   private static final long serialVersionUID = 1L;
   
-//  public double pLoad = 0.003; //utilizado para teste inicial com trinca inicial na flexão
-  
-  public double pLoad;
-  
-  public void setPressureLoadValue(double pLoad){
-    this.pLoad = pLoad;
-  }
-  
-  public double getPressureLoadValue() {
-    return pLoad;
-  }
+//  public double pLoad; // retirado desse ponto pois foi implementado em GFemParametric
+//  
+//  public void setPressureLoadValue(double pLoad){
+//    this.pLoad = pLoad;
+//  }
+//  
+//  public double getPressureLoadValue() {
+//    return pLoad;
+//  }
   
   @Override
   public String getLabel() {
@@ -304,14 +302,20 @@ public class GFemMicromorphicMediaParametric extends GFemParametric {
       
       IMatrix lt = l.transpose3();
       
+      // to calculate the crack opening in the crack extremity nodes
+      double[][] naturalCoordsNodes = {{0,-1,0,0},{0,1,0,0}};
+      IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoordsNodes[0], keys.get(i), ((GFemElement) e).getDiscontinuityType());
+      System.out.println("Crack opening " + crackOpening);
+      crackOpening = ((GFemElement) e).getCrackOpening(naturalCoordsNodes[1], keys.get(i), ((GFemElement) e).getDiscontinuityType());
+      System.out.println("Crack opening " + crackOpening);
+      
       
       gns = ((GFemElement) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-        
-        //IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i), ((GFemElement) e).getDiscontinuityType());
 
+        
         aux2 = true;
         
         IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);

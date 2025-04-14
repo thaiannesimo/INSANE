@@ -318,8 +318,7 @@ public class DiscontinuityByGfem {
           elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " " + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
     }
     
-    //Sets cohesion (adicionado apenas para a criação de pontos de integração ao longo de uma trinca inicial para integração de carga de pressão -
-    //parâmetros de coesão estão zerados)
+    //Create integration points for the crack
     for (int i = 0; i < elemDiscontinuity.size(); i++) {
       this.setsCrackIntegrationPoints(elemDiscontinuity.get(i));
     }
@@ -764,9 +763,37 @@ public class DiscontinuityByGfem {
     if (extremityElements[0] == extremityElements[1]) {
       this.firstElement = extremityElements[0];
       this.lastElement = extremityElements[0]; // Initializes this discontinuity with only one element.
-    } else {
-      // TO-DO (inicialmente, utiliza o critério do elemento com maior valor das tensões principais para escolher qual elemento receberá a descontinuidade
-      System.out.println("\nError (not implemented in buildCrack)");
+    } else { //selects the element with the larger value for damage
+      
+      ArrayList<Double> damageValues;
+      ListIterator<Degeneration> mps;
+
+      // Damage values in the element stored in extremityElements[0].
+      damageValues = new ArrayList<Double>();
+      mps = extremityElements[0].getDegenerations().listIterator();
+      while (mps.hasNext()) {
+        damageValues.add((Double) mps.next().getRepresentation().getConstitutiveVariables("SDAMAGE"));
+      }
+      final double damageExtremityElement0 = Collections.max(damageValues);
+
+      //Damage values in the element stored in extremityElements[1].
+      damageValues = new ArrayList<Double>();
+      mps = extremityElements[1].getDegenerations().listIterator();
+      while (mps.hasNext()) {
+        damageValues.add((Double) mps.next().getRepresentation().getConstitutiveVariables("SDAMAGE"));
+      }
+      double damageExtremityElement1 = Collections.max(damageValues);
+
+      // Evaluates the element at larger damage and sets the first element of
+      // this discontinuity.
+      if (damageExtremityElement0 >= damageExtremityElement1) {
+        this.firstElement = extremityElements[0];
+        this.lastElement = extremityElements[0]; // Initializes this discontinuity with only one element.
+      } else {
+        this.firstElement = extremityElements[1];
+        this.lastElement = extremityElements[1]; // Initializes this discontinuity with only one element.
+      }
+    
     }
 
     // Sets the first and the last point of this (initial) discontinuity.
@@ -2633,9 +2660,50 @@ public class DiscontinuityByGfem {
       }
 
     }
-
-    // TO-DO: The change in direction of the previous segment to the current segment is
+    
+    // The change in direction of the previous segment to the current segment is
     // limited to 30 degrees.
+    IPoint3d previousDirection = new IPoint3d(tip.getX() - previousPoint.getX(), tip.getY() - previousPoint.getY(), tip.getZ() - previousPoint.getZ());
+    double scale = 1.0 / (tip.distance(previousPoint));
+    previousDirection.scale(scale);
+
+    IMatrix t = new IMatrix(3, 3);
+    double cos = previousDirection.getX();
+    double sin = previousDirection.getY();
+    t.setElement(0, 0, cos);
+    t.setElement(0, 1, sin);
+    t.setElement(1, 0, -sin);
+    t.setElement(1, 1, cos);
+    t.setElement(2, 2, 1.0);
+
+    IMatrix tt = t.transpose3();
+
+    IVector globalCurrentDirection = new IVector(discontinuityDirection);
+    IVector localCurrentDirection = t.mul(globalCurrentDirection);
+
+    if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
+      localCurrentDirection.scale(-1.0);
+    }
+
+//    double limit = Math.sqrt(3.0) / 2.0; //cos 30
+//    double limit = 0.984808; //cos 10 
+//    double limit = 0.996195; //cos 5 
+//    if (localCurrentDirection.getElement(0) < limit) {
+//      localCurrentDirection.setElement(0, limit);
+//      if (localCurrentDirection.getElement(1) >= 0.0) {
+//        localCurrentDirection.setElement(1, 0.5); //sin 30
+//        localCurrentDirection.setElement(1, 0.173648); //sin 10
+//        localCurrentDirection.setElement(1, 0.087156); //sin 5
+//      } else {
+//        localCurrentDirection.setElement(1, -0.5); //sin 30
+//        localCurrentDirection.setElement(1, -0.173648); //sin 10
+//        localCurrentDirection.setElement(1, -0.087156); //sin 5
+//      }
+//
+//      globalCurrentDirection = tt.mul(localCurrentDirection);
+//      discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
+//    }
+
 
     return discontinuityDirection;
   }

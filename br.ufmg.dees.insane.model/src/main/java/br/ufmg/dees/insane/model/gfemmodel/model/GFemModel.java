@@ -411,10 +411,11 @@ public class GFemModel extends FemModel {
         try {
           if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
             if (elm.checksStrainLocalization(this.getLocalizationDataManager())) {
-              this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm, getLocalizationDataManager()));
-              if (onlyOneCrack) {
-                break;
+                this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm, getLocalizationDataManager()));
+                if (onlyOneCrack) {
+                  break;
               }
+
             }
           } else {
             if (elm.checksStrainLocalization()) {
