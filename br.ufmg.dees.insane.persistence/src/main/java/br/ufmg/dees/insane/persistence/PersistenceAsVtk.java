@@ -233,7 +233,6 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               double[] globalCrackFrontTangentVector = null;
               double[] globalCrackFrontConormalVector = null;
               double[] globalCrackFrontNormalVector = null;
-              int nOfStepsUsingAvgdStressesForCrackDirComputation = 0;
               boolean isCohesiveCrack = false;
               boolean crackMustCompletelySplitTheSolid = false;
               double prescribedCrackFrontAdvance = 0.0;
@@ -388,14 +387,6 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 phiCCWAboveFactor = Double.parseDouble(stk.nextToken());
               } // end of Read "<PhiCCWAboveFactor ...>"
               
-              // Read "<NumberOfStepsUsingAveragedStressesForCrackDirectionComputation ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfStepsUsingAveragedStressesForCrackDirectionComputation"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                nOfStepsUsingAvgdStressesForCrackDirComputation = Integer.parseInt(stk.nextToken());
-              } // end of Read "<NumberOfStepsUsingAveragedStressesForCrackDirectionComputation ...>"
-              
               // Read "<IsCohesiveCrack ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "IsCohesiveCrack"));
               if (!(xmlElement == null)) {
@@ -447,15 +438,14 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
                       discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
                       polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, globalCrackFrontNormalVector, 
-                      nOfStepsUsingAvgdStressesForCrackDirComputation, isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor,
-                      crackMustCompletelySplitTheSolid, fixedCrackDirectionVector, polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2,
-                      applyAveragedAdvanceVector);
+                      isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector,
+                      polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2, applyAveragedAdvanceVector);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
                       numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
                       displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, 
-                      globalCrackFrontNormalVector, nOfStepsUsingAvgdStressesForCrackDirComputation, isCohesiveCrack, prescribedCrackFrontAdvance,
-                      phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector, polynomialEnrichmentRegionVertex1, 
+                      globalCrackFrontNormalVector, isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor,
+                      crackMustCompletelySplitTheSolid, fixedCrackDirectionVector, polynomialEnrichmentRegionVertex1, 
                       polynomialEnrichmentRegionVertex2, applyAveragedAdvanceVector);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
@@ -1647,9 +1637,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
     if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
         && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
-      int nStep = surfaceDiscontinuity.getnStep();
-      int nStepAvgdStresses = surfaceDiscontinuity.getNumberOfStepsUsingAveragedStressesForCrackDirectionComputation();
-      if (nStep >= nStepAvgdStresses || surfaceDiscontinuity.isComputeCrackDirectionUsingSiFs()) {
+      if (surfaceDiscontinuity.isComputeCrackDirectionUsingSiFs()) {
         surfaceDiscontinuity.clearsIFsAtVertices();
         //surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
       }

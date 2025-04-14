@@ -3934,6 +3934,28 @@ public class DiscontinuityGeometryHandler3D {
     return intersectionPoint;
   }
   
+  public List<Point_3> getLineAndPlaneIntersectionPoints(Segment_3 segment, Vector<Triangle_3> triangles) {
+    List<Point_3> intersectionPointsList = new ArrayList<Point_3>();
+    AABB_tree_Triangle_3_soup lineAndPlaneAaBbTree = new AABB_tree_Triangle_3_soup(triangles.iterator());
+    Point_3 intersectionPoint = null;
+    if (lineAndPlaneAaBbTree.do_intersect(segment)) {
+      Vector<Object_and_Integer> intersectionsOfCutCurrentSegmentWithObjectTriangles = new Vector<Object_and_Integer>();
+      lineAndPlaneAaBbTree.all_intersections(segment, intersectionsOfCutCurrentSegmentWithObjectTriangles);
+
+      ListIterator<Object_and_Integer> intersectionIterator = intersectionsOfCutCurrentSegmentWithObjectTriangles.listIterator();
+      while (intersectionIterator.hasNext()) {
+        Object_and_Integer currentIntersectionObjectAndPrimitiveId = intersectionIterator.next();
+        Object currentIntersection = currentIntersectionObjectAndPrimitiveId.getFirst();
+
+        if (currentIntersection.is_Point_3()) {
+          intersectionPoint = currentIntersection.get_Point_3();
+          intersectionPointsList.add(intersectionPoint);
+        }
+      }  
+    }
+    return intersectionPointsList;
+  }
+  
   public boolean pointIsAbovePlane(double px, double py, double pz, double[] p, double[] m) {
     double planeEq = m[0] * (px - p[0]) + m[1] * (py - p[1]) + m[2] * (pz - p[2]);
     if (planeEq > 0) {

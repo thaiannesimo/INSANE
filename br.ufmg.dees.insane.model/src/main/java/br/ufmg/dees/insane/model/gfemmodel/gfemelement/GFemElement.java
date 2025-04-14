@@ -1481,7 +1481,8 @@ public class GFemElement extends ParametricElement {
         for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
           String dofLabel = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
           if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
-            discontinuousVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+            double displacJump = elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+            discontinuousVariables.setElement(cont, displacJump);
           }
           totalVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
           cont++;
@@ -1520,7 +1521,8 @@ public class GFemElement extends ParametricElement {
         for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
           String dofLabel = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
           if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
-            discontinuousVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(j));
+            double displacJump = elm.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(j);
+            discontinuousVariables.setElement(cont, displacJump);
           }
           totalVariables.setElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(j));
           cont++;
