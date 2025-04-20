@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
@@ -767,6 +768,16 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
         dataManager.setMicroscaleModel(key, model);
         
         ArrayList<Node> bn = getBoundaryNodes(model);
+        
+        // Colocando restrição ao deslocamento da borda do evr
+        for(Node node : bn) {
+          BooleanPointValues bpv = new BooleanPointValues();
+          bpv.addPointValue(true);
+          bpv.addPointValue(true);
+          bpv.addPointValue(false);
+          node.setNodeValues(Node.RESTRAINTS, bpv);
+        }
+        
         dataManager.setBoundaryNodes(key, bn);
         
         IPoint3d center = getModelCenter(model);
