@@ -79,11 +79,16 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
     executor.shutdown();
 
     try {
-      // Espera todas as tarefas terminarem (máximo de 1 hora)
-      executor.awaitTermination(12, TimeUnit.HOURS);
+      // Espera todas as tarefas terminarem (máximo de 12 horas)
+      if (!executor.awaitTermination(12, TimeUnit.HOURS)) {
+        System.err.println("O tempo de execução excedeu 12 horas.");
+        executor.shutdownNow();                              
+      }
     } catch (InterruptedException e) {
+      // Interrompe todas as threads ativas se a execução for interrompida
+      executor.shutdownNow();
+      Thread.currentThread().interrupt();  // Preserva o status da interrupção
       e.printStackTrace();
-      System.exit(1);
     }
 
     System.out.println("Todos os micromodelos foram resolvidos!");
@@ -157,7 +162,8 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
     var step = solution.getStep();
     try {
 
-      //System.out.println("Checking global convergence of model: " + step.getAssembler().getModel().getLabel());
+      // System.out.println("Checking global convergence of model: " +
+      // step.getAssembler().getModel().getLabel());
 
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).residue();
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).getXpAndXq();
@@ -216,11 +222,13 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
 
       generateMacroModelOutput();
       generateMicroModelOutput();
+      System.gc();
     } else if (o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
       runMicroscaleModels("Displacements");
       setModelsForHomogenization();
       upscaleDisplacements();
+      System.gc();
     }
   }
 

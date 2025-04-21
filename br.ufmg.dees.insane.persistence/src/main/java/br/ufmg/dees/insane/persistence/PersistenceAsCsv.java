@@ -96,7 +96,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   }
   
   private void writeFiles() {
-    if (this.getStep() == 0) {
+    if (!this.vtkWriters.containsKey(model.getLabel())) {
       this.initVtkWriter();
     }
 
@@ -120,9 +120,6 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
     // Writting vtk files
     this.writeVtkFiles();
-
-    this.setChanged();
-    this.notifyObservers();
   }
 
   /**
