@@ -14,6 +14,9 @@ import br.ufmg.dees.insane.solution.Solution;
 import java.io.File;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import javax.xml.namespace.QName;
 
@@ -24,8 +27,8 @@ public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
 
-  private static String[] MICROSCALE_PATHS = new String[] { "/home/hugo/input-files/65x65_Dist1_Mesh=1.5RVE1.xml", "/home/hugo/input-files/65x65_Dist1_Mesh=1.5RVE2.xml" };
-  private static String MACROSCALE_PATH = "/home/hugo/input-files/MacroBharaliMicroHtrg.xml";
+  private static String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\test1\\65x65_Dist1_Mesh=1.5RVE1.xml", "C:\\temp\\test1\\65x65_Dist1_Mesh=1.5RVE2.xml" };
+  private static String MACROSCALE_PATH = "C:\\temp\\test1\\MacroBharaliMicroHtrg.xml";
 
   public static void main(String[] args) throws Exception {
     SetPaths(args);
@@ -46,7 +49,9 @@ public class MultiscaleTestePersistence {
       p.setId("Main");
       p.init();
       MultiscaleSimulationManager sm = (MultiscaleSimulationManager) p.getSimulationManager();
-      sm.setNumberOfThreads(p.getNumberOfThreads(MACROSCALE_PATH));
+      
+      int nThreads = p.getNumberOfThreads(MACROSCALE_PATH);
+      sm.setNumberOfThreads(nThreads);
       sm.addObserver(p);
 
       SinglePhysicsMultiscaleSetuper setuper = sm.getSetuper();
@@ -57,7 +62,7 @@ public class MultiscaleTestePersistence {
       // setuper.setMicroscaleModels(sm.getDataManager(), microModels);
 
       HashMap<String, String> modelPath = getModelPathMap();
-      Pair<HashMap<String, Model>, HashMap<String, Solution>> microModelsSolutions = getMicroscaleModelsAndSolutions(sm.getDataManager(), modelPath);
+      Pair<HashMap<String, Model>, HashMap<String, Solution>> microModelsSolutions = getMicroscaleModelsAndSolutions(sm.getDataManager(), modelPath, nThreads);
       setuper.setMicroscaleModels(sm.getDataManager(), microModelsSolutions.getFirst());
       setuper.setMicroscaleSolutions(sm, microModelsSolutions.getSecond());
 
@@ -103,20 +108,53 @@ public class MultiscaleTestePersistence {
     return new Pair<Model, Solution>(p.getModel(), p.getSolution());
   }
 
-  private static Pair<HashMap<String, Model>, HashMap<String, Solution>> getMicroscaleModelsAndSolutions(MultiscaleDataManager dm, HashMap<String, String> modelPath) throws Exception {
+  private static Pair<HashMap<String, Model>, HashMap<String, Solution>> getMicroscaleModelsAndSolutions(MultiscaleDataManager dm, HashMap<String, String> modelPath, int nThreads) throws Exception {
     HashMap<String, Model> modelMap = new HashMap<String, Model>();
     HashMap<String, Solution> solutionMap = new HashMap<String, Solution>();
+    
+    ExecutorService executor = Executors.newFixedThreadPool(nThreads);
+    
     for (Element e : dm.getModel().getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
-        String label = dg.getLabel();
+        String degenerationLabel = dg.getLabel();
         String modelLabel = ((MultiscaleDegeneration)dg).getModelLabel();
-        String path = modelPath.get(modelLabel);
-        Pair<Model, Solution> ms = getMicroscaleModelAndSolution(path);
-        modelMap.put(label, ms.getFirst());
-        solutionMap.put(label, ms.getSecond());
+        executor.submit(() -> {
+          try {
+            System.out.println("Lendo micromodelo " + degenerationLabel);
+            setMicroscaleModelsAndSolutionsInPair(degenerationLabel, modelLabel, dm, modelPath, modelMap, solutionMap);
+          } catch (Exception e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+          }
+        });
       }
     }
+    
+    executor.shutdown();
+
+    try {
+      // Espera todas as tarefas terminarem (máximo de 1 hora)
+      if (!executor.awaitTermination(1, TimeUnit.HOURS)) {
+        System.err.println("O tempo de execução excedeu 1 hora.");
+        executor.shutdownNow();                              
+      }
+    } catch (InterruptedException e) {
+      // Interrompe todas as threads ativas se a execução for interrompida
+      executor.shutdownNow();
+      Thread.currentThread().interrupt();  // Preserva o status da interrupção
+      e.printStackTrace();
+    }
+    
+    System.out.println("Micromodelos lidos");
+    
     return new Pair<HashMap<String, Model>, HashMap<String, Solution>>(modelMap, solutionMap);
+  }
+  
+  private static void setMicroscaleModelsAndSolutionsInPair(String degenerationLabel, String modelLabel, MultiscaleDataManager dm, HashMap<String, String> modelPath, HashMap<String, Model> modelMap, HashMap<String, Solution> solutionMap) throws Exception {
+    String path = modelPath.get(modelLabel);
+    Pair<Model, Solution> ms = getMicroscaleModelAndSolution(path);
+    modelMap.put(degenerationLabel, ms.getFirst());
+    solutionMap.put(degenerationLabel, ms.getSecond());
   }
 
   private static HashMap<String, String> getModelPathMap() {
