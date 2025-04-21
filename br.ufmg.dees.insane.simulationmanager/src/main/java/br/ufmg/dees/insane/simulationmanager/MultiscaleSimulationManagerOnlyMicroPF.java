@@ -96,14 +96,18 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
 
   private void runMicroscaleModel(String key) {
     StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
-    for (int i = 0; i < 2000; i++) {
+    int maxIterations = solution.getStep().getNumMaxIterations();
+    for (int i = 0; i < maxIterations; i++) {
       solveDisplacements(solution);
       solvePhaseField(solution);
       boolean globalConvergence = verifyGlobalConvergence(solution);
       if (globalConvergence) {
         break;
+      } else if (i == maxIterations) {
+        System.out.println("Atingido o número máximo de " + maxIterations + " iterações para o micromodelo " + key);
       }
     }
+    System.gc();
   }
 
   private void solveDisplacements(StaticEquilibriumPath solution) {

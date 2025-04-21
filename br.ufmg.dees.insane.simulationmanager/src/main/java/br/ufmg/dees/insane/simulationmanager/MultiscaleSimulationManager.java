@@ -30,6 +30,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Observable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import simulationManagerMessages.SolutionOutputMessage;
 
@@ -518,15 +521,43 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   }
   
   protected void generateMicroModelOutput() {
+    ExecutorService executor = Executors.newFixedThreadPool(this.getNumberOfThreads());
+       
     Model macro = this.getDataManager().getModel();
     for (Element e : macro.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
-        Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
-        
-        this.setChanged();
-        notifyObservers(new SolutionOutputMessage(micro, true));
+        executor.submit(() -> {
+          String key = dg.getLabel();
+          generateMicroModelOutput(key);
+        });
       }
     }
+    
+    executor.shutdown();
+
+    try {
+      // Espera todas as tarefas terminarem (máximo de 12 horas)
+      if (!executor.awaitTermination(6, TimeUnit.HOURS)) {
+        System.err.println("O tempo de execução excedeu 6 horas.");
+        executor.shutdownNow();                              
+      }
+    } catch (InterruptedException e) {
+      // Interrompe todas as threads ativas se a execução for interrompida
+      executor.shutdownNow();
+      Thread.currentThread().interrupt();  // Preserva o status da interrupção
+      e.printStackTrace();
+    }
+
+    System.out.println("Todos os micromodelos foram salvos!");
+    
+  }
+  
+  protected void generateMicroModelOutput(String key) {
+    Model micro = this.getDataManager().getMicroscaleModel(key);
+    System.out.println("Salvando micromodelo " + key);
+    this.setChanged();
+    notifyObservers(new SolutionOutputMessage(micro, true));
+    System.gc();
   }
 
   public int getNumberOfThreads() {
