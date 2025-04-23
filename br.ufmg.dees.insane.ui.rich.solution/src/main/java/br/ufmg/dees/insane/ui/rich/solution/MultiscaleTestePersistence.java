@@ -112,39 +112,14 @@ public class MultiscaleTestePersistence {
     HashMap<String, Model> modelMap = new HashMap<String, Model>();
     HashMap<String, Solution> solutionMap = new HashMap<String, Solution>();
     
-    ExecutorService executor = Executors.newFixedThreadPool(nThreads);
-    
     for (Element e : dm.getModel().getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
         String degenerationLabel = dg.getLabel();
         String modelLabel = ((MultiscaleDegeneration)dg).getModelLabel();
-        executor.submit(() -> {
-          try {
-            System.out.println("Lendo micromodelo " + degenerationLabel);
-            setMicroscaleModelsAndSolutionsInPair(degenerationLabel, modelLabel, dm, modelPath, modelMap, solutionMap);
-          } catch (Exception e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
-          }
-        });
+        System.out.println("Lendo micromodelo " + degenerationLabel);
+        setMicroscaleModelsAndSolutionsInPair(degenerationLabel, modelLabel, dm, modelPath, modelMap, solutionMap);
       }
     }
-    
-    executor.shutdown();
-
-    try {
-      // Espera todas as tarefas terminarem (máximo de 1 hora)
-      if (!executor.awaitTermination(1, TimeUnit.HOURS)) {
-        System.err.println("O tempo de execução excedeu 1 hora.");
-        executor.shutdownNow();                              
-      }
-    } catch (InterruptedException e) {
-      // Interrompe todas as threads ativas se a execução for interrompida
-      executor.shutdownNow();
-      Thread.currentThread().interrupt();  // Preserva o status da interrupção
-      e.printStackTrace();
-    }
-    
     System.out.println("Micromodelos lidos");
     
     return new Pair<HashMap<String, Model>, HashMap<String, Solution>>(modelMap, solutionMap);
