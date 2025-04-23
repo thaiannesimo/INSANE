@@ -557,7 +557,6 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     System.out.println("Salvando micromodelo " + key);
     this.setChanged();
     notifyObservers(new SolutionOutputMessage(micro, true));
-    System.gc();
   }
 
   public int getNumberOfThreads() {

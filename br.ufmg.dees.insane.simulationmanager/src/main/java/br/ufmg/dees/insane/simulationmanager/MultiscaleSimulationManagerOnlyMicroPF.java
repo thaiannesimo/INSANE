@@ -97,6 +97,9 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
   private void runMicroscaleModel(String key) {
     StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
     int maxIterations = solution.getStep().getNumMaxIterations();
+    
+    System.out.println("Solving model: " + key);
+    
     for (int i = 0; i < maxIterations; i++) {
       solveDisplacements(solution);
       solvePhaseField(solution);
@@ -105,9 +108,9 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
         break;
       } else if (i == maxIterations) {
         System.out.println("Atingido o número máximo de " + maxIterations + " iterações para o micromodelo " + key);
+        System.exit(0);
       }
     }
-    System.gc();
   }
 
   private void solveDisplacements(StaticEquilibriumPath solution) {
@@ -120,7 +123,6 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
       step.setSolverType(st);
       step.getAssembler().setXp();
 
-      System.out.println("Solving model: " + step.getAssembler().getModel().getLabel());
       initStepBeforeSolveDisplacements((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step);
 
       // Converge displacement
@@ -144,8 +146,6 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
   private void solvePhaseField(StaticEquilibriumPath solution) {
     try {
       var step = solution.getStep();
-
-      System.out.println("Solving model: " + step.getAssembler().getModel().getLabel());
 
       // Converge phase-field
 
@@ -226,13 +226,11 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
 
       generateMacroModelOutput();
       generateMicroModelOutput();
-      System.gc();
     } else if (o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
       runMicroscaleModels("Displacements");
       setModelsForHomogenization();
       upscaleDisplacements();
-      System.gc();
     }
   }
 
