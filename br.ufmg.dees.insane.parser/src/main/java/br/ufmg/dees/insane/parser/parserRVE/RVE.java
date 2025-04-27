@@ -162,9 +162,9 @@ private HalfEdgeDataStructure evrBoundaryEdges;
     // Elaboration the statistics the evr.
     //
     ArrayList<Particle> particleList = pgSample.getParticleList();
-    this.minAggregateSizeCurve = round(particleList.get(particleList.size()-1).getCharacteristicDimension()*2, 3);
+    this.minAggregateSizeCurve = round(particleList.get(particleList.size()-1).getCharacteristicDimension()*2, 5);
     this.maxAggregateSizeCurve = round(particleList.get(0).getCharacteristicDimension()*2, 3);
-    this.evr_size =  round(pgSample.getParticleList().get(0).getCharacteristicDimension()*evrSizeFactor*2, 4);
+    this.evr_size =  round(pgSample.getParticleList().get(0).getCharacteristicDimension()*evrSizeFactor*2, 5);
     
     // Generating EVR
     this.pg = new ParticleGenerator();
@@ -201,7 +201,112 @@ private HalfEdgeDataStructure evrBoundaryEdges;
 
     
   }
- 
+
+  
+  /**
+   * @param size
+   * @param minAggregateSizeCurve
+   * @param maxAggregateSize
+   * @param fullerExp
+   * @param particleFraction
+   * @param distributionFactor
+   * @param particleType
+   * @param distributionType
+   */
+
+  public RVE(double size, boolean transitionZone, double evrSize, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
+      double particleFraction, double distributionFactor, String particleType) {
+    
+    super();
+   
+    this.size = size;
+    this.evrSizeFactor = 2.5;
+    this.itz = transitionZone;
+    this.transitionZoneFactor = 0.1;
+    this.minAggregateSizeCurve = sieves.get(0);
+    this.maxAggregateSizeCurve = sieves.get(sieves.size()-1);
+    this.particleFraction = particleFraction;
+    this.distributionFactor = distributionFactor;
+    this.particleType = ParticleGenerator.CIRCULAR;
+    this.distributionType = ParticleGenerator.PRESCRIBED;;
+    
+    // Degenerations tags
+    this.aggregateDegeneration = "Aggregate";
+    this.matrixDegeneration = "Matrix";
+    
+    // creating sample
+    // In the sample, particles is random positioned
+    pgSample = new ParticleGenerator();
+    hedsSample = this.getHead(size);
+        
+    pgSample.setDistributionType(distributionType);
+    pgSample.setParticleType(particleType);
+    
+    pgSample.setSizes(sieves);
+    pgSample.setPrescribedPercentage(passingPercentage);
+    
+    pgSample.setDistributionFactor(distributionFactor);
+    pgSample.setParticleFraction(particleFraction);
+    pgSample.setHalfEdgeDataStructure(hedsSample);
+    pgSample.init();
+    
+	this.partialContainedPart = new ArrayList<Integer>();
+	this.partialContainedITZ = new ArrayList<Integer>();
+	this.totalContainedPart =  new ArrayList<Integer>();
+	this.totalContainedITZ =  new ArrayList<Integer>();
+	this.groupsITZ = new ArrayList<ArrayList<Integer>>();
+    
+    //
+    // Elaboration the statistics the evr.
+    //
+    ArrayList<Particle> particleList = pgSample.getParticleList();
+    this.minAggregateSizeCurve = round(particleList.get(particleList.size()-1).getCharacteristicDimension()*2, 5);
+    this.maxAggregateSizeCurve = round(particleList.get(0).getCharacteristicDimension()*2, 3);
+    this.evr_size =  round(evrSize, 5);
+    
+    // Generating EVR
+    this.pg = new ParticleGenerator();
+    this.evrBoundaryEdges = this.getHeadEVR(size, this.evr_size);
+    
+    
+    
+    pg.setDistributionType(distributionType);
+    pg.setParticleType(particleType);
+    
+    pg.setSizes(sieves);
+    pg.setPrescribedPercentage(passingPercentage);
+    
+    pg.setDistributionFactor(distributionFactor);
+    pg.setParticleFraction(particleFraction);
+    pg.setHalfEdgeDataStructure(evrBoundaryEdges);
+    
+    evrParticles = new ArrayList<Particle>(); 
+    evrITZParticles = new ArrayList<Particle>();   
+    partiallyParticlesId = new ArrayList<Integer>();
+    partiallyITZId = new ArrayList<Integer>();
+    double t = ((this.transitionZoneFactor) *((this.minAggregateSizeCurve)));  
+    setItzMeshSize(t/4);
+    setItzThickness(t);
+    
+    initEVR();
+    
+    updateSpacingBetweenAggregates();
+    
+    
+
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    particleMeshSize = (this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5/5;
+
+    
+  }
+  
+public void updateTZF(double tzf) {
+  this.setTransitionZoneFactor(tzf);
+  double t = ((this.transitionZoneFactor) * ((this.minAggregateSizeCurve)));
+  setItzMeshSize(t / 4);
+  setItzThickness(t);
+  updateEvr();
+}
   /**
  * @return the partialContainedPart
  */
@@ -218,7 +323,16 @@ public void setPartialContainedPart(ArrayList<Integer> partialContainedPart) {
 }
 
 
-
+public void updateEvr() {
+    int id = 0;
+    for (Particle particle : evrParticles) {
+      id += 1;
+      particle.setLabel(id);
+	}
+    
+    initITZParticules();
+    initGroups();
+}
 
 
 private void initEVR() {
@@ -475,8 +589,10 @@ public void setItz(boolean itz) {
   }
 
   public String[] getAgregatesIdList() {
+	  
+	  ArrayList<Particle> particleList = this.getEvrParticles();
     
-    String[] poinstId = Arrays.stream(IntStream.rangeClosed(1, pg.getParticleList().size()).toArray())
+    String[] poinstId = Arrays.stream(IntStream.rangeClosed(1, particleList.size()).toArray())
         .mapToObj(String::valueOf)
         .toArray(String[]::new);
     
@@ -1245,6 +1361,22 @@ public ArrayList<Particle> getEvrITZParticles() {
 */
 public void setEvrITZParticles(ArrayList<Particle> evrITZParticles) {
 	this.evrITZParticles = evrITZParticles;
+}
+
+
+/**
+ * @return the transitionZoneFactor
+ */
+public double getTransitionZoneFactor() {
+	return transitionZoneFactor;
+}
+
+
+/**
+ * @param transitionZoneFactor the transitionZoneFactor to set
+ */
+public void setTransitionZoneFactor(double transitionZoneFactor) {
+	this.transitionZoneFactor = transitionZoneFactor;
 }
 }
 
