@@ -16294,6 +16294,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public SimulationManager getSimulationManager() {
     return simulationManager;
   }
+  
+  public void setSimulationManager(SimulationManager simulationManager) {
+    this.simulationManager = simulationManager;
+  }
 
   /**
    * Sets the data manager.

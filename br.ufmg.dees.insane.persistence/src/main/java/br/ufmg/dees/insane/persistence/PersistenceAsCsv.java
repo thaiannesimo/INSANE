@@ -27,6 +27,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -35,6 +36,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.OutputStreamWriter;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.time.LocalDateTime;
@@ -83,18 +85,24 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   public void update(Observable o, Object arg) {
     if (o instanceof MultiscaleSimulationManager) {
       SolutionOutputMessage message = (SolutionOutputMessage) arg;
-      setPersistence(message);
-      writeFiles(message);
+      PersistenceAsCsv p = this.clone();
+      p.setPersistence(message);
+      if (!this.vtkWriters.containsKey(message.getCurrentModel().getLabel())) {
+        VtkWriter vtkWriter = p.getVtkWriter();
+        this.vtkWriters.put(message.getCurrentModel().getLabel(), vtkWriter);
+        p.getVtkWriters().put(message.getCurrentModel().getLabel(), vtkWriter);
+      }
+      p.writeFiles(message);
     } else {
       writeFiles();
     }
   }
 
-  private void setPersistence(SolutionOutputMessage message) {
+  public void setPersistence(SolutionOutputMessage message) {
     setCsvDirectories(message);
     this.model = message.getCurrentModel();
   }
-  
+
   private void writeFiles() {
     if (!this.vtkWriters.containsKey(model.getLabel())) {
       this.initVtkWriter();
@@ -110,11 +118,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.notifyObservers();
   }
 
-  private void writeFiles(SolutionOutputMessage message) {
-    if (this.getStep() == 0) {
-      this.initVtkWriter();
-    }
-
+  public void writeFiles(SolutionOutputMessage message) {
     // Writing csv files
     this.fillFileFromModelOutputData(message);
 
@@ -156,63 +160,48 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvStepsInfo();
   }
-  
+
   public void fillFileFromModelOutputData(SolutionOutputMessage message) {
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
-    if(!message.isMicroscaleModel()) {
-      this.fillCsvStepsInfo();      
+    if (!message.isMicroscaleModel()) {
+      this.fillCsvStepsInfo();
     }
   }
 
   public void fillCsvStepsInfo() {
-    FileWriter fileWriter;
-
     String path = this.csvPath + File.separator + this.csvBaseFileName + "-stepsinfo.csv";
     this.csvStepsInfoFile = new File(path);
     if (!this.csvStepsInfoFile.exists()) {
       // If it doesn't exist, create a new file
       createDirectoryFromFilePath(csvPath);
 
-      try {
-
-        // Initialization of the file writer
-        fileWriter = new FileWriter(this.csvStepsInfoFile);
+      try (BufferedWriter fileWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.csvStepsInfoFile, true)))) {
 
         // Setting the header of the file
-        String header = "";
-        header += "step" + this.COMMA_DELIMITER;
-        header += "time" + this.COMMA_DELIMITER;
-        header += "iterations" + this.COMMA_DELIMITER;
+        fileWriter.append("step" + this.COMMA_DELIMITER);
+        fileWriter.append("time" + this.COMMA_DELIMITER);
+        fileWriter.append("iterations" + this.COMMA_DELIMITER);
         if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-          header += "pf-iterations" + this.COMMA_DELIMITER;
-          header += "dp-iterations" + this.COMMA_DELIMITER;
+          fileWriter.append("pf-iterations" + this.COMMA_DELIMITER);
+          fileWriter.append("dp-iterations" + this.COMMA_DELIMITER);
         }
-        header += "load-factor" + this.COMMA_DELIMITER;
-        header += "error" + this.NEW_LINE_SEPARATOR;
-
-        // Append the header
-        fileWriter.append(header);
-
-        fileWriter.flush();
-        fileWriter.close();
+        fileWriter.append("load-factor" + this.COMMA_DELIMITER);
+        fileWriter.append("error" + this.NEW_LINE_SEPARATOR);
 
       } catch (Exception e) {
-        // TODO: handle exception
+        System.out.println("Error in writing steps info");
       }
 
     } // End of existence check
 
-    try {
+    try (BufferedWriter fileWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.csvStepsInfoFile, true)))) {
 
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
       fmt.applyPattern("0.00000000000000E00");
-
-      // Setting the file writer
-      fileWriter = new FileWriter(this.csvStepsInfoFile, true);
 
       int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
 
@@ -225,7 +214,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       int dpIteration = 1;
 
       if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-        if(this.getSimulationManager() instanceof MultiscaleSimulationManagerOnlyMicroPF) {
+        if (this.getSimulationManager() instanceof MultiscaleSimulationManagerOnlyMicroPF) {
           iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
         } else {
           iteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).getCurrentGlobalIteration();
@@ -262,11 +251,8 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       fileWriter.append(String.valueOf(fmt.format(error)));
       fileWriter.append(this.NEW_LINE_SEPARATOR);
 
-      fileWriter.flush();
-      fileWriter.close();
-
     } catch (Exception e) {
-      // TODO: handle exception
+      System.out.println("Error in writing steps info");
     }
   }
 
@@ -346,6 +332,13 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     vtkWriter.setFiniteElementsList(model.getElementsList());
     this.vtkWriters.put(this.model.getLabel(), vtkWriter);
     // this.vtkWriter.setIntegrationPointsList(model.getElementsList());
+  }
+  
+  public VtkWriter getVtkWriter() {
+    VtkWriter vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
+    vtkWriter.SetNodesList(this.getModel().getNodesList());
+    vtkWriter.setFiniteElementsList(model.getElementsList());
+    return vtkWriter; 
   }
 
   @Override
@@ -815,14 +808,11 @@ public class PersistenceAsCsv extends PersistenceAsXml {
    * Fill the csv file with the nodes output data.
    */
   public void fillCsvNodesListFromOutputData() {
-
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
     fmt.applyPattern("0.00000000000000E00");
-
-    FileWriter fileWriter;
 
     String pathAux = this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv";
     this.csvNodesOutputFile = new File(pathAux);
@@ -831,52 +821,43 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     if (!this.csvNodesOutputFile.exists()) {
       createDirectoryFromFilePath(pathAux);
 
-      try {
-
-        // Initialization of the file writer
-        fileWriter = new FileWriter(this.csvNodesOutputFile);
+      try (BufferedWriter fileWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.csvNodesOutputFile, true)))) {
 
         // Setting the header of the file
-        String header = "";
-        header += "step" + this.COMMA_DELIMITER;
-        header += "load-factor" + this.COMMA_DELIMITER;
-        header += "node" + this.COMMA_DELIMITER;
-        header += "x" + this.COMMA_DELIMITER;
-        header += "y" + this.COMMA_DELIMITER;
-        header += "z" + this.COMMA_DELIMITER;
+        StringBuilder header = new StringBuilder();
+        header.append("step" + this.COMMA_DELIMITER);
+        header.append("load-factor" + this.COMMA_DELIMITER);
+        header.append("node" + this.COMMA_DELIMITER);
+        header.append("x" + this.COMMA_DELIMITER);
+        header.append("y" + this.COMMA_DELIMITER);
+        header.append("z" + this.COMMA_DELIMITER);
 
         StringPointValues spv = this.getModel().getGlobalAnalysisModel().getDofLabels();
         ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
         while (dofsLabelsList.hasNext()) {
-          header += dofsLabelsList.next() + this.COMMA_DELIMITER;
+          header.append(dofsLabelsList.next() + this.COMMA_DELIMITER);
         }
 
         // Phase Field
         if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
           StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
           String additionalDofLabel = spv1.getStringPointValue(0);
-          header += additionalDofLabel + this.COMMA_DELIMITER;
+          header.append(additionalDofLabel + this.COMMA_DELIMITER);
         }
 
-        header = header.substring(0, header.length() - 1);
-        header += this.NEW_LINE_SEPARATOR;
+        header.deleteCharAt(header.length() - 1);
+        header.append(this.NEW_LINE_SEPARATOR);
 
         // Append the header
         fileWriter.append(header);
 
-        fileWriter.flush();
-        fileWriter.close();
-
       } catch (Exception e) {
-        // TODO: handle exception
+        System.out.println("Error in writing csv outputfile");
       }
 
     } // End of existence check
 
-    try {
-
-      // Setting the file writer
-      fileWriter = new FileWriter(this.csvNodesOutputFile, true);
+    try (BufferedWriter fileWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.csvNodesOutputFile, true)))) {
 
       // Auxiliary variables
       Node node;
@@ -936,11 +917,8 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
       } // End loop over the nodes
 
-      fileWriter.flush();
-      fileWriter.close();
-
     } catch (Exception e) {
-      // TODO: handle exception
+      System.out.println("Error in writing csv outputfile");
     }
 
   }
@@ -956,8 +934,6 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     fmt.setDecimalFormatSymbols(fsym);
     fmt.applyPattern("0.00000000000000E00");
 
-    FileWriter fileWriter;
-
     String path = this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv";
     this.csvIntPointsOutputFile = new File(path);
 
@@ -965,57 +941,44 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       // If it doesn't exist, create a new file and set its header
       createDirectoryFromFilePath(csvPath);
 
-      try {
-
-        // Initialization of the file writer
-        fileWriter = new FileWriter(this.csvIntPointsOutputFile);
+      try (BufferedWriter fileWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.csvIntPointsOutputFile, true)))) {
 
         // Setting the header
-        String header = "";
-        header += "step" + this.COMMA_DELIMITER;
-        header += "load-factor" + this.COMMA_DELIMITER;
-        header += "element" + this.COMMA_DELIMITER;
-        header += "ip-label" + this.COMMA_DELIMITER;
-        header += "x" + this.COMMA_DELIMITER;
-        header += "y" + this.COMMA_DELIMITER;
-        header += "z" + this.COMMA_DELIMITER;
+        fileWriter.append("step" + this.COMMA_DELIMITER);
+        fileWriter.append("load-factor" + this.COMMA_DELIMITER);
+        fileWriter.append("element" + this.COMMA_DELIMITER);
+        fileWriter.append("ip-label" + this.COMMA_DELIMITER);
+        fileWriter.append("x" + this.COMMA_DELIMITER);
+        fileWriter.append("y" + this.COMMA_DELIMITER);
+        fileWriter.append("z" + this.COMMA_DELIMITER);
 
         String[] spv;
         spv = this.getModel().getGlobalAnalysisModel().getInternalVariablesLabels();
         for (int i = 0; i < spv.length; i++) {
-          header += spv[i] + this.COMMA_DELIMITER;
+          fileWriter.append(spv[i] + this.COMMA_DELIMITER);
         }
 
         // Phase Field
         if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
           StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
           String additionalDofLabel = spv1.getStringPointValue(0);
-          header += additionalDofLabel + this.COMMA_DELIMITER;
+          fileWriter.append(additionalDofLabel + this.COMMA_DELIMITER);
         }
 
         spv = this.getModel().getGlobalAnalysisModel().getDualInternalVariablesLabels();
         for (int i = 0; i < spv.length; i++) {
-          header += spv[i] + this.COMMA_DELIMITER;
+          fileWriter.append(spv[i] + this.COMMA_DELIMITER);
         }
 
-        header += "Constitutive variables labels" + this.COMMA_DELIMITER;
-        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
-
-        // Appending the header
-        fileWriter.append(header);
-
-        fileWriter.flush();
-        fileWriter.close();
+        fileWriter.append("Constitutive variables labels" + this.COMMA_DELIMITER);
+        fileWriter.append("Constitutive variables values" + this.NEW_LINE_SEPARATOR);
 
       } catch (Exception e) {
-        // TODO: handle exception
+        System.out.println("Error in writing integration points list");
       }
     } // End of existence check
 
-    try {
-
-      // Setting the file writer
-      fileWriter = new FileWriter(this.csvIntPointsOutputFile, true);
+    try (BufferedWriter fileWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.csvIntPointsOutputFile, true)))) {
 
       // Auxiliary variables
       String step = "0";
@@ -1078,7 +1041,6 @@ public class PersistenceAsCsv extends PersistenceAsXml {
             }
 
             IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-
             // Appending the components
             for (int i = 0; i < stressVector.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
@@ -1092,6 +1054,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
               fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
+
             // Phase Field
             if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
               double addIntVariable = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
@@ -1162,11 +1125,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_11,
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_22,
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_33};
-              cvLabels = new String[] {
-                PhaseFieldStaggeredConstitutiveModel.PHI,
-                PhaseFieldStaggeredConstitutiveModel.STRESS,
-                PhaseFieldStaggeredConstitutiveModel.STRAINS
-              };
+              cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.PHI, PhaseFieldStaggeredConstitutiveModel.STRESS, PhaseFieldStaggeredConstitutiveModel.STRAINS };
 
             } else {
               cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI,
@@ -1204,11 +1163,8 @@ public class PersistenceAsCsv extends PersistenceAsXml {
         }
       }
 
-      fileWriter.flush();
-      fileWriter.close();
-
     } catch (Exception e) {
-      // TODO: handle exception
+      System.out.println("Error in writing integration points list");
     }
 
   }
@@ -1262,6 +1218,27 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
   public void setModel(Model model) {
     this.model = model;
+  }
+  
+  public HashMap<String, VtkWriter> getVtkWriters() {
+    return vtkWriters;
+  }
+
+  public void setVtkWriters(HashMap<String, VtkWriter> vtkWriters) {
+    this.vtkWriters = vtkWriters;
+  }
+  
+  public PersistenceAsCsv clone() {
+    PersistenceAsCsv p = new PersistenceAsCsv();
+    p.setModel(this.getModel());
+    p.setSolution(this.getSolution());
+    p.setPath(this.getPath());
+    p.setCsvPath(this.getCsvPath());
+    p.setCsvBaseFileName(this.getCsvBaseFileName());
+    p.setFileName(this.getFileName());
+    p.setVtkWriters(this.getVtkWriters());
+    p.setSimulationManager(this.getSimulationManager());
+    return p;
   }
 
 }

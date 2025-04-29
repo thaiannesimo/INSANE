@@ -32,6 +32,7 @@ import java.util.ListIterator;
 import java.util.Observable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
 import simulationManagerMessages.SolutionOutputMessage;
@@ -521,35 +522,42 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   }
   
   protected void generateMicroModelOutput() {
-    ExecutorService executor = Executors.newFixedThreadPool(this.getNumberOfThreads());
-       
-    Model macro = this.getDataManager().getModel();
-    for (Element e : macro.getElementsList()) {
+    int numThreads = this.getNumberOfThreads();
+    ExecutorService executor = Executors.newFixedThreadPool(numThreads);
+    Semaphore semaphore = new Semaphore(numThreads);
+
+    MultiscaleDataManager dm = this.getDataManager();
+    Model model = dm.getModel();
+
+    for (Element e : model.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+        semaphore.acquireUninterruptibly();
+        String key = dg.getLabel();
+
         executor.submit(() -> {
-          String key = dg.getLabel();
-          generateMicroModelOutput(key);
+          try {
+            generateMicroModelOutput(key);
+          } finally {
+            semaphore.release();
+          }
         });
       }
     }
-    
-    executor.shutdown();
 
+    // Espera todas as tarefas finalizarem
+    executor.shutdown();
     try {
-      // Espera todas as tarefas terminarem (máximo de 12 horas)
-      if (!executor.awaitTermination(6, TimeUnit.HOURS)) {
-        System.err.println("O tempo de execução excedeu 6 horas.");
-        executor.shutdownNow();                              
+      if (!executor.awaitTermination(1, TimeUnit.HOURS)) {
+        System.err.println("Tempo excedido.");
+        executor.shutdownNow();
       }
     } catch (InterruptedException e) {
-      // Interrompe todas as threads ativas se a execução for interrompida
       executor.shutdownNow();
-      Thread.currentThread().interrupt();  // Preserva o status da interrupção
+      Thread.currentThread().interrupt();
       e.printStackTrace();
     }
 
     System.out.println("Todos os micromodelos foram salvos!");
-    
   }
   
   protected void generateMicroModelOutput(String key) {

@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
 public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulationManager {
@@ -62,32 +63,39 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
     } // end of macromodel elements
   }
 
-  private void runMicroscaleModels(String variable) {
-    ExecutorService executor = Executors.newFixedThreadPool(this.getNumberOfThreads());
+  private void runMicroscaleModels() {
+    int numThreads = this.getNumberOfThreads();
+    ExecutorService executor = Executors.newFixedThreadPool(numThreads);
+    Semaphore semaphore = new Semaphore(numThreads);
 
     MultiscaleDataManager dm = this.getDataManager();
     Model model = dm.getModel();
+
     for (Element e : model.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+        semaphore.acquireUninterruptibly();
         String key = dg.getLabel();
+
         executor.submit(() -> {
-          runMicroscaleModel(key);
+          try {
+            runMicroscaleModel(key);
+          } finally {
+            semaphore.release();
+          }
         });
       }
     }
 
+    // Espera todas as tarefas finalizarem
     executor.shutdown();
-
     try {
-      // Espera todas as tarefas terminarem (máximo de 12 horas)
       if (!executor.awaitTermination(12, TimeUnit.HOURS)) {
-        System.err.println("O tempo de execução excedeu 12 horas.");
-        executor.shutdownNow();                              
+        System.err.println("Tempo excedido.");
+        executor.shutdownNow();
       }
     } catch (InterruptedException e) {
-      // Interrompe todas as threads ativas se a execução for interrompida
       executor.shutdownNow();
-      Thread.currentThread().interrupt();  // Preserva o status da interrupção
+      Thread.currentThread().interrupt();
       e.printStackTrace();
     }
 
@@ -97,9 +105,9 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
   private void runMicroscaleModel(String key) {
     StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
     int maxIterations = solution.getStep().getNumMaxIterations();
-    
+
     System.out.println("Solving model: " + key);
-    
+
     for (int i = 0; i < maxIterations; i++) {
       solveDisplacements(solution);
       solvePhaseField(solution);
@@ -228,7 +236,7 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
       generateMicroModelOutput();
     } else if (o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
-      runMicroscaleModels("Displacements");
+      runMicroscaleModels();
       setModelsForHomogenization();
       upscaleDisplacements();
     }

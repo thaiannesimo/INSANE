@@ -27,8 +27,8 @@ public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
 
-  private static String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\test1\\65x65_Dist1_Mesh=1.5RVE1.xml", "C:\\temp\\test1\\65x65_Dist1_Mesh=1.5RVE2.xml" };
-  private static String MACROSCALE_PATH = "C:\\temp\\test1\\MacroBharaliMicroHtrg.xml";
+  private static String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\test0\\RVE1.xml", "C:\\temp\\test0\\RVE2.xml" };
+  private static String MACROSCALE_PATH = "C:\\temp\\test0\\MacroBharaliMicroHtrg.xml";
 
   public static void main(String[] args) throws Exception {
     SetPaths(args);
