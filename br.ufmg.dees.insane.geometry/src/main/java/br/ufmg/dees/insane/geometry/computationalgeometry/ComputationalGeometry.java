@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.geometry.computationalgeometry;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -36,6 +37,10 @@ import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Path2D;
+import java.awt.geom.PathIterator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -1099,9 +1104,12 @@ public final class ComputationalGeometry {
     if (!checkColinearPoints(linePoint1, linePoint2, point)) {
       return false;
     } else {
+      double minimumX = Math.min(linePoint1.getX(), linePoint2.getX());
+      double maximumX = Math.max(linePoint1.getX(), linePoint2.getX());
       double minimumY = Math.min(linePoint1.getY(), linePoint2.getY());
       double maximumY = Math.max(linePoint1.getY(), linePoint2.getY());
-      if ((point.getY() >= minimumY) && (point.getY() <= maximumY)) {
+      if ((point.getX() >= minimumX) && (point.getX() <= maximumX) &&
+    		  (point.getY() >= minimumY) && (point.getY() <= maximumY)) {
         return true;
       } else {
         return false;
@@ -1727,6 +1735,40 @@ public final class ComputationalGeometry {
   }
   
   /**
+   * Check if a circle (represented by the coordinates of its center and radius) is partially contained within a polygon.
+   * 
+   * @author Saulo Castro
+   * 
+   * @param center The circle center.
+   * @param radius The circle radius.
+   * @param poly The list of vertices of the polygon.
+   * @param minFractionInsid The minimum fraction that must be contained within the polygon to be considered partially contained.
+   * @return <code>true</code> if they partially contained or <code>false</code> otherwise.
+   */
+  public static boolean isCirclePartiallyContainedInPolygon(IPoint3d center, double radius, LinkedList<Vertex> poly, double minFractionInside) {
+    
+    for (int j = 0; j < poly.size()-1; j++) {
+    	IPoint3d linePoint1 = poly.get(j).getCoords();
+    	IPoint3d linePoint2 = poly.get(j+1).getCoords();
+    	boolean isCirclePC = checkLineSegmentIntersectsCircle(linePoint1, linePoint2, center, radius);
+    	
+    	if (isCirclePC) {
+    		return true;
+		} 
+    }
+	IPoint3d linePoint1 = poly.get(poly.size()-1).getCoords();
+	IPoint3d linePoint2 = poly.get(0).getCoords();
+	boolean isCirclePC = checkLineSegmentIntersectsCircle(linePoint1, linePoint2, center, radius);
+	
+	if (isCirclePC) {
+		return true;
+	} 
+	
+    return false;
+  }
+  
+ 
+  /**
    * Checks whether two polygons overlap or not. The distance between them is limited by a factor
    * which sets some minimal distance.
    * 
@@ -2064,6 +2106,8 @@ public final class ComputationalGeometry {
     }
     return isInside;
   }
+  
+   
   
   /**
    * Computes the convex hull of a set of points by the Quick Hull method. It finds the smallest

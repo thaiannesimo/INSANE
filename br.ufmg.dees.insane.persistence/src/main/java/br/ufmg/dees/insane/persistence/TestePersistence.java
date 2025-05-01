@@ -16,7 +16,6 @@ public class TestePersistence {
 
   public static void main(String[] args) {
       
-  
           String [] dbPath  = {"c://temp//SQLite", "c://temp//H2","c://temp//Derby"};
           String [] driver = {HibernateConfig.SQLITE};
           
@@ -32,8 +31,6 @@ public class TestePersistence {
             session.close();
             System.out.println("============================================================");
           }
-
-
 
   }
   
@@ -122,6 +119,7 @@ public class TestePersistence {
     classList.add(StepDb.class);
     classList.add(NodeResultPfDb.class);
     return classList;
+
   }
 
 }

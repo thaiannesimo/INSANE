@@ -165,7 +165,7 @@ public class ModelManager {
 	 */
 	private void fillGmshPoints(BufferedReader br) {
 		try {
-
+			int cont = 0;
 			GmshPoint[] gmshPoints = gmshModel.getPoints();
 			for (int i = 0; i < gmshPoints.length; i++) {
 				String[] split;
@@ -180,7 +180,8 @@ public class ModelManager {
 					pn[j] = gmshModel.getPhysicalNameByTag(physicalTag);
 				}
 				GmshPoint p = new GmshPoint(tag, x, y, z, pn);
-				gmshPoints[tag - 1] = p;
+				gmshPoints[cont] = p;
+				cont +=1;
 			}
 
 		} catch (IOException e) {
@@ -215,10 +216,12 @@ public class ModelManager {
 				GmshPoint[] p = new GmshPoint[Integer.parseInt(split[8 + pn.length])];
 				for (int j = 0; j < p.length; j++) {
 					int pointTag = Math.abs(Integer.parseInt(split[9 + pn.length + j]));
-					p[j] = gmshModel.getPoint(pointTag - 1);
+					//p[j] = gmshModel.getPoint(pointTag - 1);
+					p[j] = gmshModel.getPointByTag(pointTag);
 				}
 				GmshCurve c = new GmshCurve(tag, minX, minY, minZ, maxX, maxY, maxZ, p, pn);
-				gmshCurves[tag - 1] = c;
+				//gmshCurves[tag - 1] = c;
+				gmshCurves[i] = c;
 			}
 
 		} catch (IOException e) {
@@ -252,10 +255,11 @@ public class ModelManager {
 				GmshCurve[] c = new GmshCurve[Integer.parseInt(split[8 + pn.length])];
 				for (int j = 0; j < c.length; j++) {
 					int curveTag = Math.abs(Integer.parseInt(split[9 + pn.length + j]));
-					c[j] = gmshModel.getCurve(curveTag - 1);
+					//c[j] = gmshModel.getCurve(curveTag - 1);
+					c[j] = gmshModel.getCurveByTag(curveTag);
 				}
 				GmshSurface s = new GmshSurface(tag, minX, minY, minZ, maxX, maxY, maxZ, pn, c);
-				gmshSurfs[tag - 1] = s;
+				gmshSurfs[i] = s;
 			}
 
 		} catch (IOException e) {
@@ -360,10 +364,11 @@ public class ModelManager {
 		try {
 
 			GmshNode[] gmshNodes = gmshModel.getNodes();
+			//
 			int nodeLabel = 1;
 			for (int i = 0; i < gmshNodes.length; i++) {
 				
-			  GmshNode gmshNode = gmshNodes[i];
+			    GmshNode gmshNode = gmshNodes[i];
 				model.add(getInsaneNode(nodeLabel, gmshNode));
 				fillNodesMap(nodeLabel, gmshNode.getTag());
 				nodeLabel += 1;
@@ -382,7 +387,7 @@ public class ModelManager {
 	
 	private Node getInsaneNode(int label, GmshNode gmshNode) throws Exception {
 	  
-	  Node node = new Node();  
+	Node node = new Node();  
     node.setLabel(Integer.toString(label));
     
     IPoint3d coord = new IPoint3d();
@@ -391,7 +396,7 @@ public class ModelManager {
     coord.setZ(gmshNode.getZ());
     node.setPoint(coord);
            
-    // Restrições Nodais
+    // Restriï¿½ï¿½es Nodais
     String text = getNodeRestraints(gmshNode);
     
     BooleanPointValues bpv = new BooleanPointValues();
@@ -661,7 +666,7 @@ public class ModelManager {
     int insaneNodeLabel=1;
     double loadFactor=1;
     int directionControl=1;
-    // Encontrando o nó de controle
+    // Encontrando o nï¿½ de controle
     for (int i = 0; i < pointList.length; i++) {
       
       GmshPoint point = pointList[i];
@@ -696,7 +701,7 @@ public class ModelManager {
      
      solution = SolutionFactory.createInstance(setup.getSolution());
     
-    // Configurando número de passos
+    // Configurando nï¿½mero de passos
     ((EquilibriumPath) solution).setNumMaxSteps(setup.getNumMaxSteps());
     
     // Configurando o tipo de solver

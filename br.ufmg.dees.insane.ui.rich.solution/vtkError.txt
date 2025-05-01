@@ -1,0 +1,44 @@
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (000001BAFCA68930): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\pf_ml\4_point_shearing_test_R0\CSV_RESULTS\4_point_shearing_test_R0\vtk-files\field-variables\4_point_shearing_test_R0-step-0.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (000001BAFCA68930): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (000001BAFDC6D950): Algorithm vtkXMLPolyDataWriter(000001BAFCA68930) returned failure for request: vtkInformation (000001BA816190F0)
+  Debug: Off
+  Modified Time: 8432718
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (000001BAFC92DC40): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\pf_ml\4_point_shearing_test_R0\CSV_RESULTS\4_point_shearing_test_R0\vtk-files\internal-variables\4_point_shearing_test_R0-step-0.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (000001BAFC92DC40): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (000001BAFDC6D6B0): Algorithm vtkXMLPolyDataWriter(000001BAFC92DC40) returned failure for request: vtkInformation (000001BA97020620)
+  Debug: Off
+  Modified Time: 8432946
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+

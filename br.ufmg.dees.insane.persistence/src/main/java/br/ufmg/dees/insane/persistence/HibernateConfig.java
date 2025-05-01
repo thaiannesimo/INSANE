@@ -27,8 +27,12 @@ import org.hibernate.cfg.Environment;
  */
 public class HibernateConfig {
 
+
+
   public static final String H2 = "H2";
   public static final String DERBY = "Derby";
+
+
   public static final String SQLITE = "SQLlite";
   public static final String Firebird = "Firebird";
   private String drive;

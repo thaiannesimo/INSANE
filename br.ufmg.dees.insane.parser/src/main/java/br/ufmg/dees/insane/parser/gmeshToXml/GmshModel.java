@@ -31,15 +31,18 @@ public class GmshModel {
 	public Entity getEntity(int entityDim, int entityTag) {
 		Entity[] entities = null;
 		if (entityDim == 0) {
-			entities = this.getPoints();
+			//entities = this.getPoints();
+			return this.getPointByTag(entityTag);
 		} else if (entityDim == 1) {
-			entities = this.getCurves();
+			//entities = this.getCurves();
+			return this.getCurveByTag(entityTag);
 		} else if (entityDim == 2) {
-			entities = this.getSurfaces();
+			//entities = this.getSurfaces();
+			return this.getSurfacesByTag(entityTag);
 		} else if (entityDim == 3) {
 			entities = this.getVolumes();
 		}
-		return entities[entityTag - 1];
+		return null;
 	}
 	
 	public PhysicalName getPhysicalNameByTag(int tag) {
@@ -107,7 +110,15 @@ public class GmshModel {
 	public GmshPoint getPoint(int index) {
 		return this.points[index];
 	}
-
+	public GmshPoint getPointByTag(int tag) {
+		for (GmshPoint point : this.points) {
+			if (point.getTag()==tag) {
+				return point;
+			}
+		}
+		return null; 
+	}
+	
 	public GmshCurve[] getCurves() {
 		return curves;
 	}
@@ -119,7 +130,25 @@ public class GmshModel {
 	public GmshCurve getCurve(int index) {
 		return this.curves[index];
 	}
+	
+	public GmshCurve getCurveByTag(int tag) {
+		for (GmshCurve gmshCurve : this.curves) {
+			if (gmshCurve.getTag()==tag) {
+				return gmshCurve;
+			}
+		}
+		return null;
+	}
 
+	public GmshSurface getSurfacesByTag(int tag) {
+		for (GmshSurface gmshSurface : this.surfaces) {
+			if (gmshSurface.getTag()==tag) {
+				return gmshSurface;
+			}
+		}
+		return null;
+	}
+	
 	public GmshSurface[] getSurfaces() {
 		return surfaces;
 	}

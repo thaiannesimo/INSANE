@@ -27,6 +27,10 @@ public class SetUpXMLFile {
   private InsaneModel modelInsane;
   private String agregateDegLabel = "";
   private String matrixDegLabel = "";
+  private String itzDegLabel = "";
+  
+
+
   private String analysisModel;
   private String constitutiveModel;
   private String globalAnalysisModel;
@@ -396,6 +400,12 @@ public class SetUpXMLFile {
     return matrixDegLabel;
   }
 
+  
+  public String getItzDegLabel() {
+    return itzDegLabel;
+  }
+
+
 
   /**
    * @param matrixDegLabel the matrixDegLabel to set
@@ -412,6 +422,9 @@ public class SetUpXMLFile {
     this.agregateDegLabel = agregateDegLabel;
   }
 
+  public void setItzDegLabel(String itzDegLabel) {
+    this.itzDegLabel = itzDegLabel;
+  }
 
   public void setAnalysisModel(String analysisModel) {
     // TODO Auto-generated method stub

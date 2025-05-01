@@ -150,8 +150,13 @@
       <artifactId>sqlite-jdbc</artifactId>
       <version>3.42.0.0</version>
     </dependency>
+<<<<<<< HEAD
+     
+    <!-- https://mvnrepository.com/artifact/com.h2database/h2 -->
+=======
     
    
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
 	<dependency>
 	    <groupId>com.h2database</groupId>
 	    <artifactId>h2</artifactId>
@@ -159,6 +164,9 @@
 	    <scope>test</scope>
 	</dependency>
 	
+<<<<<<< HEAD
+	<!-- https://mvnrepository.com/artifact/org.apache.derby/derby -->
+=======
 	<!-- https://mvnrepository.com/artifact/org.firebirdsql.jdbc/jaybird -->
 	<dependency>
 	    <groupId>org.firebirdsql.jdbc</groupId>
@@ -175,10 +183,17 @@
 	</dependency>
 
 	<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
 	<dependency>
+<<<<<<< HEAD
+	    <groupId>org.apache.derby</groupId>
+	    <artifactId>derby</artifactId>
+	    <version>10.14.2.0</version>
+=======
 	    <groupId>org.hibernate</groupId>
 	    <artifactId>hibernate-core</artifactId>
 	    <version>6.2.7.Final</version>
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
 	</dependency>
 
 	<!-- https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-community-dialects -->
@@ -210,6 +225,16 @@
 	    <type>pom</type>
 	    <scope>test</scope>
 	</dependency>
+
+	<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
+	<dependency>
+	    <groupId>org.hibernate.orm</groupId>
+	    <artifactId>hibernate-core</artifactId>
+	    <version>6.2.7.Final</version>
+	</dependency>
+
+
+
 
   </dependencies>
 
