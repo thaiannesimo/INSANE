@@ -881,13 +881,14 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   
   public static boolean willHomogenize(Element e, double average) {
     for(Degeneration dg : e.getDegenerations()) {
-      double yp = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.YP);
+      //double yp = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.YP);
       double shao = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.SHAO);
       double phi = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
       
       dg.getRepresentation().getConstitutiveVariables().put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, average);
       
-      if(yp > 0 || shao > 0.3 * average || phi > 0.2) {
+      //if(yp > 0 || shao > 0.3 * average || phi > 0.2) {
+      if(shao > 0.3 * average || phi > 0.2) {
         return true;
       }
     }
