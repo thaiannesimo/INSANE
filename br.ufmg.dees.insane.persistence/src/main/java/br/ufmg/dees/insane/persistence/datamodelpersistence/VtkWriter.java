@@ -76,7 +76,8 @@ public class VtkWriter {
 
   private String vtkPath;
   private String rootName;
-
+  private String modelName;
+  
   private vtkPoints nodesList;
   private HashMap<String, Integer> nodesIndices;
 
@@ -671,7 +672,10 @@ public class VtkWriter {
       } 
       vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
-      writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");
+      String fileName = this.modelName != null ? this.modelName : this.rootName;
+      fileName += "-step-" + step + ".vtp";
+      
+      writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + fileName);
       writer.AddInputDataObject(femPolyData);
       writer.Write();
     }
@@ -1449,4 +1453,12 @@ public class VtkWriter {
     this.setIntegrationDomainsList(integrationDomains);
   }
 
+  public String getModelName() {
+    return modelName;
+  }
+
+  public void setModelName(String modelName) {
+    this.modelName = modelName;
+  }
+  
 }

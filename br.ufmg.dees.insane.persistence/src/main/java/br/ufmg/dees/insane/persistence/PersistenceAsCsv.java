@@ -89,6 +89,9 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       p.setPersistence(message);
       if (!this.vtkWriters.containsKey(message.getCurrentModel().getLabel())) {
         VtkWriter vtkWriter = p.getVtkWriter();
+        if (message.isMicroscaleModel()) {
+          vtkWriter.setModelName(message.getCurrentModel().getLabel());
+        }
         this.vtkWriters.put(message.getCurrentModel().getLabel(), vtkWriter);
         p.getVtkWriters().put(message.getCurrentModel().getLabel(), vtkWriter);
       }
@@ -162,6 +165,9 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   }
 
   public void fillFileFromModelOutputData(SolutionOutputMessage message) {
+    if(message.isMicroscaleModel()) {
+      this.csvBaseFileName = message.getCurrentModel().getLabel();
+    }
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
     if (!message.isMicroscaleModel()) {
@@ -333,12 +339,12 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.vtkWriters.put(this.model.getLabel(), vtkWriter);
     // this.vtkWriter.setIntegrationPointsList(model.getElementsList());
   }
-  
+
   public VtkWriter getVtkWriter() {
     VtkWriter vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
     vtkWriter.SetNodesList(this.getModel().getNodesList());
     vtkWriter.setFiniteElementsList(model.getElementsList());
-    return vtkWriter; 
+    return vtkWriter;
   }
 
   @Override
@@ -1219,7 +1225,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   public void setModel(Model model) {
     this.model = model;
   }
-  
+
   public HashMap<String, VtkWriter> getVtkWriters() {
     return vtkWriters;
   }
@@ -1227,7 +1233,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   public void setVtkWriters(HashMap<String, VtkWriter> vtkWriters) {
     this.vtkWriters = vtkWriters;
   }
-  
+
   public PersistenceAsCsv clone() {
     PersistenceAsCsv p = new PersistenceAsCsv();
     p.setModel(this.getModel());
