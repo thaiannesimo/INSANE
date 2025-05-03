@@ -89,6 +89,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       p.setPersistence(message);
       if (!this.vtkWriters.containsKey(message.getCurrentModel().getLabel())) {
         VtkWriter vtkWriter = p.getVtkWriter();
+        vtkWriter.setIsMicroscaleModel(message.isMicroscaleModel());
         if (message.isMicroscaleModel()) {
           vtkWriter.setModelName(message.getCurrentModel().getLabel());
         }

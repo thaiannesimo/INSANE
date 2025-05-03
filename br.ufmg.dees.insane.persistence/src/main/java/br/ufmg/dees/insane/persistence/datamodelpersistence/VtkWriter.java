@@ -97,6 +97,8 @@ public class VtkWriter {
   private HashMap<String, Integer> integrationPointsIndices;
 
   private vtkPolyData internalPointsSurface;
+  
+  private boolean isMicroscaleModel;
 
   static {
     if (!vtkNativeLibrary.LoadAllNativeLibraries()) {
@@ -667,7 +669,7 @@ public class VtkWriter {
       femPolyData.SetPolys(this.elementsList);
       this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
       this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
-      if(vtkPath.contains("MicroModels")) {
+      if(this.isMicroscaleModel) {
         this.fillElementsToHomogenize(femPolyData, elementsList);
       } 
       vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
@@ -1459,6 +1461,14 @@ public class VtkWriter {
 
   public void setModelName(String modelName) {
     this.modelName = modelName;
+  }
+
+  public boolean getIsMicroscaleModel() {
+    return isMicroscaleModel;
+  }
+
+  public void setIsMicroscaleModel(boolean isMicroscaleModel) {
+    this.isMicroscaleModel = isMicroscaleModel;
   }
   
 }
