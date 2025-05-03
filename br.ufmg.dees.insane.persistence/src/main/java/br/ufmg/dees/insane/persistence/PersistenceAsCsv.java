@@ -269,15 +269,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.csvBaseFileName = this.fileName;
     this.csvNodesOutputFile = null;
     this.csvIntPointsOutputFile = null;
-    String csvPath = this.path + File.separator + "CSV_RESULTS" + File.separator + this.csvBaseFileName + File.separator;
-    if (message != null) {
-      if (message.isMicroscaleModel()) {
-        csvPath += "MicroModels" + File.separator + message.getCurrentModel().getLabel();
-      } else {
-        csvPath += "MacroModel";
-      }
-    }
-    this.csvPath = csvPath;
+    this.csvPath = this.path + File.separator + "CSV_RESULTS" + File.separator + this.csvBaseFileName + File.separator;
   }
 
   private void clearCsvResultDirectories() {
