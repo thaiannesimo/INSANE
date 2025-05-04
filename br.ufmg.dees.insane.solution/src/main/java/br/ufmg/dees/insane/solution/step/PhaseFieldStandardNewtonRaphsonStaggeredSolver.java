@@ -307,6 +307,11 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     }
     this.currentError = conv.getError();
     
+    if(Double.isNaN(this.currentError)) {
+      System.out.println("Error returned as NaN");
+      System.exit(-1);
+    }
+    
     //DecimalFormat fmt = new DecimalFormat();
     //DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     //fsym.setDecimalSeparator('.');
@@ -321,6 +326,11 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   public void setFiConvergence() {
     Convergence conv = new Convergence(tolerance);
     convResultFi = conv.checkConvergence(dxFi, xFi);
+    
+    if(Double.isNaN(conv.getError())) {
+      System.out.println("Error returned as NaN");
+      System.exit(-1);
+    }
     
     //DecimalFormat fmt = new DecimalFormat();
     //DecimalFormatSymbols fsym = new DecimalFormatSymbols();
