@@ -11,20 +11,24 @@ import javax.swing.JFileChooser;
 
 public class RunXmlToCsv {
 
-  private static JFileChooser fileChooser = new JFileChooser();
-  private static String path;
-  private static String parentPath;
-  private static String name;
-  private static String saveToPathTextField;
-
   public static void main(String[] args) {
 
     final long startTimeAnalysis = System.currentTimeMillis();
 
     PersistenceAsXml persistance = new PersistenceAsCsv();
-    path = RunXmlToCsv.readFile();
-    parentPath = fileChooser.getSelectedFile().getParent();
-    name = fileChooser.getSelectedFile().getName();
+    String path; 
+    
+    if(args == null || args.length == 0) {
+      path = RunXmlToCsv.readFile();
+    } else {
+      path = args[0];
+    }
+    
+    File file = new File(path);
+    File parentDirectory = file.getParentFile();
+    String parentPath = parentDirectory.getAbsolutePath();
+    
+    String name = file.getName();
     int i = name.lastIndexOf('.');
     name = name.substring(0, i);
 
@@ -51,7 +55,7 @@ public class RunXmlToCsv {
   }
 
   public static String readFile() {
-    fileChooser = new JFileChooser();
+    JFileChooser fileChooser = new JFileChooser();
     fileChooser.requestFocus();
     fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
     String path = System.getProperty("user.home");

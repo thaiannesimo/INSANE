@@ -274,7 +274,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   }
 
   private void clearCsvResultDirectories() {
-    String path = this.path + File.separator + "CSV_RESULTS";
+    String path = this.path + File.separator + "CSV_RESULTS" + File.separator + this.csvBaseFileName;
     deleteDirectory(new File(path));
   }
 
