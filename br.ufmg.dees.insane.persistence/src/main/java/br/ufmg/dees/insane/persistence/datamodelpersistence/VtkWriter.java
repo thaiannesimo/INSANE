@@ -77,7 +77,7 @@ public class VtkWriter {
   private String vtkPath;
   private String rootName;
   private String modelName;
-  
+
   private vtkPoints nodesList;
   private HashMap<String, Integer> nodesIndices;
 
@@ -97,7 +97,7 @@ public class VtkWriter {
   private HashMap<String, Integer> integrationPointsIndices;
 
   private vtkPolyData internalPointsSurface;
-  
+
   private boolean isMicroscaleModel;
 
   static {
@@ -142,18 +142,18 @@ public class VtkWriter {
 
     this.vtkPath = path + File.separator + "vtk-files";
     File vtkDirectory = new File(vtkPath);
-    if(!vtkDirectory.exists()) {
+    if (!vtkDirectory.exists()) {
       vtkDirectory.mkdirs();
     }
-    
+
     this.rootName = rootName;
     File vtkFieldVarDirectory = new File(vtkPath + File.separator + "field-variables");
-    if(!vtkFieldVarDirectory.exists()) {
+    if (!vtkFieldVarDirectory.exists()) {
       vtkFieldVarDirectory.mkdirs();
     }
-    
+
     File vtkIntVarDirectory = new File(vtkPath + File.separator + "internal-variables");
-    if(!vtkIntVarDirectory.exists()) {
+    if (!vtkIntVarDirectory.exists()) {
       vtkIntVarDirectory.mkdirs();
     }
   }
@@ -464,7 +464,7 @@ public class VtkWriter {
       femPolyData.GetPointData().AddArray(value);
     }
   }
-  
+
   /**
    * This method fills the vtkPolyData of a FEM model with the nodal field
    * results.
@@ -475,24 +475,24 @@ public class VtkWriter {
    */
   @SuppressWarnings({ "unchecked" })
   private void fillFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results) {
-    if(results.containsKey(NodeResult2DDb.class.getName())) {
+    if (results.containsKey(NodeResult2DDb.class.getName())) {
       List<NodeResult2DDb> nodeResults = (List<NodeResult2DDb>) results.get(NodeResult2DDb.class.getName());
       vtkDoubleArray displacements = new vtkDoubleArray();
       displacements.SetNumberOfComponents(3);
       displacements.SetName("displacements");
       displacements.SetNumberOfTuples(nodeResults.size());
-      for(NodeResult2DDb node : nodeResults) {
+      for (NodeResult2DDb node : nodeResults) {
         int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
         displacements.SetTuple3(nodeIndex, node.getDisplacementX(), node.getDisplacementY(), 0);
       }
       femPolyData.GetPointData().AddArray(displacements);
     }
-    if(results.containsKey(NodeResultPfDb.class.getName())) {
+    if (results.containsKey(NodeResultPfDb.class.getName())) {
       List<NodeResultPfDb> nodeResults = (List<NodeResultPfDb>) results.get(NodeResultPfDb.class.getName());
       vtkDoubleArray variableField = new vtkDoubleArray();
       variableField.SetNumberOfTuples(nodeResults.size());
       variableField.SetName("Phase-Field");
-      for(NodeResultPfDb node : nodeResults) {
+      for (NodeResultPfDb node : nodeResults) {
         int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
         variableField.SetValue(nodeIndex, node.getPhi());
       }
@@ -527,10 +527,10 @@ public class VtkWriter {
       aux.SetNumberOfTuples(nodesIndices.size());
       dualIntVariables.add(aux);
     }
-    
+
     // Creating pf extrapolated results array
     ArrayList<vtkDoubleArray> pfExtrapolated = new ArrayList<vtkDoubleArray>();
-    String[] pfExtrapolatedLabel = {"pfHomg"};
+    String[] pfExtrapolatedLabel = { "pfHomg" };
     for (int i = 0; i < pfExtrapolatedLabel.length; i++) {
       vtkDoubleArray aux = new vtkDoubleArray();
       aux.SetName(pfExtrapolatedLabel[i]);
@@ -542,8 +542,8 @@ public class VtkWriter {
 
     IMatrix intVar = new IMatrix(nodesIndices.size(), intVariables.size());
     IMatrix dualIntVar = new IMatrix(nodesIndices.size(), dualIntVariables.size());
-    IMatrix pfHomg = new IMatrix(nodesIndices.size(),pfExtrapolated.size());
-    //IMatrix gradPhi = new IMatrix(nodesIndices.size(),2);
+    IMatrix pfHomg = new IMatrix(nodesIndices.size(), pfExtrapolated.size());
+    // IMatrix gradPhi = new IMatrix(nodesIndices.size(),2);
 
     // Calculating the extrapolated values
     for (Element element : elementList) {
@@ -552,19 +552,20 @@ public class VtkWriter {
                                                                              // to
                                                                              // Internal
                                                                              // Variable
-      
+
       int nCols = element.getDegenerations().size(); // Associated to Incidence
-      
-      //IMatrix auxNablaPhi = element.getExtrapolatedValuesNablaPhi("PHI_X","PHI_Y", 2, nCols, false, 0.0, 0.0);
-      
 
+      // IMatrix auxNablaPhi =
+      // element.getExtrapolatedValuesNablaPhi("PHI_X","PHI_Y", 2, nCols, false,
+      // 0.0, 0.0);
 
-      
-      
       IMatrix auxIntVar = element.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
       IMatrix auxDualIntVar = element.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
-      IMatrix auxPfHomg = element.getExtrapolatedPfValues("PHI", 1, nCols, false, 0.0, 0.0);
-      
+      IMatrix auxPfHomg = new IMatrix();
+      if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+        auxPfHomg = element.getExtrapolatedPfValues("PHI", 1, nCols, false, 0.0, 0.0);
+      }
+
       ArrayList<ElementNode> incidence = element.getIncidence();
       for (int i = 0; i < incidence.size(); i++) {
         ElementNode node = incidence.get(i);
@@ -575,10 +576,13 @@ public class VtkWriter {
           intVar.setElement(intPointIndex, j, intVar.getElement(intPointIndex, j) + auxIntVar.getElement(j, i));
           dualIntVar.setElement(intPointIndex, j, dualIntVar.getElement(intPointIndex, j) + auxDualIntVar.getElement(j, i));
         }
-        pfHomg.setElement(intPointIndex, 0, pfHomg.getElement(intPointIndex, 0)+auxPfHomg.getElement(0, i));
-//        for (int n = 0; n < 2; n++) {
-//          gradPhi.setElement(intPointIndex, n, gradPhi.getElement(intPointIndex, n) + auxNablaPhi.getElement(n, i));
-//        }
+        if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+          pfHomg.setElement(intPointIndex, 0, pfHomg.getElement(intPointIndex, 0) + auxPfHomg.getElement(0, i));
+        }
+        // for (int n = 0; n < 2; n++) {
+        // gradPhi.setElement(intPointIndex, n,
+        // gradPhi.getElement(intPointIndex, n) + auxNablaPhi.getElement(n, i));
+        // }
       }
     }
 
@@ -588,10 +592,10 @@ public class VtkWriter {
         intVar.setElement(i, j, intVar.getElement(i, j) / counter[i]);
         dualIntVar.setElement(i, j, dualIntVar.getElement(i, j) / counter[i]);
       }
-      pfHomg.setElement(i, 0, pfHomg.getElement(i, 0)/counter[i]);
-//      for (int n = 0; n < 2; n++) {
-//        gradPhi.setElement(i, n, gradPhi.getElement(i, n)/ counter[i]);
-//      }
+      pfHomg.setElement(i, 0, pfHomg.getElement(i, 0) / counter[i]);
+      // for (int n = 0; n < 2; n++) {
+      // gradPhi.setElement(i, n, gradPhi.getElement(i, n)/ counter[i]);
+      // }
     }
 
     // Setting internal variable and dual internal variable in vtk double array
@@ -601,38 +605,40 @@ public class VtkWriter {
         dualIntVariables.get(j).SetValue(i, dualIntVar.getElement(i, j));
       }
     }
-    for (int i = 0; i < pfHomg.getNumRow(); i++) {
-      for (int j = 0; j < pfHomg.getNumCol(); j++) {
-        pfExtrapolated.get(j).SetValue(i, pfHomg.getElement(i, j));
+    
+    if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+      for (int i = 0; i < pfHomg.getNumRow(); i++) {
+        for (int j = 0; j < pfHomg.getNumCol(); j++) {
+          pfExtrapolated.get(j).SetValue(i, pfHomg.getElement(i, j));
+        }
       }
     }
-    
 
     // Setting internal variables and dual internal variables in vtk poly data
     for (int i = 0; i < intVariables.size(); i++) {
       femPolyData.GetPointData().AddArray(intVariables.get(i));
       femPolyData.GetPointData().AddArray(dualIntVariables.get(i));
     }
-    
+
     femPolyData.GetPointData().AddArray(pfExtrapolated.get(0));
-    
-//  vtkDoubleArray nablaPhi = new vtkDoubleArray();
-//  nablaPhi.SetNumberOfComponents(3);
-//  nablaPhi.SetName("nablaPhi");
-//  nablaPhi.SetNumberOfTuples(nodesList.GetNumberOfPoints());
-//  
-//    for (Element element : elementList) {
-//      ArrayList<ElementNode> incidence = element.getIncidence();
-//      for (int i = 0; i < incidence.size(); i++) {
-//        ElementNode node = incidence.get(i);
-//        int intPointIndex = this.nodesIndices.get(node.getLabel());
-//        double phi_x = gradPhi.getElement(intPointIndex, 0);
-//        double phi_y = gradPhi.getElement(intPointIndex, 1);
-//        nablaPhi.SetTuple3(intPointIndex, phi_x, phi_y, 0);
-//      }
-//    }
-//
-//  femPolyData.GetPointData().AddArray(nablaPhi);
+
+    // vtkDoubleArray nablaPhi = new vtkDoubleArray();
+    // nablaPhi.SetNumberOfComponents(3);
+    // nablaPhi.SetName("nablaPhi");
+    // nablaPhi.SetNumberOfTuples(nodesList.GetNumberOfPoints());
+    //
+    // for (Element element : elementList) {
+    // ArrayList<ElementNode> incidence = element.getIncidence();
+    // for (int i = 0; i < incidence.size(); i++) {
+    // ElementNode node = incidence.get(i);
+    // int intPointIndex = this.nodesIndices.get(node.getLabel());
+    // double phi_x = gradPhi.getElement(intPointIndex, 0);
+    // double phi_y = gradPhi.getElement(intPointIndex, 1);
+    // nablaPhi.SetTuple3(intPointIndex, phi_x, phi_y, 0);
+    // }
+    // }
+    //
+    // femPolyData.GetPointData().AddArray(nablaPhi);
 
   }
 
@@ -669,20 +675,20 @@ public class VtkWriter {
       femPolyData.SetPolys(this.elementsList);
       this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
       this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
-      if(this.isMicroscaleModel) {
+      if (this.isMicroscaleModel) {
         this.fillElementsToHomogenize(femPolyData, elementsList);
-      } 
+      }
       vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
       String fileName = this.modelName != null ? this.modelName : this.rootName;
       fileName += "-step-" + step + ".vtp";
-      
+
       writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + fileName);
       writer.AddInputDataObject(femPolyData);
       writer.Write();
     }
   }
-  
+
   /**
    * This method writes the vtk file with the nodal variables.
    * 
@@ -711,28 +717,28 @@ public class VtkWriter {
     t1 = System.currentTimeMillis();
     System.out.println("Writing vtk files: " + (t1 - t0) + " ms.");
   }
-  
+
   private void fillElementsToHomogenize(vtkPolyData femPolyData, ArrayList<Element> elementList) {
     vtkUnsignedCharArray cellColors = new vtkUnsignedCharArray();
     cellColors.SetName("HomogenizationCell"); // Defines the array number
     cellColors.SetNumberOfComponents(1); // 1 component
 
-    for(int i = 0; i < elementList.size(); i++) {
+    for (int i = 0; i < elementList.size(); i++) {
       Element e = elementList.get(i);
-      if(e.isHomogenizationFlag()) {
+      if (e.isHomogenizationFlag()) {
         cellColors.InsertNextTuple1(1);
       } else {
         cellColors.InsertNextTuple1(0);
       }
     }
-    
+
     // Associando o array de cores ao vtkPolyData.
     femPolyData.GetCellData().SetScalars(cellColors);
   }
-  
+
   /**
-   * This method fills the vtkPolyData of a FEM model with the
-   * extrapolated nodal field results.
+   * This method fills the vtkPolyData of a FEM model with the extrapolated
+   * nodal field results.
    * 
    * @param femPolyData The vtkPolyData.
    * @param nodesList The list of node, stored in INSANE model.
@@ -740,34 +746,34 @@ public class VtkWriter {
    */
   @SuppressWarnings({ "unchecked" })
   private void fillFemExtrapolatedResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results) {
-    if(results.containsKey(ExtrapolatedNodeResult2DDb.class.getName())) {
+    if (results.containsKey(ExtrapolatedNodeResult2DDb.class.getName())) {
       List<ExtrapolatedNodeResult2DDb> nodeResults = (List<ExtrapolatedNodeResult2DDb>) results.get(ExtrapolatedNodeResult2DDb.class.getName());
-      
+
       vtkDoubleArray stress_xx = new vtkDoubleArray();
       stress_xx.SetNumberOfTuples(nodeResults.size());
       stress_xx.SetName("Stress_xx");
-      
+
       vtkDoubleArray stress_yy = new vtkDoubleArray();
       stress_yy.SetNumberOfTuples(nodeResults.size());
       stress_yy.SetName("Stress_yy");
-      
+
       vtkDoubleArray stress_xy = new vtkDoubleArray();
       stress_xy.SetNumberOfTuples(nodeResults.size());
       stress_xy.SetName("Stress_xy");
-      
+
       vtkDoubleArray strain_xx = new vtkDoubleArray();
       strain_xx.SetNumberOfTuples(nodeResults.size());
       strain_xx.SetName("Strain_xx");
-      
+
       vtkDoubleArray strain_yy = new vtkDoubleArray();
       strain_yy.SetNumberOfTuples(nodeResults.size());
       strain_yy.SetName("Strain_yy");
-      
+
       vtkDoubleArray strain_xy = new vtkDoubleArray();
       strain_xy.SetNumberOfTuples(nodeResults.size());
       strain_xy.SetName("Strain_xy");
-      
-      for(ExtrapolatedNodeResult2DDb node : nodeResults) {
+
+      for (ExtrapolatedNodeResult2DDb node : nodeResults) {
         int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
         stress_xx.SetValue(nodeIndex, node.getStress_xx());
         stress_yy.SetValue(nodeIndex, node.getStress_yy());
@@ -1470,5 +1476,5 @@ public class VtkWriter {
   public void setIsMicroscaleModel(boolean isMicroscaleModel) {
     this.isMicroscaleModel = isMicroscaleModel;
   }
-  
+
 }
