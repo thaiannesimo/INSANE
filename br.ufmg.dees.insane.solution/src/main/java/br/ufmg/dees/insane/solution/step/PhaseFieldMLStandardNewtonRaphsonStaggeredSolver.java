@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -20,19 +21,24 @@ import tech.tablesaw.api.Row;
 import tech.tablesaw.api.StringColumn;
 import tech.tablesaw.api.Table;
 
+
+import java.util.stream.Collectors;
+
+import jep.Interpreter;
+import jep.JepException;
+import jep.SharedInterpreter;
+
+
 /**
- * This class calculates a step using the standard newton raphson method, for a
- * phase field staggered solver.
- * 
- * @author Hugo Mouro Leão
- * @since July, 2020
+ * This class 
+ * @author Adalberto Horácio 
+ * @since May, 2025
  */
+
 public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseFieldStandardNewtonRaphsonStaggeredSolver {
 
-  public PhaseFieldMLStandardNewtonRaphsonStaggeredSolver() {
-    super();
-  }
-  
+
+  private static final long serialVersionUID = 1L;
   
   /**
    * Calculates the extrapolated results.
@@ -46,7 +52,6 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
   private IMatrix calculateExtrapolatedResults(Node node, Table elmNodes, Table integrationPoints, ValuesExtrapolator ve) {
     AnalysisModel am = this.assembler.getModel().getGlobalAnalysisModel();
     String[] intVarLabels = am.getInternalVariablesLabels();
-    String[] dualIntVarLabels = am.getDualInternalVariablesLabels();
     
     // Getting a stream of elements with current node
     List<String> elementIds = (List<String>) elmNodes.
@@ -67,13 +72,15 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
       IPoint3d point3d = new IPoint3d(row.getDouble("x"), row.getDouble("y"), row.getDouble("z"));
       points[i] = point3d;
       
-      IMatrix matrix = new IMatrix(intVarLabels.length, 2);
+      IMatrix strainMatrix = new IMatrix(intVarLabels.length, 3);
       // Saving variable values
       for(int j = 0; j < intVarLabels.length; j++) {
-        matrix.setElement(j, 0, row.getDouble(intVarLabels[j]));
-        matrix.setElement(j, 1, row.getDouble(dualIntVarLabels[j]));
+        strainMatrix.setElement(j, 0, row.getDouble(intVarLabels[j]));
       }
-      pointValues[i] = matrix;
+      strainMatrix.setElement(0, 1, row.getDouble("cdf"));
+      strainMatrix.setElement(0, 2, row.getDouble("cdf_max"));
+      pointValues[i] = strainMatrix;
+      
     }
     
     IMatrix interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
@@ -115,6 +122,8 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     ArrayList<Double> y = new ArrayList<Double>();
     ArrayList<Double> z = new ArrayList<Double>();
     ArrayList<String> elementIds = new ArrayList<String>();
+    ArrayList<Double> cdf = new ArrayList<Double>();
+    ArrayList<Double> cdfMax = new ArrayList<Double>();
     
     // Initializing variables for internal variables values
     String[] intVarLabels = am.getInternalVariablesLabels();
@@ -122,14 +131,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     for(int i = 0; i < intVarLabels.length; i++) {
       intVar.add(new ArrayList<Double>());
     }
-    
-    // Initializing variables for dual internal variables values
-    String[] dualIntVarLabels = am.getDualInternalVariablesLabels();
-    ArrayList<ArrayList<Double>> dualIntVar = new ArrayList<ArrayList<Double>>();
-    for(int i = 0; i < dualIntVarLabels.length; i++) {
-      dualIntVar.add(new ArrayList<Double>());
-    }
-    
+       
     ListIterator<Element> elementList = this.assembler.getModel().getElementsList().listIterator();
     while(elementList.hasNext()) {
       Element element = elementList.next();
@@ -141,6 +143,8 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
         x.add(dg.getRepresentation().getCartesianCoords().getX());
         y.add(dg.getRepresentation().getCartesianCoords().getY());
         z.add(dg.getRepresentation().getCartesianCoords().getZ());
+        cdf.add((Double)dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y));
+        cdfMax.add((Double)dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y_MAX));
         
         // Saving internal variables values in arraylist
         IVector strainVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
@@ -148,39 +152,31 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
           intVar.get(i).add(strainVector.getElement(i));
         }
         
-        // Saving dual internal variables values in arraylist
-        IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-        for(int i = 0; i < stressVector.getSize(); i++) {
-          dualIntVar.get(i).add(stressVector.getElement(i));
-        }
       }
     }
-    
+      
     Table table = Table.create("IntegrationPoints");
     table.addColumns(StringColumn.create("integrationpoint_id", gpIds));
     table.addColumns(StringColumn.create("element_id", elementIds));
     table.addColumns(DoubleColumn.create("x", x));
     table.addColumns(DoubleColumn.create("y", y));
     table.addColumns(DoubleColumn.create("z", z));
+    table.addColumns(DoubleColumn.create("cdf", cdf));
+    table.addColumns(DoubleColumn.create("cdf_max", cdfMax));
     
     // Saving internal variables values in table
     for(int i = 0; i < intVarLabels.length; i++) {
       String label = intVarLabels[i];
       table.addColumns(DoubleColumn.create(label, intVar.get(i)));
     }
-    
-    // Saving dual internal variables values in table
-    for(int i = 0; i < dualIntVarLabels.length; i++) {
-      String label = dualIntVarLabels[i];
-      table.addColumns(DoubleColumn.create(label, dualIntVar.get(i)));
-    }  
+  
     return table;
   }  
   
   /**
    * Fills extrapolated results in database
    */
-  private Table getExtrapolatedStrains() {
+  private Table getExtrapolatedValues() {
     ValuesExtrapolator ve = new ValuesExtrapolator(3);
     Table elmNodes = getElementNodesTable();
     Table integrationPoints = getIntegrationPointsTable();
@@ -188,13 +184,18 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     ArrayList<Double> strain_xx = new ArrayList<Double>();
     ArrayList<Double> strain_yy = new ArrayList<Double>();
     ArrayList<Double> strain_xy = new ArrayList<Double>();
-
+    ArrayList<Double> cdf = new ArrayList<Double>();
+    ArrayList<Double> cdfMax = new ArrayList<Double>();
+    
     for(Node node : this.assembler.getModel().getNodesList()) {
         IMatrix values = calculateExtrapolatedResults(node, elmNodes, integrationPoints, ve);
+        
         nodeIds.add(node.getLabel());
         strain_xx.add(values.getElement(0, 0));
-        strain_yy.add(values.getElement(1, 1));
+        strain_yy.add(values.getElement(1, 0));
         strain_xy.add(values.getElement(2, 0));
+        cdf.add(values.getElement(0, 1));
+        cdfMax.add(values.getElement(0, 2));
     }
 
     Table table = Table.create("NodesStrains")
@@ -202,7 +203,9 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
             StringColumn.create("node_id", nodeIds),
             DoubleColumn.create("strain_xx", strain_xx),
             DoubleColumn.create("strain_yy", strain_yy),
-            DoubleColumn.create("strain_xy", strain_xy)
+            DoubleColumn.create("strain_xy", strain_xy),
+            DoubleColumn.create("cdf", cdf),
+            DoubleColumn.create("cdf_max", cdfMax)
         );
 
     return table;
@@ -215,7 +218,15 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
   protected void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
  //chamar o ml
+      Table toml = getExtrapolatedValues();
 
+      try (Interpreter interp = new SharedInterpreter()) {
+        interp.exec("print('Hello, World!')");
+    } catch (JepException e) {
+        e.printStackTrace();
+    }
+ 
+      
       
       ((PhaseFieldAssembler) assembler).setXufi(xFi);
       this.setFiConvergence();
@@ -232,3 +243,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     }
   }
 }
+
+ 
+    
+

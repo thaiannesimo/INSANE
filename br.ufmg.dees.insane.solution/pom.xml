@@ -47,12 +47,21 @@
       <version>${project.version}</version>
     </dependency>
 
-		<!-- https://mvnrepository.com/artifact/tech.tablesaw/tablesaw-core -->
+	<!-- https://mvnrepository.com/artifact/tech.tablesaw/tablesaw-core -->
 	<dependency>
 	    <groupId>tech.tablesaw</groupId>
 	    <artifactId>tablesaw-core</artifactId>
 	    <version>0.43.1</version>
 	</dependency>
+
+	<!-- https://mvnrepository.com/artifact/black.ninia/jep -->
+	<dependency>
+	    <groupId>black.ninia</groupId>
+	    <artifactId>jep</artifactId>
+	    <version>4.2.2</version>
+	</dependency>
+
+
 
   </dependencies>
   
