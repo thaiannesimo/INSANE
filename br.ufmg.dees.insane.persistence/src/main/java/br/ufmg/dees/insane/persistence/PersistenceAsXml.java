@@ -342,6 +342,7 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.PhaseFieldMLStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
@@ -1248,6 +1249,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new StandardNewtonRaphsonMls();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldMLStandardNewtonRaphsonStaggeredSolver")) {
+            step = new PhaseFieldMLStandardNewtonRaphsonStaggeredSolver();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfcPhaseFieldStandardNewtonRaphson")) {
           step = new MfcPhaseFieldStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
