@@ -13,14 +13,20 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Map;
+import java.util.Objects;
 
+import tech.tablesaw.api.BooleanColumn;
 import tech.tablesaw.api.DoubleColumn;
+import tech.tablesaw.api.IntColumn;
+import tech.tablesaw.api.LongColumn;
 import tech.tablesaw.api.Row;
 import tech.tablesaw.api.StringColumn;
 import tech.tablesaw.api.Table;
-
+import tech.tablesaw.columns.Column;
 
 import java.util.stream.Collectors;
 
@@ -220,8 +226,27 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
  //chamar o ml
       Table toml = getExtrapolatedValues();
 
-      try (Interpreter interp = new SharedInterpreter()) {
-        interp.exec("print('Hello, World!')");
+      try (SharedInterpreter interp = new SharedInterpreter()) {
+    	    
+    	  	// IMporntando bibliotecas para dentro do Python
+    	    interp.exec("import io, sys");
+    	    interp.exec("sys.stdout = io.StringIO()");
+    	    // Convertendo tabela java e dataframe pandas
+    	    setTablesawTableAsPandasDF(interp, toml, "df");
+    	    // Imprimindo tabela de dentro do Python
+    	    interp.exec("df.to_csv(\"C://temp//test2.csv\")");
+
+    	    
+    	    String output = (String) interp.getValue("sys.stdout.getvalue()");
+    	    System.out.print(output);
+    	    
+    	    // Fazendo caminho inverso    	    
+    	    Table table = getPandasDataFrameAsTable(interp, "df");
+            // Exibe no console
+            System.out.println(table.structure());
+            System.out.println(table.print());
+    	    
+    	    
     } catch (JepException e) {
         e.printStackTrace();
     }
@@ -241,6 +266,88 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
         break;
       }
     }
+  }
+  
+  public static void setTablesawTableAsPandasDF(SharedInterpreter interp, Table table, String dfName) throws JepException {
+	    Map<String, Object[]> data = new HashMap<>();
+
+	    for (Column<?> col : table.columns()) {
+	        List<Object> values = new ArrayList<>();
+	        for (int i = 0; i < col.size(); i++) {
+	            Object val = col.get(i);
+	            if (val instanceof Number || val instanceof Boolean || val instanceof String || val == null) {
+	                values.add(val);
+	            } else {
+	                values.add(val.toString());  // fallback para garantir conversão
+	            }
+	        }
+	        data.put(col.name(), values.toArray());
+	    }
+
+	    interp.set("data_dict", data);
+	    interp.exec("import pandas as pd");
+	    interp.exec(dfName + " = pd.DataFrame.from_dict(data_dict)");
+	    // Somente depois de convertido em DataFrame, fazer dump
+	    interp.exec("import joblib as jb");
+	    interp.exec("jb.dump(" + dfName + ", 'C://temp//test2.ins')");
+	}
+ 
+  /**
+   * Recupera um DataFrame do Python (via JEP) e converte em Table (Tablesaw)
+   */
+  public static Table getPandasDataFrameAsTable(SharedInterpreter interp, String dfName) throws JepException {
+      interp.exec("df_as_dict = " + dfName + ".to_dict(orient='list')");
+
+      @SuppressWarnings("unchecked")
+      Map<String, Object> map = (Map<String, Object>) interp.getValue("df_as_dict");
+
+      List<Column<?>> columns = new ArrayList<>();
+
+      for (Map.Entry<String, Object> entry : map.entrySet()) {
+          String colName = entry.getKey();
+          Object value = entry.getValue();
+
+          if (!(value instanceof List<?>)) continue;
+
+          List<?> list = (List<?>) value;
+          Object first = list.stream().filter(Objects::nonNull).findFirst().orElse(null);
+
+          Column<?> column;
+
+          if (first instanceof Integer || first instanceof Long || first instanceof Short) {
+              IntColumn intCol = IntColumn.create(colName);
+              for (Object obj : list) {
+                  if (obj == null) intCol.appendMissing();
+                  else intCol.append(((Number) obj).intValue());
+              }
+              column = intCol;
+          } else if (first instanceof Float || first instanceof Double || first instanceof Number) {
+              DoubleColumn dblCol = DoubleColumn.create(colName);
+              for (Object obj : list) {
+                  if (obj == null) dblCol.appendMissing();
+                  else dblCol.append(((Number) obj).doubleValue());
+              }
+              column = dblCol;
+          } else if (first instanceof Boolean) {
+              BooleanColumn boolCol = BooleanColumn.create(colName);
+              for (Object obj : list) {
+                  if (obj == null) boolCol.appendMissing();
+                  else boolCol.append((Boolean) obj);
+              }
+              column = boolCol;
+          } else {
+              StringColumn strCol = StringColumn.create(colName);
+              for (Object obj : list) {
+                  if (obj == null) strCol.appendMissing();
+                  else strCol.append(obj.toString());
+              }
+              column = strCol;
+          }
+
+          columns.add(column);
+      }
+
+      return Table.create("ImportedFromPython", columns);
   }
 }
 
