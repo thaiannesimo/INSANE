@@ -91,6 +91,8 @@ private HalfEdgeDataStructure evrBoundaryEdges;
   private double evr_xcg;
   private double evr_yxg;
   private boolean itz;
+private double meanSpacingBetweenAggregates;
+private double medianSpacingBetweenAggregates;
   
   /**
    * The Constructor method for this class.
@@ -169,19 +171,6 @@ private HalfEdgeDataStructure evrBoundaryEdges;
     // Generating EVR
     this.pg = new ParticleGenerator();
     this.evrBoundaryEdges = this.getHeadEVR(size, this.evr_size);
-    
-    
-    
-    pg.setDistributionType(distributionType);
-    pg.setParticleType(particleType);
-    
-    pg.setSizes(sieves);
-    pg.setPrescribedPercentage(passingPercentage);
-    
-    pg.setDistributionFactor(distributionFactor);
-    pg.setParticleFraction(particleFraction);
-    pg.setHalfEdgeDataStructure(evrBoundaryEdges);
-    
     evrParticles = new ArrayList<Particle>(); 
     evrITZParticles = new ArrayList<Particle>();   
     partiallyParticlesId = new ArrayList<Integer>();
@@ -191,12 +180,9 @@ private HalfEdgeDataStructure evrBoundaryEdges;
     setItzThickness(t);
     
     initEVR();
-    
     updateSpacingBetweenAggregates();
     
-    
-
-    matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates/2;
     particleMeshSize = (this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5/5;
 
     
@@ -267,19 +253,6 @@ private HalfEdgeDataStructure evrBoundaryEdges;
     // Generating EVR
     this.pg = new ParticleGenerator();
     this.evrBoundaryEdges = this.getHeadEVR(size, this.evr_size);
-    
-    
-    
-    pg.setDistributionType(distributionType);
-    pg.setParticleType(particleType);
-    
-    pg.setSizes(sieves);
-    pg.setPrescribedPercentage(passingPercentage);
-    
-    pg.setDistributionFactor(distributionFactor);
-    pg.setParticleFraction(particleFraction);
-    pg.setHalfEdgeDataStructure(evrBoundaryEdges);
-    
     evrParticles = new ArrayList<Particle>(); 
     evrITZParticles = new ArrayList<Particle>();   
     partiallyParticlesId = new ArrayList<Integer>();
@@ -287,14 +260,9 @@ private HalfEdgeDataStructure evrBoundaryEdges;
     double t = ((this.transitionZoneFactor) *((this.minAggregateSizeCurve)));  
     setItzMeshSize(t/4);
     setItzThickness(t);
-    
     initEVR();
-    
     updateSpacingBetweenAggregates();
-    
-    
-
-    matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates/4;
     particleMeshSize = (this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5/5;
 
     
@@ -627,10 +595,11 @@ public void setItz(boolean itz) {
     maxSpacingBetweenAggregates = Arrays.stream(values).max().getAsDouble();
     minSpacingBetweenAggregates = Arrays.stream(values).min().getAsDouble();
     
-    double mean = RVE.mean(values);
-    double median = RVE.getMedian(values);
+    meanSpacingBetweenAggregates  = RVE.mean(values);
+    medianSpacingBetweenAggregates = RVE.getMedian(values);
+    characteristicSpacingBetweenAggregates = getPercentileValue(values, 5.0);
+
     
-    characteristicSpacingBetweenAggregates = Math.min(mean, median);
   }
   
   public void updateEVRAggregateLimits() {  
@@ -651,48 +620,7 @@ public void setItz(boolean itz) {
     double r;
    
     ArrayList<Particle> particleListTotal = new ArrayList<Particle> ();
-    HalfEdgeDataStructure heds = pg.getHalfEdgeDataStructure();
     HashMap<String, Double> spacing = new HashMap<String, Double>();
-    LinkedList<Vertex> vert_b = heds.getVerticesList();
-    
-    int i = 0;
-    double[] xLimites = new double[2];
-    double[] yLimites = new double[2];
-    
-    
-    for (Vertex vertex : vert_b) {
-      
-      if (i == 0) {
-        
-        xLimites[0] = vertex.getCoords().getX();
-        xLimites[1] = vertex.getCoords().getX();
-        
-        yLimites[0] = vertex.getCoords().getY();
-        yLimites[1] = vertex.getCoords().getY();
-        
-      }else {
-        
-        if (vertex.getCoords().getX() > xLimites[1]) {
-          xLimites[1] = vertex.getCoords().getX(); 
-        }
-        if (vertex.getCoords().getX() < xLimites[0]) {
-          xLimites[0] = vertex.getCoords().getX(); 
-        }        
-        if (vertex.getCoords().getY() > yLimites[1]) {
-          yLimites[1] = vertex.getCoords().getY(); 
-        }
-        if (vertex.getCoords().getY() < yLimites[0]) {
-          yLimites[0] = vertex.getCoords().getY(); 
-        }            
-      }
-      i+=1;
-    }
-    
-    
-    double incrX = (xLimites[1] - xLimites[0])/10;
-    double incrY = (yLimites[1] - yLimites[0])/10;
-    
-
     // Cria uma lista de vertices com as coordendas das particulas
     LinkedList<Vertex> vertices= new LinkedList<Vertex>();
         
@@ -703,45 +631,6 @@ public void setItz(boolean itz) {
       particleListTotal.add(p);
     }
     
-    // pontos na borda - linhas horizontais
-    i = particleList.size() + 1;
-    for (double y : yLimites) {
-      for (int j = 0; j < 10; j++) { 
-        double x = xLimites[0] + incrX*j;
-        double[] p = {x, y};
-        vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
-        CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
-        part.setLabel(i+10000);
-        particleListTotal.add(part);
-        i+=1;
-      }
-      double[] p = {xLimites[1], y};
-      vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
-      CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
-      part.setLabel(i+10000);
-      particleListTotal.add(part);
-      i+=1;
-    }
-    
-    // pontos na borda - linhas verticais
-    for (double x : xLimites) {
-      for (int j = 0; j < 10; j++) { 
-        double y = yLimites[0] + incrY*j;
-        double[] p = {x, y};
-        vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
-        CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
-        part.setLabel(i+10000);
-        particleListTotal.add(part);
-        i+=1;
-      }
-      double[] p = {x, yLimites[1]};
-      vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
-      CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
-      part.setLabel(i+10000);
-      particleListTotal.add(part);
-      i+=1;
-    }
-    
     Delaunay tri = new Delaunay(vertices);
     tri.compute();
     
@@ -749,35 +638,20 @@ public void setItz(boolean itz) {
     
     for (Edge edge : edgeList) {
 
-      Particle pI = getParticle(edge.getVStart().getCoords(), particleListTotal);
-      Particle pJ= getParticle(edge.getVEnd().getCoords(), particleListTotal);
-      
-      if (!(pI.getLabel()>10000 && pJ.getLabel()>10000)) {
-      
-        String id = pI.getLabel() +"-"+ pJ.getLabel();
-              
-        String id_inverse = pJ.getLabel() +"-"+ pI.getLabel();
-        
-        
-        boolean isKeyPresent = spacing.containsKey(id_inverse);
-        int j = 0;
-            
-        if (isKeyPresent) {
-          j+=1;
-          System.out.print(j);
-        }
-        
-        if (!isKeyPresent) {
-          r = getParticle(edge.getVStart().getCoords(), particleListTotal).getCharacteristicDimension();
-          r+= getParticle(edge.getVEnd().getCoords(), particleListTotal).getCharacteristicDimension();
-          double s =  round(edge.getLength() - r, 3);
-          spacing.put(id, s);
-        }
-        
-      }
+		Particle pI = getParticle(edge.getVStart().getCoords(), particleListTotal);
+		Particle pJ = getParticle(edge.getVEnd().getCoords(), particleListTotal);
+		String id = pI.getLabel() + "-" + pJ.getLabel();
+		String id_inverse = pJ.getLabel() + "-" + pI.getLabel();
+		boolean isKeyPresent = spacing.containsKey(id_inverse);
+		
+		if (!isKeyPresent) {
+			r = getParticle(edge.getVStart().getCoords(), particleListTotal).getCharacteristicDimension();
+			r += getParticle(edge.getVEnd().getCoords(), particleListTotal).getCharacteristicDimension();
+			double s = round(edge.getLength() - r, 3);
+			spacing.put(id, s);
+		}
     }
     return spacing;
-    
   };
   
 
@@ -1377,6 +1251,70 @@ public double getTransitionZoneFactor() {
  */
 public void setTransitionZoneFactor(double transitionZoneFactor) {
 	this.transitionZoneFactor = transitionZoneFactor;
+}
+
+/**
+ * Returns the characteristic value based on the specified percentile.
+ * This method uses linear interpolation for non-integer percentile positions.
+ *
+ * @param data       array of spacing values
+ * @param percentile percentile value between 0 and 100
+ * @return characteristic value corresponding to the given percentile
+ * @throws IllegalArgumentException if data is null or empty, or percentile is out of range
+ */
+public static double getPercentileValue(double[] data, double percentile) {
+    if (data == null || data.length == 0) {
+        throw new IllegalArgumentException("Data array is null or empty.");
+    }
+    if (percentile < 0 || percentile > 100) {
+        throw new IllegalArgumentException("Percentile must be between 0 and 100.");
+    }
+
+    double[] sorted = Arrays.copyOf(data, data.length);
+    Arrays.sort(sorted);
+
+    double pos = percentile / 100.0 * (sorted.length - 1);
+    int lowerIndex = (int) Math.floor(pos);
+    int upperIndex = (int) Math.ceil(pos);
+
+    if (lowerIndex == upperIndex) {
+        return sorted[lowerIndex];
+    } else {
+        double weight = pos - lowerIndex;
+        return sorted[lowerIndex] * (1 - weight) + sorted[upperIndex] * weight;
+    }
+}
+
+
+/**
+ * @return the meanSpacingBetweenAggregates
+ */
+public double getMeanSpacingBetweenAggregates() {
+	return meanSpacingBetweenAggregates;
+}
+
+
+/**
+ * @param meanSpacingBetweenAggregates the meanSpacingBetweenAggregates to set
+ */
+public void setMeanSpacingBetweenAggregates(double meanSpacingBetweenAggregates) {
+	this.meanSpacingBetweenAggregates = meanSpacingBetweenAggregates;
+}
+
+
+/**
+ * @return the medianSpacingBetweenAggregates
+ */
+public double getMedianSpacingBetweenAggregates() {
+	return medianSpacingBetweenAggregates;
+}
+
+
+/**
+ * @param medianSpacingBetweenAggregates the medianSpacingBetweenAggregates to set
+ */
+public void setMedianSpacingBetweenAggregates(double medianSpacingBetweenAggregates) {
+	this.medianSpacingBetweenAggregates = medianSpacingBetweenAggregates;
 }
 }
 

@@ -28,17 +28,20 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Random;
 
+import com.ibm.icu.text.DecimalFormat;
+
 
 public class MeshEVRProcesses {
 
   
   public static void main(String[] args) throws SQLException {
     
-    // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\testAlgoritmo.db";
-    
+	// tag
+    String tag = "NBR_b_eve_sf2.5_pf030";
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\f035_itz_cb_sf25\\f035_df25_evr";
+    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\EVRb_250_030";
+    // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
+    String url = "jdbc:sqlite:" + path;
     
     /**
      * ========================================================================================================
@@ -55,16 +58,16 @@ public class MeshEVRProcesses {
     
     // Setup of the granulometric curve of the aggregates 
     double distributionFactor = .2;
-    boolean itz = false;
+    boolean itz = true;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.35};
-    boolean evrSF = false;
+    double[] particleFractions = {0.30};
+    boolean evrSF = true;
     double evrSize = 65.0;
     double[] evrSizeFactorList = {2.5};
-    double[] transitionZoneFactor = {0.1};
+    double[] transitionZoneFactor = {0, 0.025, 0.05, 0.1};
     
-    int numberTestPerFraction = 16;
+    int numberTestPerFraction = 10;
     
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
@@ -99,7 +102,7 @@ public class MeshEVRProcesses {
             RVE rve;
             
             if (evrSF) {
-              specimenSize = round(maxAggregateSize*sizeFator, 4);
+              specimenSize = round(maxAggregateSize*sizeFator*2, 4);
               rve = new RVE(specimenSize, evrSizeFactor,itz, sieves, passingPercentage,
               		particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
 			} else {
@@ -107,32 +110,24 @@ public class MeshEVRProcesses {
 			  rve = new RVE(specimenSize, itz, evrSize, sieves, passingPercentage,
 	            		particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
 			}
-            rve.setParticleMeshSize(particleMeshSize);
-            rve.setMatrixMeshSize(matrizMeshSize);
-            
-            double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
-      
-            // Degeneration setup ===========================================================================================================================
-
-                   
-            // Persisting test information ==================================================================================================================
-            SQLiteManager.createEvrExperimentsDB(url);
-            SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(),rve.getMinAggregateSize());
-            SQLiteManager.fillDistributionAggregatesTable(url, rve.getSampleParticleList(), "sample");
-            SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList(), "evr");
-            SQLiteManager.fillSpacingDistributionTable(url, rve.getSpCurve(), "sample");
-            SQLiteManager.fillSpacingDistributionTable(url,               rve.getSpEVR(), "evr");
-
+            //rve.setParticleMeshSize(particleMeshSize);
+            //rve.setMatrixMeshSize(matrizMeshSize);
+ 
             //Mesh Setup ====================================================================================================================================
             for (Double tzf :transitionZoneFactor) {
-            	 
+            if (tzf==0) {
+            	 rve.setItz(false);
+			}else {
+				rve.setItz(true);
+			}
             rve.updateTZF(tzf);
-            //rve.setItzMeshSize(rve.getMaxAggregateSizeEVR()*0.1*0.25);
-            String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
-            String file = path +  name;
-            //String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
-           
-            String path_geo = path +"_tzf"+tzf + "_" + cont+ ".geo";
+             
+            // Persisting RVE information ==================================================================================================================
+            String name = generateEvrFileName(cont, class_cg, evrSizeFactor, particleFraction, tzf);
+            String urlTotal = url + "\\" + name + ".db";
+            SQLiteManager.createEvrDB(urlTotal); 
+            SQLiteManager.percistEver(urlTotal, rve, class_cg);
+            String path_geo = path +"\\"+ name + ".geo";
             GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
             generateGmeshFile.generateGmeshFile();
             }
@@ -144,7 +139,23 @@ public class MeshEVRProcesses {
     System.exit(0);
   };
     
-
+  private static String generateEvrFileName(int id, String curveG, double sizeFactor, double aggregatePercentage, double itzThickness) {
+		String curve = String.valueOf(curveG.charAt(3));
+		if (!curve.matches("[abcde]"))
+			throw new IllegalArgumentException("Curva inválida: " + curve);
+		if (sizeFactor <= 0)
+			throw new IllegalArgumentException("Size factor deve ser > 0");
+		if (aggregatePercentage < 0 || aggregatePercentage >= 100)
+			throw new IllegalArgumentException("Percentual de agregado inválido");
+		if (itzThickness < 0 || itzThickness >= 1)
+			throw new IllegalArgumentException("Espessura ITZ inválida");
+		DecimalFormat threeDigit = new DecimalFormat("000");
+		String sfStr = threeDigit.format(sizeFactor * 100);
+		String aggrStr = threeDigit.format(aggregatePercentage*100);
+		String itzStr = threeDigit.format(itzThickness * 1000);
+		String idStr = threeDigit.format(id);
+		return String.format("EVR%s_%s_%s_%s_%s", curve, sfStr, aggrStr, itzStr, idStr);
+  }
   
   public static ArrayList<Double> getSieves(String gradingCurve) {
     
@@ -190,6 +201,7 @@ public class MeshEVRProcesses {
   }
   return sieves;
 }
+  
   
   public static ArrayList<Double> getPassingPercentage (String gradingCurve) {
     

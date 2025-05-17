@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
+import br.ufmg.dees.insane.parser.parserRVE.RVE;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -73,6 +74,126 @@ public class SQLiteManager {
    * Create a new db to persist experiment information
    * @param url
    */
+  public static void createEvrDB(String url) {
+	    createNewDatabase(url);
+	    String [] tables = new String[3];
+	    // Table to persist information regarding the evr experiments
+	    tables[0] = "CREATE TABLE IF NOT EXISTS evr_setup (\n"
+	        + " id INTEGER PRIMARY KEY,\n"
+	        + " grading_curve CHAR NOT NULL,\n"
+	        + " evr_size_factor,\n"
+	        + " sample_size REAL NOT NULL,\n"
+	        + " evr_size REAL NOT NULL,\n"
+	        + " evr_xcg REAL NOT NULL,\n"
+	        + " evr_ycg REAL NOT NULL,\n"
+	        + " sample_aggregate_percentage REAL NOT NULL,\n"
+	        + " itz_thickness,\n"
+	        + " max_spacing,\n"
+	        + " min_spacing,\n"
+	        + " mean_spacing,\n"
+	        + " median_spacing,\n"
+	        + " characteristic_spacing"
+	        + ");";
+	    
+	    // Table to persist information regarding the distribution of aggregates
+	    tables[1] = "CREATE TABLE IF NOT EXISTS sample_distribution_aggregates (\n"
+	      + " id INTEGER PRIMARY KEY,\n"
+	      + " x REAL NOT NULL,\n"
+	      + " y REAL NOT NULL, \n"
+	      + " d REAL NOT NULL, \n"
+	      + " area REAL NOT NULL\n"
+	      + ");";  
+	    
+	    // Table to persist information regarding the distribution of aggregates
+	    tables[2] = "CREATE TABLE IF NOT EXISTS evr_distribution_aggregates (\n"
+	      + " id INTEGER PRIMARY KEY,\n"
+	      + " x REAL NOT NULL,\n"
+	      + " y REAL NOT NULL, \n"
+	      + " d REAL NOT NULL, \n"
+	      + " area REAL NOT NULL\n"
+	      + ");";  
+	    
+	    for (String table : tables) {
+	        createNewTable(url, table);
+	      }
+  }
+  
+  public static void percistEver(String url, RVE rve, String class_cg) {
+	  
+      try {
+		insertEVR(url, class_cg, rve.getEvrSizeFactor(), rve.getSize(), rve.getEvr_size(), rve.getEvr_xcg(), rve.getEvr_yxg(), rve.getParticleFraction(), rve.getItzThickness(),
+				  rve.getMaxSpacingBetweenAggregates(),	rve.getMinSpacingBetweenAggregates(), rve.getMeanSpacingBetweenAggregates(), rve.getMedianSpacingBetweenAggregates(),
+				  rve.getCharacteristicSpacingBetweenAggregates());
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+      fillDistributionAggregatesTable(url, rve.getSampleParticleList(), "sample");
+      fillDistributionAggregatesTable(url, rve.getParticleList(), "evr");
+  }
+  
+  /**
+   * Inserts a specimen record into the database.
+   *
+   * @param gradingCurve                   non-null
+   * @param evrSizeFactor                  nullable
+   * @param sampleSize                     non-null
+   * @param evrSize                        non-null
+   * @param evrXcg                         non-null
+   * @param evrYcg                         non-null
+   * @param sampleAggregatePercentage      non-null
+   * @param itzThickness                   nullable
+   * @throws SQLException if any SQL operation fails
+   */
+  public static void insertEVR(String url, String gradingCurve,
+                             Double evrSizeFactor,
+                             double sampleSize,
+                             double evrSize,
+                             double evrXcg,
+                             double evrYcg,
+                             double sampleAggregatePercentage,
+                             Double itzThickness, double maxSpacing, double minSpacing,
+                             double meanSpacing, double medianSpacing, double carcateristcSpacing) throws SQLException {
+
+      String sql = "INSERT INTO evr_setup (grading_curve, evr_size_factor, sample_size, evr_size, evr_xcg, evr_ycg, sample_aggregate_percentage, itz_thickness,"
+    		  + "max_spacing, min_spacing, mean_spacing,  median_spacing, characteristic_spacing)"
+    		  + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"; 
+
+      try (Connection conn = DriverManager.getConnection(url);
+           PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+          pstmt.setString(1, gradingCurve);
+          if (evrSizeFactor != null) {
+              pstmt.setDouble(2, evrSizeFactor);
+          } else {
+              pstmt.setNull(2, java.sql.Types.REAL);
+          }
+
+          pstmt.setDouble(3, sampleSize);
+          pstmt.setDouble(4, evrSize);
+          pstmt.setDouble(5, evrXcg);
+          pstmt.setDouble(6, evrYcg);
+          pstmt.setDouble(7, sampleAggregatePercentage);
+
+          if (itzThickness != null) {
+              pstmt.setDouble(8, itzThickness);
+          } else {
+              pstmt.setNull(8, java.sql.Types.REAL);
+          }
+          pstmt.setDouble(9, maxSpacing);
+          pstmt.setDouble(10, minSpacing);
+          pstmt.setDouble(11, meanSpacing);
+          pstmt.setDouble(12, medianSpacing);
+          pstmt.setDouble(13, carcateristcSpacing);
+          pstmt.executeUpdate();
+      }
+  }
+
+  
+  /**
+   * Create a new db to persist experiment information
+   * @param url
+   */
   public static void createEvrExperimentsDB(String url) {
     
     createNewDatabase(url);
@@ -86,7 +207,6 @@ public class SQLiteManager {
         + " EVR_size REAL NOT NULL,\n"
         + " EVR_xcg REAL NOT NULL,\n"
         + " EVR_ycg REAL NOT NULL,\n"
-        + " type_test CHAR NOT NULL,\n"
         + " mortar_features CHAR NOT NULL,\n"
         + " aggregate_rock_features CHAR NOT NULL,\n"
         + " grading_curve CHAR NOT NULL,\n"
@@ -487,24 +607,18 @@ public class SQLiteManager {
     }
   }
    
-  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList, String idT) throws SQLException {
- 
-    String id_gc = getLastValue(url, "grading_curves", "id");
-    fillDistributionAggregatesTable(url, particleList, idT, id_gc);
-
-  }
   
   /**
    * Fills the aggregate distribution table
    *
    * @param url
-   * @param prefix
-   * @param particleList
+ * @param particleList
+ * @param prefix
    * @throws SQLException 
    */
-  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList, String idT,String id_gc) {
+  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList, String idT) {
     
-    String sql = "INSERT INTO "+ idT +"_distribution_aggregates(id, grading_curve, x, y, d, area) VALUES(?,?,?,?,?,?)";
+    String sql = "INSERT INTO "+ idT +"_distribution_aggregates(id, x, y, d, area) VALUES(?,?,?,?,?)";
   
     try (Connection conn = SQLiteManager.getConnection(url);
         PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -512,17 +626,15 @@ public class SQLiteManager {
           for (int i = 0; i < particleList.size(); i++) {
             
             Particle p = particleList.get(i);
-            String id = id_gc + "A" + String.format("%04d" , p.getLabel());
+            int id = p.getLabel();
             double d = round(p.getCharacteristicDimension()*2, 4);
             double [] coords = {round(p.getPosition().getX(), 4), round(p.getPosition().getY(), 4)};
             double area = round(Math.pow(d, 2)* Math.PI/4,3);
-            
-            pstmt.setString(1, id);
-            pstmt.setString(2, id_gc);
-            pstmt.setDouble(3, coords[0]);
-            pstmt.setDouble(4, coords[1]);
-            pstmt.setDouble(5, d);
-            pstmt.setDouble(6, area);
+            pstmt.setInt(1, i+1);
+            pstmt.setDouble(2, coords[0]);
+            pstmt.setDouble(3, coords[1]);
+            pstmt.setDouble(4, d);
+            pstmt.setDouble(5, area);
             
             pstmt.executeUpdate();
           }
@@ -823,5 +935,25 @@ public class SQLiteManager {
     return bd.doubleValue();
   }
   
+  public static Object getValueFromTable(String dbPath, String tableName, String columnName, int idValue) {
+      String url = "jdbc:sqlite:" + dbPath;
+      String query = "SELECT " + columnName + " FROM " + tableName + " WHERE id = ?";
+      
+      try (Connection conn = SQLiteManager.getConnection(url);
+           PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+          pstmt.setInt(1, idValue);
+          ResultSet rs = pstmt.executeQuery();
+
+          if (rs.next()) {
+              return rs.getObject(columnName);
+          } else {
+              return null; // Nenhum resultado encontrado
+          }
+      } catch (SQLException e) {
+          e.printStackTrace();
+          return null;
+      }
+  }
   
 }

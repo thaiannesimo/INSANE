@@ -102,15 +102,61 @@ public class ModelManager {
 	}
 
 	public void fillInsaneModel() {
-	  this.fillProblemDriver();
-	  this.fillGlobalAnalysisModel();
-	  this.fillInsaneModelMaterials();
-	  this.fillInsaneModelDegeneration();
-		this.fillInsaneNodeList();
-		this.fillInsaneElementList();
-		this.fillInsaneLoadList();
-		this.fillIterativeStrategy();
+		long startTime = System.nanoTime();
+		this.fillProblemDriver();
+		long endTime = System.nanoTime();
+		long durationInNanoseconds = endTime - startTime;
+		double durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Problem Driver: " + durationInMilliseconds + "ms");
 		
+		startTime = System.nanoTime();
+		this.fillGlobalAnalysisModel();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Global Analysis Model: " + durationInMilliseconds + "ms");
+		
+		startTime = System.nanoTime();
+		this.fillInsaneModelMaterials();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Materials: " + durationInMilliseconds + "ms");
+		
+		startTime = System.nanoTime();
+		this.fillInsaneModelDegeneration();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Degeneration: " + durationInMilliseconds + "ms");
+		
+		startTime = System.nanoTime();
+		this.fillInsaneNodeList();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Node list: " + durationInMilliseconds + "ms");
+		
+		startTime = System.nanoTime();
+		this.fillInsaneElementList();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Element List: " + durationInMilliseconds + "ms");
+		
+		startTime = System.nanoTime();
+		this.fillInsaneLoadList();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Load list: " + durationInMilliseconds + "ms");
+		
+		startTime = System.nanoTime();
+		this.fillIterativeStrategy();
+		endTime = System.nanoTime();
+		durationInNanoseconds = endTime - startTime;
+		durationInMilliseconds = durationInNanoseconds / 1_000_000.0;
+		System.out.println("Fill Iterative Strategy " + durationInMilliseconds + "ms");
 	}
 	
 
@@ -825,7 +871,7 @@ public class ModelManager {
     Step step;
     IterativeStrategy is;
     int insaneNodeLabel=refNodes[0];
-    double loadFactor=0.00001;
+    double loadFactor=0.00005;
     int directionControl=1;
     // Encontrando o n� de controle
     for (int i = 0; i < pointList.length; i++) {

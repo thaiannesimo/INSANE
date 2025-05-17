@@ -129,9 +129,9 @@ public class SetUpXMLFile {
 			if (ComputationalGeometry.isPointOnStraightLine(coord, point1, point4)) {
 				double ymed = round((ymin + ymax) / 2, 4);
 				if (coord.getY() == ymed) {
-					return "true true false";
+					return "true true true";
 				} else {
-					return "true false false";
+					return "true false true";
 				}
 			} else {
 				if (ComputationalGeometry.isPointOnStraightLine(coord, point2, point3)) {
