@@ -168,8 +168,15 @@ public abstract class ParametricElement extends Element {
     if (this.integrationOrder[2] != 0) {
       dgNumber = dgNumber * this.integrationOrder[2];
     }
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
+    if(this.getDegenerations().size() == 1) {
+      for (int i = 1; i < dgNumber; i++) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }      
+    }
+    
+    if(this.getDegenerations().size() != dgNumber) {
+      System.out.println("Erro ao inicializar degenerações.");
+      System.exit(0);
     }
     super.init();
   }

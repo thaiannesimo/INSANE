@@ -38,10 +38,10 @@ public class SuccessiveEVRProcessesbyFileGeo {
 	public static void main(String[] args) throws SQLException {
 
 		// Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-		String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\testAlgoritmo.db";
+		String url = "jdbc:sqlite:C:\\temp\\testAlgoritmo.db";
 
 		// caminho dos arquivos a serem executados
-		String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\f035_itz_cb_sf25";
+		String path = "C:\\Users\\Hugo Mouro\\Desktop\\rves";
 
 		/**
 		 * ========================================================================================================

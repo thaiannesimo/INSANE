@@ -12,8 +12,7 @@ import javax.swing.JFileChooser;
 public class RunXmlToCsv {
 
   public static void main(String[] args) {
-    args = new String[] {"D:\\Modelling\\MultiscaleResults\\HeterogeneousTest\\SingleScaleWu\\SingleScaleWuHiperbolic.xml"};
-    //args = new String[] {"D:\\Modelling\\MultiscaleResults\\HeterogeneousTest\\SingleScaleWu\\1-elm-hiperbolic.xml"};
+    //args = new String[] {"D:\\Modelling\\materialTest-traction-test.xml"};
     final long startTimeAnalysis = System.currentTimeMillis();
 
     PersistenceAsXml persistance = new PersistenceAsCsv();

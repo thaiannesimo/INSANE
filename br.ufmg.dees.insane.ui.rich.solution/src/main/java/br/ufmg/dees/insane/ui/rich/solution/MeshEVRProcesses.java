@@ -35,10 +35,10 @@ public class MeshEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\testAlgoritmo.db";
+    String url = "jdbc:sqlite:C:\\Users\\Hugo Mouro\\Desktop\\rves\\testAlgoritmo.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\f035_itz_cb_sf25\\f035_df25_evr";
+    String path = "C:\\Users\\Hugo Mouro\\Desktop\\rves\\f035_evr65x65_df25";
     
     /**
      * ========================================================================================================
@@ -132,7 +132,7 @@ public class MeshEVRProcesses {
             String file = path +  name;
             //String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
            
-            String path_geo = path +"_tzf"+tzf + "_" + cont+ ".geo";
+            String path_geo = path + "_" + cont+ ".geo";
             GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
             generateGmeshFile.generateGmeshFile();
             }

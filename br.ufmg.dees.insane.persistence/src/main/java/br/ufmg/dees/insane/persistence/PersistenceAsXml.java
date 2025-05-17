@@ -6840,7 +6840,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              elm.addDegeneration(model.getDegeneration(text));
+              String[] degenerationList = text.split(",");
+              for(int i = 0; i < degenerationList.length; i++) {
+                String degeneration = degenerationList[i];
+                elm.addDegeneration(model.getDegeneration(degeneration));
+              }
             } // end a Read "<ElmDegenerations>"
 
             // Read "<AnalysisModel...>"
