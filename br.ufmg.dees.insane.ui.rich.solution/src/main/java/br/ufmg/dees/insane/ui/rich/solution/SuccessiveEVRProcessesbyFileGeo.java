@@ -41,7 +41,7 @@ public class SuccessiveEVRProcessesbyFileGeo {
 		String url = "jdbc:sqlite:C:\\temp\\testAlgoritmo.db";
 
 		// caminho dos arquivos a serem executados
-		String path = "C:\\Users\\Hugo Mouro\\Desktop\\rves";
+		String path = "C:\\Users\\Hugo Mouro\\Desktop\\rves\\malhas";
 
 		/**
 		 * ========================================================================================================
