@@ -396,7 +396,6 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
         boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
-        //boolean dgIsTractionFree = (boolean) degeneration.getMeshFreeValues().get("IS_TRACTION_FREE");
         if (!dgIsTractionFree) {
           double[] naturalCoords = representation.getNaturalcoords().toDouble();
           IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
@@ -415,6 +414,10 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           
           double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ)); 
           //double r = 0;
+          
+          /*if (((GFemElement) e).getElm().getLabel().equals("E117") ) {
+            System.out.println("ELEMENT " + ((GFemElement) e).getElm().getLabel());
+          }*/
           
           IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
           
@@ -511,7 +514,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
     }
     
     ///////////////////////////////////////////////////////////////////////////////////////////////
-    /*if (!keys.isEmpty()) {
+    if (!keys.isEmpty()) {
       StringBuilder sb = sD.getFilePathFromPersistence();
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
@@ -523,16 +526,17 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       double scale = sD.getDisplacedMeshScaleFactor();
       sD.writeDisplacementJumpVectorToVtkFile(completeFilename.toString(), scale);
       this.nIteration++;
-    } */
+    } 
     ///////////////////////////////////////////////////////////////////////////////////////////////
     
     /*double elemCrackArea = internalForce.sum();
     this.crackTotalArea = this.crackTotalArea + elemCrackArea;
-    System.out.println("************************************************************************************");
-    System.out.println("CRACK SURFACE AREA FOR ELEMENT " + e.getLabel() + " = " + elemCrackArea);
-    System.out.println("CRACK TOTAL AREA " + " = " + this.crackTotalArea);
-    System.out.println("************************************************************************************"); */
-
+    if (elemCrackArea > 0) {
+      System.out.println("************************************************************************************");
+      System.out.println("CRACK SURFACE AREA FOR ELEMENT " + e.getLabel() + " = " + elemCrackArea);
+      System.out.println("CRACK TOTAL AREA " + " = " + this.crackTotalArea);
+      System.out.println("************************************************************************************"); 
+    } */
     return internalForce;
   }
   

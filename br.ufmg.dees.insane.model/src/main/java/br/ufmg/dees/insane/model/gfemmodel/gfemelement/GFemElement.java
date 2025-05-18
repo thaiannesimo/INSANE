@@ -1488,8 +1488,8 @@ public class GFemElement extends ParametricElement {
           cont++;
         }
       }
-      //globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
-      globalDisplacementJump = nOnCrack.mul(totalVariables);
+      globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
+      //globalDisplacementJump = nOnCrack.mul(totalVariables);
     }
     return globalDisplacementJump;
   }
@@ -1518,7 +1518,7 @@ public class GFemElement extends ParametricElement {
       totalVariables.zero();
       int cont = 0;
       for (int i = 0; i < this.getIncidence().size(); i++) {
-        for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+        for (int j = 0; j < this.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getSize(); j++) {
           String dofLabel = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
           if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
             double displacJump = elm.getIncidence().get(i).getNode().getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(j);
@@ -1528,8 +1528,8 @@ public class GFemElement extends ParametricElement {
           cont++;
         }
       }
-      //globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
-      globalDisplacementJump = nOnCrack.mul(totalVariables);
+      globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
+      //globalDisplacementJump = nOnCrack.mul(totalVariables);
     }
     return globalDisplacementJump;
   }

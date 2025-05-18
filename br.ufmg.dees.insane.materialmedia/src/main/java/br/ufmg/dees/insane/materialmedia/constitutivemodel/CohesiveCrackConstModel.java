@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -87,6 +88,10 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
    * The initial crack shear stifness used in this constitutive model.
    */
   public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
+  
+  public static final String KAPA_INCREASE_RATE_LIST = "KAPA_INCREASE_RATE_LIST";
+  
+  public static final String KAPA_INCREASE_RATE = "KAPA_INCREASE_RATE";
 
   /**
    * The constructor of this class..
@@ -251,7 +256,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
           //System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
         } 
       }  
-    }
+    } 
     
     double kappa = this.getKapa(cv);
 
@@ -319,6 +324,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     previous.put(CohesiveCrackConstModel.HAVECHANGED, Integer.valueOf(0));
     previous.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, new IVector(2));
     previous.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(false));
+    previous.put(CohesiveCrackConstModel.KAPA_INCREASE_RATE, Double.valueOf(0));
     cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
     cv.put(CohesiveCrackConstModel.KAPPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstModel.PROVIDED_KAPA, Double.valueOf(0));
@@ -330,6 +336,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     cv.put(CohesiveCrackConstModel.HAVECHANGED, Integer.valueOf(0));
     cv.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, new IVector(2));
     cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(false));
+    cv.put(CohesiveCrackConstModel.KAPA_INCREASE_RATE_LIST, new ArrayList<Double>());
+    cv.put(CohesiveCrackConstModel.KAPA_INCREASE_RATE, Double.valueOf(0));
   }
 
   /**

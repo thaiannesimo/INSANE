@@ -139,7 +139,9 @@ public class PersistenceAsVtk extends PersistenceAsXml {
           nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
           nIteration = ((StaticEquilibriumPath) super.getSolution()).getStep().getCurrentIteration();
         }
-        if (nStep != 0) {
+        if (nStep == 0) {
+          fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
+        } else {
           setPathToSurfaceDiscontinuityByGfem(nStep);
           fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
           fillVtkFilesFromDisplacedMesh(nStep);
@@ -1741,6 +1743,43 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         completeFilename1.append(".vtk");
         double scale = sd.getDisplacedMeshScaleFactor();
         sd.writeDisplacementJumpVectorToVtkFile(completeFilename1.toString(), scale);
+      }
+    }
+  }
+  
+  /**
+   * This method fills a VTK file with the nodes and edges that form the geometry of the solid.
+   * @param nStep the number of the current step
+   */
+  public void fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(int nStep) {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("GEOMETRY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      completeFilename1.append("STEP-").append(fmt.format(nStep));
+      completeFilename1.append("-Tetrahedra_Nodes");
+      completeFilename1.append(".vtk");
+
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+
+      List<double[]> nodes = new ArrayList<double[]>();
+      ListIterator<Node> nodesIterator = surfaceDiscontinuity.getModel().getNodesList().listIterator();
+      while (nodesIterator.hasNext()) {
+        Node node = nodesIterator.next();
+        nodes.add(node.getCoords());
+      }
+      
+      if (!nodes.isEmpty()) {
+        surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), nodes);
       }
     }
   }
