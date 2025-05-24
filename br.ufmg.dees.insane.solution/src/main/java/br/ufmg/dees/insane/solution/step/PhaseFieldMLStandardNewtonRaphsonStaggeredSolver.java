@@ -269,27 +269,29 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
   }
   
   public static void setTablesawTableAsPandasDF(SharedInterpreter interp, Table table, String dfName) throws JepException {
-	    Map<String, Object[]> data = new HashMap<>();
+	    Map<String, List<Double>> data = new HashMap<>();
 
 	    for (Column<?> col : table.columns()) {
-	        List<Object> values = new ArrayList<>();
+	        List<Double> values = new ArrayList<>();
 	        for (int i = 0; i < col.size(); i++) {
-	            Object val = col.get(i);
-	            if (val instanceof Number || val instanceof Boolean || val instanceof String || val == null) {
+	            Double val = (Double) col.get(i);
 	                values.add(val);
-	            } else {
-	                values.add(val.toString());  // fallback para garantir conversão
-	            }
+	    
 	        }
-	        data.put(col.name(), values.toArray());
+	        data.put(col.name(), values);
 	    }
-
-	    interp.set("data_dict", data);
-	    interp.exec("import pandas as pd");
-	    interp.exec(dfName + " = pd.DataFrame.from_dict(data_dict)");
-	    // Somente depois de convertido em DataFrame, fazer dump
+	    ArrayList<Double> test = new ArrayList<Double>();
+	    test.add(1.0);
+	    test.add(2.0);
+	    test.add(3.0);
 	    interp.exec("import joblib as jb");
-	    interp.exec("jb.dump(" + dfName + ", 'C://temp//test2.ins')");
+	    interp.exec("import pandas as pd");
+	    interp.set("data_dict", data);
+	    // interp.exec("jb.dump(data_dict, 'C://temp//test2.ins')");
+	    // interp.exec(dfName + " = pd.data_dict");
+	    interp.exec("df = pd.DataFrame.from_dict(data_dict,orient = 'index')");
+	    // Somente depois de convertido em DataFrame, fazer dump
+	    interp.exec("jb.dump(df, 'C://temp//test2.ins')");
 	}
  
   /**
