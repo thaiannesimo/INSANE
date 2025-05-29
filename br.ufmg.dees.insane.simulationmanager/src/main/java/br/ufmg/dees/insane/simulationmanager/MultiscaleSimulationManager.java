@@ -172,30 +172,30 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         // stp.resetToDefaultValues(microModel);
         stp.resetPfToDefaultValues(microModel);
 
-        for (Node node : boundary) {
-          // Phase-Field
-          double phi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
-          double phiX = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_X);
-          double phiY = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_Y);
-          IVector nablaPhi = new IVector(2);
-          nablaPhi.setElement(0, phiX);
-          nablaPhi.setElement(1, phiY);
-          double nodePhi = stp.getBoundaryPhaseField(e.getAnalysisModel(), phi, nablaPhi, node, center);
-
-          nodePhi = checkBoundedness(nodePhi);
-          nodePhi = checkIrreversibility(nodePhi, node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
-
-          BooleanPointValues bpv = new BooleanPointValues();
-          bpv.addPointValue(true);
-
-          DoublePointValues dpv = new DoublePointValues();
-          dpv.addPointValue(nodePhi);
-
-          node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, bpv);
-          node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
-          node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-
-        }
+//        for (Node node : boundary) {
+//          // Phase-Field
+//          double phi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
+//          double phiX = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_X);
+//          double phiY = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_Y);
+//          IVector nablaPhi = new IVector(2);
+//          nablaPhi.setElement(0, phiX);
+//          nablaPhi.setElement(1, phiY);
+//          double nodePhi = stp.getBoundaryPhaseField(e.getAnalysisModel(), phi, nablaPhi, node, center);
+//
+//          nodePhi = checkBoundedness(nodePhi);
+//          nodePhi = checkIrreversibility(nodePhi, node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
+//
+//          BooleanPointValues bpv = new BooleanPointValues();
+//          bpv.addPointValue(true);
+//
+//          DoublePointValues dpv = new DoublePointValues();
+//          dpv.addPointValue(nodePhi);
+//
+//          node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, bpv);
+//          node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
+//          node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+//
+//        }
 
       } // end of macromodel degenerations (each dg has an associated
         // micromodel)
@@ -222,20 +222,53 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
 
   }
-
+  
   private void runMicroscaleModels(String variable) {
+    int numThreads = this.getNumberOfThreads();
+    ExecutorService executor = Executors.newFixedThreadPool(numThreads);
+    Semaphore semaphore = new Semaphore(numThreads);
+
     MultiscaleDataManager dm = this.getDataManager();
     Model model = dm.getModel();
+
     for (Element e : model.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+        semaphore.acquireUninterruptibly();
         String key = dg.getLabel();
-        StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
-        if (variable.equals("Displacements")) {
-          solveDisplacements(solution);
-        } else if (variable.equals("PhaseField")) {
-          solvePhaseField(solution);
-        }
+
+        executor.submit(() -> {
+          try {
+            runMicroscaleModel(variable, key);
+          } finally {
+            semaphore.release();
+          }
+        });
       }
+    }
+
+    // Espera todas as tarefas finalizarem
+    executor.shutdown();
+    try {
+      if (!executor.awaitTermination(12, TimeUnit.HOURS)) {
+        System.err.println("Tempo excedido.");
+        executor.shutdownNow();
+      }
+    } catch (InterruptedException e) {
+      executor.shutdownNow();
+      Thread.currentThread().interrupt();
+      e.printStackTrace();
+    }
+
+    System.out.println("Todos os micromodelos foram resolvidos!");
+  }
+  
+  private void runMicroscaleModel(String variable, String key) {
+    System.out.println("Solving model: " + key);
+    StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
+    if (variable.equals("Displacements")) {
+      solveDisplacements(solution);
+    } else if (variable.equals("PhaseField")) {
+      solvePhaseField(solution);
     }
   }
 
@@ -435,8 +468,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath) o).getCurrentStep() == 0)) {
       setLastEquilibriumPfValues();
       setLastEquilibriumDpValues();
+      setLastEquilibriumHomogenizationRegionValues();
       updateMicroscaleModels();
-      setModelsForHomogenization();
+      //setModelsForHomogenization();
       generateMacroModelOutput();
       generateMicroModelOutput();
     } else if (o instanceof StaticEquilibriumPath && arg == "VerifyMicro") {
@@ -446,10 +480,12 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     } else if (o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
       runMicroscaleModels("Displacements");
+      setModelsForHomogenization();
       upscaleDisplacements();
     } else if (o instanceof StaticEquilibriumPath && arg == "PhaseFieldResidue") {
       downscalePhaseField();
       runMicroscaleModels("PhaseField");
+      setModelsForHomogenization();
       upscalePhaseField();
     }
   }

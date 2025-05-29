@@ -44,6 +44,18 @@ public class MultiscaleTestePersistence {
       "C:\\temp\\test0\\RVE14.xml",
       "C:\\temp\\test0\\RVE15.xml",
       "C:\\temp\\test0\\RVE16.xml",
+//      "C:\\temp\\test0\\RVE1_2.xml", 
+//      "C:\\temp\\test0\\RVE2_2.xml",
+//      "C:\\temp\\test0\\RVE3_2.xml",
+//      "C:\\temp\\test0\\RVE4_2.xml",
+//      "C:\\temp\\test0\\RVE5_2.xml",
+//      "C:\\temp\\test0\\RVE6_2.xml",
+//      "C:\\temp\\test0\\RVE7_2.xml",
+//      "C:\\temp\\test0\\RVE8_2.xml",
+//      "C:\\temp\\test0\\RVE9_2.xml",
+//      "C:\\temp\\test0\\RVE10_2.xml",
+//      "C:\\temp\\test0\\RVE11_2.xml",
+//      "C:\\temp\\test0\\RVE12_2.xml",
       };
   private static String MACROSCALE_PATH = "C:\\temp\\test0\\Macro.xml";
 
