@@ -7,6 +7,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.solution.pythonInterfacingLayer.PythonSessionManager;
+import br.ufmg.dees.insane.solution.pythonInterfacingLayer.TablesawTableToDataFrameBinder;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.leastsquareanalysis.ValuesExtrapolator;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -218,41 +220,44 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 }
    
   
-
-  
-  
   protected void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
  //chamar o ml
       Table toml = getExtrapolatedValues();
-
-      try (SharedInterpreter interp = new SharedInterpreter()) {
-    	    
-    	  	// IMporntando bibliotecas para dentro do Python
-    	    interp.exec("import io, sys");
-    	    interp.exec("sys.stdout = io.StringIO()");
-    	    // Convertendo tabela java e dataframe pandas
-    	    setTablesawTableAsPandasDF(interp, toml, "df");
-    	    // Imprimindo tabela de dentro do Python
-    	    interp.exec("df.to_csv(\"C://temp//test2.csv\")");
-
-    	    
-    	    String output = (String) interp.getValue("sys.stdout.getvalue()");
-    	    System.out.print(output);
-    	    
-    	    // Fazendo caminho inverso    	    
-    	    Table table = getPandasDataFrameAsTable(interp, "df");
-            // Exibe no console
-            System.out.println(table.structure());
-            System.out.println(table.print());
-    	    
-    	    
-    } catch (JepException e) {
-        e.printStackTrace();
-    }
- 
       
       
+      // ✅ Initialize Python session manager with a pool size of 1
+      try (PythonSessionManager sessionManager = PythonSessionManager.getInstance(1)) {
+
+          SharedInterpreter interpreter = sessionManager.getInterpreter();
+
+          try {
+              // ✅ Create the converter with a specific variable name
+              try (TablesawTableToDataFrameBinder strainsBinder =
+                           new TablesawTableToDataFrameBinder(interpreter, "strains")) {
+
+                  // ✅ Convert the Java HashMap to a Python DataFrame
+            	  strainsBinder.update(toml);
+
+                  String dfName = strainsBinder.getPythonVariableName();
+
+                  // ✅ Execute Python commands to display and process the DataFrame
+                  interpreter.exec(String.format("print('DataFrame %s contents:')", dfName));
+                  interpreter.exec(String.format("print(%s)", dfName));
+
+                  // ✅ Capture Python stdout
+                  String output = getPythonOutput(interpreter);
+                  System.out.println("Python Output:\n" + output);
+
+              } // 🔥 Variable 'df_data' automatically released here
+
+          } finally {
+              sessionManager.releaseInterpreter(interpreter);
+          }
+
+      } catch (Exception e) {
+          e.printStackTrace();
+      }   
       ((PhaseFieldAssembler) assembler).setXufi(xFi);
       this.setFiConvergence();
       this.hasChanged();
@@ -265,8 +270,9 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
         currentIterationFi = 1;
         break;
       }
+      }
     }
-  }
+
   
   public static void setTablesawTableAsPandasDF(SharedInterpreter interp, Table table, String dfName) throws JepException {
 	    Map<String, List<Double>> data = new HashMap<>();
@@ -350,6 +356,15 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
       }
 
       return Table.create("ImportedFromPython", columns);
+  }
+  
+  /**
+   * Retrieves Python stdout and stderr contents.
+   */
+  private static String getPythonOutput(SharedInterpreter interpreter) {
+      String stdout = interpreter.getValue("sys.stdout.getvalue()", String.class);
+      String stderr = interpreter.getValue("sys.stderr.getvalue()", String.class);
+      return (stdout != null ? stdout : "") + (stderr != null ? stderr : "");
   }
 }
 
