@@ -28,6 +28,8 @@ public class PhaseFieldMacroscaleConstitutiveModel extends PhaseFieldStaggeredCo
   public static final String GAMA_NORM = "GAMA_NORM";
   public static final String DW_DNABLAPHI_NORM = "DW_DNABLAPHI_NORM";
   
+  public static final String PHI_HOMOG = "PHI_HOMOG";
+  
   public String getLabel() {
     return this.getClass().getSimpleName();
   }

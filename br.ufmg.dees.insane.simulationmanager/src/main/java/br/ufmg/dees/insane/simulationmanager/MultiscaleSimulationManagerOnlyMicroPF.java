@@ -211,7 +211,7 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
           double currentPhi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
           phiHom = Math.max(phiHom, currentPhi);
 
-          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI, phiHom);
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOMOG, phiHom);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, stress);
 

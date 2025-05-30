@@ -20,6 +20,7 @@ import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggered
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -562,8 +563,8 @@ public class VtkWriter {
       IMatrix auxIntVar = element.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
       IMatrix auxDualIntVar = element.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
       IMatrix auxPfHomg = new IMatrix();
-      if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
-        auxPfHomg = element.getExtrapolatedPfValues("PHI", 1, nCols, false, 0.0, 0.0);
+      if (element.getConstitutiveModel() instanceof PhaseFieldMacroscaleConstitutiveModel) {
+        auxPfHomg = element.getExtrapolatedPfValues(PhaseFieldMacroscaleConstitutiveModel.PHI_HOMOG, 1, nCols, false, 0.0, 0.0);
       }
 
       ArrayList<ElementNode> incidence = element.getIncidence();
@@ -576,7 +577,7 @@ public class VtkWriter {
           intVar.setElement(intPointIndex, j, intVar.getElement(intPointIndex, j) + auxIntVar.getElement(j, i));
           dualIntVar.setElement(intPointIndex, j, dualIntVar.getElement(intPointIndex, j) + auxDualIntVar.getElement(j, i));
         }
-        if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+        if (element.getConstitutiveModel() instanceof PhaseFieldMacroscaleConstitutiveModel) {
           pfHomg.setElement(intPointIndex, 0, pfHomg.getElement(intPointIndex, 0) + auxPfHomg.getElement(0, i));
         }
         // for (int n = 0; n < 2; n++) {

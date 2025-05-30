@@ -108,6 +108,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, new IVector(microModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables()));
       cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, new IVector(microModel.getGlobalAnalysisModel().getDominion()));
       cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, 0.0);
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOMOG, 0.0);
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -419,6 +420,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           cv.put(PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM, gama.norm());
           cv.put(PhaseFieldMacroscaleConstitutiveModel.Q_NORM, q.norm());
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM, dwdnablaphi.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOMOG, phiHom);
         }
       }
     } catch (Exception e) {
