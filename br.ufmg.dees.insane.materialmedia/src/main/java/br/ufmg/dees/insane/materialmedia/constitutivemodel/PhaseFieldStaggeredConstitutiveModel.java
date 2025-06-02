@@ -145,7 +145,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.YP, 1.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
-    previous.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, new IVector(2));
 
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -154,7 +154,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
-    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, new IVector(2));
     cv.put(PhaseFieldStaggeredConstitutiveModel.SHAO, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.YP, 1.0);
