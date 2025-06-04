@@ -7,7 +7,10 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.solution.pythonInterfacingLayer.MLPredictorEngine;
+import br.ufmg.dees.insane.solution.pythonInterfacingLayer.NumpyToJavaArrayBinder;
 import br.ufmg.dees.insane.solution.pythonInterfacingLayer.PythonSessionManager;
+import br.ufmg.dees.insane.solution.pythonInterfacingLayer.PythonVariableBinder;
 import br.ufmg.dees.insane.solution.pythonInterfacingLayer.TablesawTableToDataFrameBinder;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.leastsquareanalysis.ValuesExtrapolator;
@@ -31,6 +34,7 @@ import tech.tablesaw.api.Table;
 import tech.tablesaw.columns.Column;
 
 import java.util.stream.Collectors;
+import java.util.Arrays;
 
 import jep.Interpreter;
 import jep.JepException;
@@ -231,25 +235,26 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 
           SharedInterpreter interpreter = sessionManager.getInterpreter();
 
-          try {
-              // ✅ Create the converter with a specific variable name
-              try (TablesawTableToDataFrameBinder strainsBinder =
-                           new TablesawTableToDataFrameBinder(interpreter, "strains")) {
+          try (TablesawTableToDataFrameBinder strainsBinder = new TablesawTableToDataFrameBinder(interpreter, "strains")) {
+        	  
+        	  NumpyToJavaArrayBinder<double[]> phaseField = new NumpyToJavaArrayBinder<double[]>(interpreter, "phase_field", double[].class);
+        	  String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
+			  MLPredictorEngine ml = new MLPredictorEngine ( path, interpreter, strainsBinder, phaseField);
 
-                  // ✅ Convert the Java HashMap to a Python DataFrame
-            	  strainsBinder.update(toml);
-
-                  String dfName = strainsBinder.getPythonVariableName();
-
-                  // ✅ Execute Python commands to display and process the DataFrame
-                  interpreter.exec(String.format("print('DataFrame %s contents:')", dfName));
-                  interpreter.exec(String.format("print(%s)", dfName));
-
-                  // ✅ Capture Python stdout
-                  String output = getPythonOutput(interpreter);
-                  System.out.println("Python Output:\n" + output);
-
-              } // 🔥 Variable 'df_data' automatically released here
+              // ✅ Convert the Java HashMap to a Python DataFrame
+        	  strainsBinder.update(toml);
+        	  ml.predict();
+        	  double[] pf = phaseField.getPythonValue();
+        	  
+              String dfName = strainsBinder.getPythonVariableName();
+              // ✅ Execute Python commands to display and process the DataFrame
+              interpreter.exec(String.format("print('DataFrame %s contents:')", dfName));
+              interpreter.exec(String.format("print(%s)", dfName));
+              // ✅ Capture Python stdout
+              String output = getPythonOutput(interpreter);
+              System.out.println("Python Output:\n" + output);
+        	  System.out.println("Campos de Fase previsto via ML:\n");
+        	  System.out.println(Arrays.toString(pf));
 
           } finally {
               sessionManager.releaseInterpreter(interpreter);
