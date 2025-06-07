@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.leastsquareanalysis.ValuesExtrapolator;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -192,7 +193,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     ValuesExtrapolator ve = new ValuesExtrapolator(3);
     Table elmNodes = getElementNodesTable();
     Table integrationPoints = getIntegrationPointsTable();
-    ArrayList<String> nodeIds = new ArrayList<String>();
+    ArrayList<Integer> nodeIds = new ArrayList<Integer>();
     ArrayList<Double> strain_xx = new ArrayList<Double>();
     ArrayList<Double> strain_yy = new ArrayList<Double>();
     ArrayList<Double> strain_xy = new ArrayList<Double>();
@@ -202,7 +203,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     for(Node node : this.assembler.getModel().getNodesList()) {
         IMatrix values = calculateExtrapolatedResults(node, elmNodes, integrationPoints, ve);
         
-        nodeIds.add(node.getLabel());
+        nodeIds.add(((IntPointValues) node.getNodeValues(node.ADDITIONAL_EQUATIONS)).getIntPointValue(0));
         strain_xx.add(values.getElement(0, 0));
         strain_yy.add(values.getElement(1, 0));
         strain_xy.add(values.getElement(2, 0));
@@ -212,7 +213,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 
     Table table = Table.create("NodesStrains")
         .addColumns(
-            StringColumn.create("node_id", nodeIds),
+            DoubleColumn.create("node_id", nodeIds),
             DoubleColumn.create("strain_xx", strain_xx),
             DoubleColumn.create("strain_yy", strain_yy),
             DoubleColumn.create("strain_xy", strain_xy),
@@ -224,13 +225,14 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 }
    
   
-  protected void convergePhaseField() throws Exception {
+  @SuppressWarnings("rawtypes")
+protected void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
  //chamar o ml
       Table toml = getExtrapolatedValues();
+      toml = toml.sortOn("node_id");
       
-      
-      // ✅ Initialize Python session manager with a pool size of 1
+      //  Initialize Python session manager with a pool size of 1
       try (PythonSessionManager sessionManager = PythonSessionManager.getInstance(1)) {
 
           SharedInterpreter interpreter = sessionManager.getInterpreter();
@@ -238,14 +240,18 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
           try (TablesawTableToDataFrameBinder strainsBinder = new TablesawTableToDataFrameBinder(interpreter, "strains")) {
         	  
         	  NumpyToJavaArrayBinder<double[]> phaseField = new NumpyToJavaArrayBinder<double[]>(interpreter, "phase_field", double[].class);
-        	  String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
-			  MLPredictorEngine ml = new MLPredictorEngine ( path, interpreter, strainsBinder, phaseField);
-
-              // ✅ Convert the Java HashMap to a Python DataFrame
-        	  strainsBinder.update(toml);
-        	  ml.predict();
-        	  double[] pf = phaseField.getPythonValue();
         	  
+        	  String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
+        	  
+			  try (@SuppressWarnings("unchecked")
+			MLPredictorEngine ml = new MLPredictorEngine ( path, interpreter, strainsBinder, phaseField)) {
+				// Convert the Java HashMap to a Python DataFrame
+				  strainsBinder.update(toml);
+				  ml.predict();
+				
+
+              double[] pf = phaseField.getPythonValue();
+              xFi = new IVector(pf);
               String dfName = strainsBinder.getPythonVariableName();
               // ✅ Execute Python commands to display and process the DataFrame
               interpreter.exec(String.format("print('DataFrame %s contents:')", dfName));
@@ -274,6 +280,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
         this.initialXFi = this.xFi;
         currentIterationFi = 1;
         break;
+      }
       }
       }
     }
