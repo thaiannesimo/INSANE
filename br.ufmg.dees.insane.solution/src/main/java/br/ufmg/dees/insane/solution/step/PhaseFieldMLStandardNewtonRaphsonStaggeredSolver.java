@@ -229,6 +229,8 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 protected void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
  //chamar o ml
+      IVector xFiPrevius = new IVector(xFi);
+      xFiPrevius.scale(-1);
       Table toml = getExtrapolatedValues();
       toml = toml.sortOn("node_id");
       
@@ -252,6 +254,8 @@ protected void convergePhaseField() throws Exception {
 
               double[] pf = phaseField.getPythonValue();
               xFi = new IVector(pf);
+              dxFi = xFi.add2(xFiPrevius);
+              
               String dfName = strainsBinder.getPythonVariableName();
               // ✅ Execute Python commands to display and process the DataFrame
               interpreter.exec(String.format("print('DataFrame %s contents:')", dfName));
