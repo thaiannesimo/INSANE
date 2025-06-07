@@ -229,7 +229,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 protected void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
  //chamar o ml
-      IVector xFiPrevius = new IVector(xFi);
+      IVector xFiPrevius = ((PhaseFieldAssembler) assembler).getXufi();
       xFiPrevius.scale(-1);
       Table toml = getExtrapolatedValues();
       toml = toml.sortOn("node_id");
@@ -243,7 +243,7 @@ protected void convergePhaseField() throws Exception {
         	  
         	  NumpyToJavaArrayBinder<double[]> phaseField = new NumpyToJavaArrayBinder<double[]>(interpreter, "phase_field", double[].class);
         	  
-        	  String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
+        	  String path = "C:\\Users\\adalb\\IC\\pf_prediction_pipeline.ins";
         	  
 			  try (@SuppressWarnings("unchecked")
 			MLPredictorEngine ml = new MLPredictorEngine ( path, interpreter, strainsBinder, phaseField)) {
