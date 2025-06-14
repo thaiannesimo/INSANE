@@ -24,6 +24,7 @@ package br.ufmg.dees.insane.solution.pythonInterfacingLayer;
  *
  * @see PythonSessionManager
  * @author Saulo
+ * @since 25/05/2025
  * @version 1.0
  */
 @SuppressWarnings("serial")
