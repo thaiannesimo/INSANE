@@ -57,7 +57,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 
           NumpyToJavaArrayBinder<double[]> phaseField = new NumpyToJavaArrayBinder<double[]>(interpreter, "phase_field", double[].class);
 
-          String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
+          String path = "C:\\Users\\adalb\\IC\\mlp_pf\\pf_prediction_pipeline.ins";
 
           try (@SuppressWarnings("unchecked")
           MLPredictorEngine ml = new MLPredictorEngine(path, interpreter, strainsBinder, phaseField)) {
@@ -94,6 +94,7 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
         if (!convResultFi) {
           currentIterationFi++;
         } else {
+          ((PhaseFieldAssembler) assembler).getPfFp();
           this.initialXFi = this.xFi;
           currentIterationFi = 1;
           break;

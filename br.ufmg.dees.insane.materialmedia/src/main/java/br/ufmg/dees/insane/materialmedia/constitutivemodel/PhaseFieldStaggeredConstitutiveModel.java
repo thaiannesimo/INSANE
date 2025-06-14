@@ -120,7 +120,15 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
   }
   
-  
+  public String[] getConstitutiveVariablesLabels() {
+    return new String[] {
+        PhaseFieldStaggeredConstitutiveModel.Y_MAX, 
+        PhaseFieldStaggeredConstitutiveModel.Y,
+        PhaseFieldStaggeredConstitutiveModel.PHI_X,
+        PhaseFieldStaggeredConstitutiveModel.PHI_Y,
+    }; 
+
+  }
   
   
   

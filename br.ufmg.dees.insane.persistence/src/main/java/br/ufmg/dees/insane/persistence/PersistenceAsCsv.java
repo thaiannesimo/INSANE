@@ -905,7 +905,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
           }
 
           // Appending the constitutive variables
-          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel || dg.getRepresentation().getCm() instanceof PhaseFieldStaggeredConstitutiveModel) { 
 
             // The constitutive variables labels
             String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
