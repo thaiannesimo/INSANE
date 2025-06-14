@@ -30,6 +30,8 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   
   public static final String PHI_Y = "PHI_Y";
   
+  public static final String CDF = "CDF";
+  
   public static boolean historicSolver;
     
   @Override
@@ -72,6 +74,10 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double y = (double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y);
+    double cdf = -1 * g.getFirstDerivative(phi) * y;
+    cv.put(PhaseFieldStaggeredConstitutiveModel.CDF, cdf);
   }
   
   /**
@@ -102,6 +108,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
+    previous.put(PhaseFieldStaggeredConstitutiveModel.CDF, 0.0);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -109,6 +116,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.CDF, 0.0);
   }
   
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
@@ -118,6 +126,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_X));
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y));
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.CDF, cv.get(PhaseFieldStaggeredConstitutiveModel.CDF));
   }
   
   public String[] getConstitutiveVariablesLabels() {
@@ -126,6 +135,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
         PhaseFieldStaggeredConstitutiveModel.Y,
         PhaseFieldStaggeredConstitutiveModel.PHI_X,
         PhaseFieldStaggeredConstitutiveModel.PHI_Y,
+        PhaseFieldStaggeredConstitutiveModel.CDF,
     }; 
 
   }

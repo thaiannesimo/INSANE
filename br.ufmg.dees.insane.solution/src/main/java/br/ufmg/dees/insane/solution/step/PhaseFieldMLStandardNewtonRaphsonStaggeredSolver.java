@@ -178,8 +178,8 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     ArrayList<Double> y = new ArrayList<Double>();
     ArrayList<Double> z = new ArrayList<Double>();
     ArrayList<String> elementIds = new ArrayList<String>();
-    ArrayList<Double> cdf = new ArrayList<Double>();
-    ArrayList<Double> cdfMax = new ArrayList<Double>();
+    ArrayList<Double> ecdf = new ArrayList<Double>();
+    ArrayList<Double> ecdfMax = new ArrayList<Double>();
 
     // Initializing variables for internal variables values
     String[] intVarLabels = am.getInternalVariablesLabels();
@@ -199,8 +199,8 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
         x.add(dg.getRepresentation().getCartesianCoords().getX());
         y.add(dg.getRepresentation().getCartesianCoords().getY());
         z.add(dg.getRepresentation().getCartesianCoords().getZ());
-        cdf.add((Double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y));
-        cdfMax.add((Double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y_MAX));
+        ecdf.add((Double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y));
+        ecdfMax.add((Double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.Y_MAX));
 
         // Saving internal variables values in arraylist
         IVector strainVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
@@ -217,8 +217,8 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
     table.addColumns(DoubleColumn.create("x", x));
     table.addColumns(DoubleColumn.create("y", y));
     table.addColumns(DoubleColumn.create("z", z));
-    table.addColumns(DoubleColumn.create("cdf", cdf));
-    table.addColumns(DoubleColumn.create("cdf_max", cdfMax));
+    table.addColumns(DoubleColumn.create("ecdf", ecdf));
+    table.addColumns(DoubleColumn.create("ecdf_max", ecdfMax));
 
     // Saving internal variables values in table
     for (int i = 0; i < intVarLabels.length; i++) {
