@@ -39,7 +39,7 @@ public class MeshEVRProcesses {
 	// tag
     String tag = "NBR_b_eve_sf2.5_pf030";
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\EVRb_250_030";
+    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_3";
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
     String url = "jdbc:sqlite:" + path;
     
@@ -65,7 +65,7 @@ public class MeshEVRProcesses {
     boolean evrSF = true;
     double evrSize = 65.0;
     double[] evrSizeFactorList = {2.5};
-    double[] transitionZoneFactor = {0, 0.025, 0.05, 0.1};
+    double[] transitionZoneFactor = {0.05};
     
     int numberTestPerFraction = 10;
     
