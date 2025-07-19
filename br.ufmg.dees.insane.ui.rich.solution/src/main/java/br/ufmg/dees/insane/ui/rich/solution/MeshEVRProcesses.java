@@ -65,7 +65,7 @@ public class MeshEVRProcesses {
     boolean evrSF = true;
     double evrSize = 65.0;
     double[] evrSizeFactorList = {2.5};
-    double[] transitionZoneFactor = {0.05};
+    double[] transitionZoneFactor = {0.1};
     
     int numberTestPerFraction = 10;
     

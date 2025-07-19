@@ -123,7 +123,9 @@ public class GmeshFileGenerator {
 			this.fileWriter.append("Mesh.Algorithm =" + 5 + ";\n");
 			this.fileWriter.append("Mesh 2; \n");
 			this.fileWriter.append("Coherence Mesh; \n");
-			this.fileWriter.append("Save \"" + this.path.substring(0, this.path.length()-4) + ".msh\";");
+			String name = this.path.substring(this.path.lastIndexOf("\\") + 1);
+			name = name.substring(0, name.lastIndexOf("."));
+			this.fileWriter.append("Save \"" +  name + ".msh\";");
 
 			// Closing the file writer
 			this.fileWriter.flush();
