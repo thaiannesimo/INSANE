@@ -51,13 +51,13 @@ import java.util.Vector;
 public class SignEnrichment3D extends EnrichmentType {
   
   /** The surface discontinuity associated to this sign enrichment. */
-  private SurfaceDiscontinuityByGfem discontinuity;
+  protected SurfaceDiscontinuityByGfem discontinuity;
   
-  private int polynomialEnrichmentDegree;
-  private ArrayList<Integer> enrichmentParametersX;
-  private ArrayList<Integer> enrichmentParametersY;
-  private ArrayList<Integer> enrichmentParametersZ;
-  private String label;
+  protected int polynomialEnrichmentDegree;
+  protected ArrayList<Integer> enrichmentParametersX;
+  protected ArrayList<Integer> enrichmentParametersY;
+  protected ArrayList<Integer> enrichmentParametersZ;
+  protected String label;
 
   /**
    * The default constructor of the class SignEnrichment3D.
@@ -1227,6 +1227,67 @@ public class SignEnrichment3D extends EnrichmentType {
       }
     }
 
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+
+  @Override
+  public int getAddedDofs() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+  
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    double currentFctValue = 0.0;
+
+    multipliers.add(currentFctValue);
+    
+    if (polynomialEnrichmentDegree >= 2) {
+      double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
+
+      double xi = currentNode.getX();
+      double yi = currentNode.getY();
+      double zi = currentNode.getZ();
+
+      PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+      double h = scf.getDoublePointValue(0);
+      
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
+      }
+    }
+    
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
     int originalDofs = currentNode.getNumberOfOnlyFemDofs();

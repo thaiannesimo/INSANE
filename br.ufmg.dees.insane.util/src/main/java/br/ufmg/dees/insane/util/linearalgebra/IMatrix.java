@@ -37,7 +37,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Map;
 import jeigen.DenseMatrix;
-
+import jeigen.DenseMatrix.SvdResult;
 import Jama.Matrix;
 
 /**
@@ -1620,6 +1620,76 @@ public class IMatrix implements Serializable, Cloneable {
       }
     }
     return inverse;
+  }
+  
+  public final IMatrix getScaledMatrix() {
+    IMatrix ke = new IMatrix(this);
+    int n = this.getNumRow();
+    int i = 0;
+    double[] tij = new double[n];
+    
+    // Computing of scaling terms
+    for (i = 0; i < n; i++) {
+      double aii = ke.getElement(i, i);
+      tij[i] = 1.0 / Math.sqrt(Math.abs(aii));
+      if (aii == 0) {
+        tij[i] = 0;
+      }
+    }
+    
+    // Scales this matrix, storing the result into the matrix ke
+    for (int j = 0; j < n; j++) {
+      for (int k = 0; k < n; k++) {
+        double aii = tij[j];
+        double ajj = tij[k];
+        ke.setElement(j, k, ke.getElement(j, k) * aii * ajj);
+      }
+    }
+    
+    // computes the scaled and perturbed matrix kn, which is a positive definite matrix 
+    /*
+     * double epsilon = 1e-12; IMatrix identity =
+     * IMatrix.identity(ke.getNumRow()); IMatrix kn =
+     * ke.add2(identity.scale2(epsilon)); return kn;
+     */
+    return ke;
+  }
+  
+  public final double getMatrixScaledConditionNumberJeigen() {
+    // Computation of condition number from this matrix
+    double conditionNumber = 0;
+    // Scaled matrix
+    IMatrix kn = this.getScaledMatrix();
+    DenseMatrix dm1 = new DenseMatrix(kn.toDoubleArray());
+    SvdResult svd = dm1.svd();
+    DenseMatrix sMatrix = svd.S;
+    double largestSV = sMatrix.get(0, 0);
+    double smallestV = Double.MAX_VALUE;
+    for (int i = 0; i < sMatrix.rows; i++) {
+      double value = sMatrix.get(i, 0);
+      if (value > 0 && value < smallestV) {
+        smallestV = value;
+      }
+    }
+    System.out.println("Scaled condition number was computed");
+    System.out.println("Largest singular value decomposition number: " + largestSV);
+    System.out.println("Smallest singular value decomposition number: " + smallestV);
+    conditionNumber = largestSV / smallestV;
+    return conditionNumber;
+  }
+  
+  public final double getMatrixConditionNumberJeigen() {
+    // Computation of condition number from this matrix
+    double conditionNumber = 0;
+    DenseMatrix dm1 = new DenseMatrix(this.toDoubleArray());
+    SvdResult svd = dm1.svd();
+    DenseMatrix sMatrix = svd.S;
+    double largestSV = sMatrix.get(0, 0);
+    double smallestV = sMatrix.get(sMatrix.rows - 1, sMatrix.cols - 1);
+    System.out.println("Largest singular value decomposition number: " + largestSV);
+    System.out.println("Smallest singular value decomposition number: " + smallestV);
+    conditionNumber = largestSV / smallestV;
+    return conditionNumber;
   }
 
   /** 

@@ -2281,4 +2281,57 @@ public class BranchEnrichment3D extends EnrichmentType {
     return multipliers;
   }
 
+  @Override
+  public int getAddedDofs() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+  
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+   
+    double b1 = 0.0;
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    multipliersB1.add(b2);
+    multipliersB1.add(b3);
+    multipliersB1.add(b4);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    multipliersB2.add(b2);
+    multipliersB2.add(b3);
+    multipliersB2.add(b4);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    multipliersB3.add(b2);
+    multipliersB3.add(b3);
+    multipliersB3.add(b4);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+
 }

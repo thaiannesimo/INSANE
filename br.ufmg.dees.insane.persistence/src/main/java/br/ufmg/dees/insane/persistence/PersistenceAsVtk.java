@@ -139,10 +139,10 @@ public class PersistenceAsVtk extends PersistenceAsXml {
           nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
           nIteration = ((StaticEquilibriumPath) super.getSolution()).getStep().getCurrentIteration();
         }
+        setPathToSurfaceDiscontinuityByGfem(nStep);
         if (nStep == 0) {
           fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
         } else {
-          setPathToSurfaceDiscontinuityByGfem(nStep);
           fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
           fillVtkFilesFromDisplacedMesh(nStep);
           //fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity(nStep);

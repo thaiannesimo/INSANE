@@ -390,6 +390,19 @@ public class GFemAssembler extends FemAssembler {
     }
     return (efv);
   }
+  
+  public double getIntegralOverSurface() {
+    double area = 0;
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      double elmArea = ((GFemElement) element).getIntegralOverSurface();
+      area = area + elmArea;
+    }
+    return area;
+  }
 
   @Override
   public IVector getNp() {

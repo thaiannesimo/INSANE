@@ -35,6 +35,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
+import java.text.DecimalFormat;
+
 /**
  * A Standard Newton-Raphson class for nonlinear cohesive cracks problems, where the zero stress intensity factor condition is imposed.
  * For cohesive cracks, the stress intensity factor at the crack front should vanish, which implies that the crack closes smoothly.
@@ -60,6 +62,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   //protected double loadFactorTotal_ext;
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
+  protected double totalArea;
 
   private static final long serialVersionUID = 1L;
   
@@ -67,6 +70,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     super(); 
     //lambda_ext = 0;
     //loadFactorTotal_ext = 0;
+    totalArea = 0;
   }
 
   @Override
@@ -159,6 +163,8 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         this.initialX_ext = this.x_ext;
+        //this.testIntegrationOverSurface();
+        this.computeMatrixConditionNumber();
         currentIteration = 1;
         return;
       }
@@ -177,7 +183,9 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         e.printStackTrace();
       }
       cuu.add(K_coh);
+      //cuu.sub(K_coh);
     }
+    
     sel.setSystem(cuu, p);
     sel.solveEquations();
     dxp = sel.getXVector();
@@ -220,6 +228,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     if (this.cohesivePropagationWasStarted) {
       f_coh = assembler.getCohesiveFp();
       this.f.add(f_coh);
+      //this.f.sub(f_coh);
     }
     q.sub(r, this.f);
     
@@ -237,5 +246,21 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     }
     this.lambda_ext = lmbd;
   } */
+  
+  private void testIntegrationOverSurface() {
+    double area = ((GFemAssembler) assembler).getIntegralOverSurface();
+    System.out.println("=====================================================");
+    System.out.println("CRACK SURFACE AREA FOR STEP " + stepCount + ": " + area);
+    System.out.println("=====================================================");
+  }
+  
+  private void computeMatrixConditionNumber() {
+    double conditionNumber = cuu.getMatrixScaledConditionNumberJeigen();
+    DecimalFormat fmt = new DecimalFormat();
+    fmt.applyPattern("0.0000E00");
+    System.out.println("==========================================================");
+    System.out.println("Step " + this.getLabel() + ", iter. " + this.currentIteration + ": c_uu condition number = " + fmt.format(conditionNumber));
+    System.out.println("==========================================================");
+  }
 
 }

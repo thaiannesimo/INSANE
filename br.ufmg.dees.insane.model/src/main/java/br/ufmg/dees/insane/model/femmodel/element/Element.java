@@ -1408,7 +1408,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setProblemDriver() {
     if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")
-        || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinearForCrackSurface")) {
+        || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinearForCrackSurface") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinearForCohesiveCrackSurface")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape; // make the new shape (now the shape is enriched)

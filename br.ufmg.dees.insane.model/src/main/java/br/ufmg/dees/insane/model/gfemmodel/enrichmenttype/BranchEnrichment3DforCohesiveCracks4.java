@@ -57,7 +57,7 @@ import jeigen.DenseMatrix;
 public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   
   /** The surface discontinuity associated to this branch enrichment. */
-  private SurfaceDiscontinuityByGfem discontinuity;
+  protected SurfaceDiscontinuityByGfem discontinuity;
 
   /**
    * 
@@ -1904,7 +1904,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     return zDerivedMult;
   }
   
-  private HashMap<String, Object> getRAndPhiAndXAndY(Point_3 point) {
+  protected HashMap<String, Object> getRAndPhiAndXAndY(Point_3 point) {
     AABB_tree_Segment_3_soup cutBoundaryAaBbTree = new AABB_tree_Segment_3_soup(this.discontinuity.getGeometryHandler().getM_cutBoundary().listIterator());
     Point_and_Integer closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary = cutBoundaryAaBbTree.closest_point_and_primitive(point);
     Point_3 closestPoint = closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary.getFirst();
@@ -1994,7 +1994,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     return rAndPhiAndXAndY;
   }
   
-  private HashMap<String, Object> getRAndPhiAndXAndY(Point_3 point, int pointIsAbove) {
+  protected HashMap<String, Object> getRAndPhiAndXAndY(Point_3 point, int pointIsAbove) {
     AABB_tree_Segment_3_soup cutBoundaryAaBbTree = new AABB_tree_Segment_3_soup(this.discontinuity.getGeometryHandler().getM_cutBoundary().listIterator());
     Point_and_Integer closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary = cutBoundaryAaBbTree.closest_point_and_primitive(point);
     Point_3 closestPoint = closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary.getFirst();
@@ -2084,7 +2084,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     return rAndPhiAndXAndY;
   }
   
-  private Vector<IMatrix> getDerivativeActFs(double r, double phi, double x, double y, int idClosest) {
+  protected Vector<IMatrix> getDerivativeActFs(double r, double phi, double x, double y, int idClosest) {
     
     Vector<Vector<Double>> dActFsDrdphi = new Vector<Vector<Double>>();
     // avoid dividing by zero
@@ -2141,7 +2141,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     return dActFs;
   }
   
-  private void derivativeActFsWithRespectToRAndPhi(double r, double phi, Vector<Vector<Double>> dActFsDrdphi) {
+  protected void derivativeActFsWithRespectToRAndPhi(double r, double phi, Vector<Vector<Double>> dActFsDrdphi) {
     // initialization of the derivative
     dActFsDrdphi.setSize(4);
 
@@ -2176,7 +2176,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   }
   
   @SuppressWarnings({"unchecked" })
-  private double getRampFunctionForBlending(Element element, IVector originalShapeFunction) {
+  protected double getRampFunctionForBlending(Element element, IVector originalShapeFunction) {
     Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
     double rampFunction = 0;
     for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
@@ -2190,7 +2190,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   }
   
   @SuppressWarnings("unchecked")
-  private double getXDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
+  protected double getXDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
     IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
     IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(0);
     Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
@@ -2203,7 +2203,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   }
   
   @SuppressWarnings("unchecked")
-  private double getYDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
+  protected double getYDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
     IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
     IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(1);
     Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
@@ -2216,7 +2216,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   }
   
   @SuppressWarnings("unchecked")
-  private double getZDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
+  protected double getZDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
     IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
     IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(2);
     Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
@@ -2228,7 +2228,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     return rampFunction;
   }
   
-  private boolean pointIsOnSurfaceDiscontinuity(double providedAngle) {
+  protected boolean pointIsOnSurfaceDiscontinuity(double providedAngle) {
     double tolerance = 1.0E-4;
     double difference = Math.abs(Math.PI - providedAngle);
     return difference < tolerance;
@@ -2249,6 +2249,59 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     double b2 = 0.0; 
     double b3 = 0.0; 
     double b4 = 0.0;  
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    multipliersB1.add(b2);
+    multipliersB1.add(b3);
+    multipliersB1.add(b4);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    multipliersB2.add(b2);
+    multipliersB2.add(b3);
+    multipliersB2.add(b4);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    multipliersB3.add(b2);
+    multipliersB3.add(b3);
+    multipliersB3.add(b4);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+
+  @Override
+  public int getAddedDofs() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+  
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    double b1 = 0.0;
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);

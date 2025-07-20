@@ -701,6 +701,17 @@ public class GFemElement extends ParametricElement {
   public IVector getCohesiveF() throws Exception {
     return this.getProblemDriver().getCohesiveF(this);
   }
+  
+  public double getIntegralOverSurface() {
+    double area = 0;
+    try {
+      area = ((GFemPhysicallyNonLinearForCohesiveCrackSurface)this.getProblemDriver()).getIntegralOverSurface(this);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    return area;
+  }
 
   /**
    * Returns the incremental form of matrix A of this Element in the global coords.

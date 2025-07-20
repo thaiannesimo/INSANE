@@ -195,7 +195,6 @@ public class XmlWritterVtkToFemModel {
       text.println("        <GlobalCrackFrontNormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontNormalVector>");
       text.println("        <GlobalCrackFrontTangentVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontTangentVector>");
       text.println("        <PhiCCWAboveFactor>" + Double.valueOf(1.0) + "</PhiCCWAboveFactor>");
-      text.println("        <NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>" + Integer.valueOf(0) + "</NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>");
       text.println("        <IsCohesiveCrack>" + Boolean.valueOf(false) + "</IsCohesiveCrack>");
       text.println("        <PrescribedCrackFrontAdvance>" + Double.valueOf(0.0) + "</PrescribedCrackFrontAdvance>");
       text.println("        <CrackMustCompletelySplitTheSolid>" + Boolean.valueOf(false) + "</CrackMustCompletelySplitTheSolid>");

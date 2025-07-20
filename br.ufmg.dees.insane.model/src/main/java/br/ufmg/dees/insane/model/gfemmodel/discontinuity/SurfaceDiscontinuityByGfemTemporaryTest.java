@@ -11,14 +11,18 @@ import CGAL.Polyhedron_3.Polyhedron_3;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemSolid;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModelBilinear;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -32,6 +36,8 @@ import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem.PolygonSignedArea;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCohesiveCrackSurface;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -132,12 +138,15 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
   }
   
   private static Element getTetrahedron() {
+    Shape newShape = new EnrichedShape3D();
     Shape shape = new Tetra4();
-    ProblemDriver pd = new GFemPhysicallyNonLinear();
+    newShape.setOriginalShape(shape);
+    ProblemDriver pd = new GFemPhysicallyNonLinearForCohesiveCrackSurface();
     Element element = new Tetrahedral();
-    element.setShape(shape);
+    element.setShape(newShape);
     element.setMyProblemDriver(pd);
     Element oldElm = element;
+    oldElm.setShape(shape);
     element = new GFemElement();
     element.setParametricElm(oldElm);
     element.setLabel("E1");
@@ -861,6 +870,221 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     boolean result = geoHand.pointIsInsideCuboid(vtx1, vtx2, point);
     System.out.println("The point is inside cuboid? Answer: " + result);
   }
+  
+  private static void testGetNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw() {
+    //vector_u the provided crack opening vector at a integration point in crack surface
+    IVector vector_u = new IVector(3);
+    vector_u.setElement(0, 0.707106781185);
+    vector_u.setElement(1, 0.707106781185);
+    vector_u.setElement(2, 0);
+    //vector_n_d the vector normal to the crack surface
+    IVector vector_n_d1 = new IVector(3);
+    vector_n_d1.setElement(0, -0.707106781185);
+    vector_n_d1.setElement(1, 0.707106781185);
+    vector_n_d1.setElement(2, 0);
+    
+    IVector vector_n_d2 = new IVector(3);
+    vector_n_d2.setElement(0, 1.0);
+    vector_n_d2.setElement(1, 0);
+    vector_n_d2.setElement(2, 0);
+    // the normal and sliding part of displacement jump in local coordinate system
+    IVector vector_w_n_w_s1 = new IVector(2);
+    IVector vector_w_n_w_s2 = new IVector(2);
+    GFemPhysicallyNonLinearForCohesiveCrackSurface pD = new GFemPhysicallyNonLinearForCohesiveCrackSurface();
+    vector_w_n_w_s1 = pD.getNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw(vector_u, vector_n_d1);
+    System.out.println("The normal and sliding part of displacemnt jump in local system is " + vector_w_n_w_s1.toString());
+    vector_w_n_w_s2 = pD.getNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw(vector_u, vector_n_d2);
+    System.out.println("The normal and sliding part of displacemnt jump in local system is " + vector_w_n_w_s2.toString());
+  }
+  
+  private static void testGetGlobalCohesiveForcesVector() {
+   
+    final IPoint3d vCoords1 = new IPoint3d(0.5, 0.5, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(0.0, 0.5, 0.5);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.5, 0.0); 
+    
+    /*final IPoint3d vCoords1 = new IPoint3d(0.5, 0.0, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(0.0, 0.5, 0.0);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.0, 0.5);*/
+    
+    Vertex vtx1 = new Vertex();
+    vtx1.setLabel(0);
+    vtx1.setCoords(vCoords1);
+    Vertex vtx2 = new Vertex();
+    vtx2.setLabel(1);
+    vtx2.setCoords(vCoords2);
+    Vertex vtx3 = new Vertex();
+    vtx3.setLabel(2);
+    vtx3.setCoords(vCoords3);
+    
+    Facet triangle = new Facet();
+    triangle.setLabel(0);
+    triangle.addVertex(vtx1);
+    triangle.addVertex(vtx2);
+    triangle.addVertex(vtx3);
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx2);
+    edge23.addVertex(vtx3);
+    FacetEdge edge31 = new FacetEdge();
+    edge31.addVertex(vtx3);
+    edge31.addVertex(vtx1);
+    triangle.addEdge(edge12);
+    triangle.addEdge(edge23);
+    triangle.addEdge(edge31);
+    
+    Surface3d surface = new Surface3d();
+    IVector globalSurfaceConormalVector = new IVector(3);
+    globalSurfaceConormalVector.setElement(0, 0.707106781185);
+    globalSurfaceConormalVector.setElement(1, 0.0);
+    globalSurfaceConormalVector.setElement(2, 0.707106781185); 
+    /*globalSurfaceConormalVector.setElement(0, 0.577350269189);
+    globalSurfaceConormalVector.setElement(1, -0.577350269189);
+    globalSurfaceConormalVector.setElement(2, 0.577350269189); */
+    surface.setGlobalSurfaceConormalVector(globalSurfaceConormalVector);
+    
+    IVector globalSurfaceNormalVector = new IVector(3);
+    globalSurfaceNormalVector.setElement(0, 0.0);
+    globalSurfaceNormalVector.setElement(1, 1.0);
+    globalSurfaceNormalVector.setElement(2, 0.0); 
+    /*globalSurfaceNormalVector.setElement(0, 0.577350269189);
+    globalSurfaceNormalVector.setElement(1, 0.577350269189);
+    globalSurfaceNormalVector.setElement(2, 0.577350269189); */
+    surface.setGlobalSurfaceNormalVector(globalSurfaceNormalVector);
+    
+    triangle.setMySurface3d(surface);
+    
+    List<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
+    Material mat = new ConcreteCohesiveCrack();
+    mat.setMaterialValues(Material.ELASTICITY, 100.0);
+    mat.setMaterialValues(Material.POISSON, 0.0);
+    mat.setMaterialValues(Material.SHEAR_MODULUS, 50.0);
+    mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, 0.1);
+    mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, 1.0);
+    mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, 0.0);
+    mat.setMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, 0.0);
+    mat.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, 0.5);
+    AnalysisModel cohesiveCrackAnalysisModel = new PlaneStress();
+    ConstitutiveModel cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
+    SurfaceDiscontinuityByGfem sD = new SurfaceDiscontinuityByGfem();
+    Element element = getTetrahedron();
+    
+    Representation representation = new Representation();
+    triangle.computeMyLocalVectors();
+    IntegrationPoint standardQuad = new TriangularAreaGaussPoint();
+    int integrationOrder = 1;
+    Shape feInterpol = new T3();
+    sD.set2dIntegrationPointIn3dDomain(triangle, element, 0, representation, standardQuad, integrationOrder, feInterpol);
+    representation.setAnalysisModel(cohesiveCrackAnalysisModel);
+    representation.setCm(cohesiveCrackConstitutiveModel);
+    PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
+    cohesiveCrackIntegrationPoint.setRepresentation(representation);
+    cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-Crack_IP-" + 1);
+    cohesiveCrackIntegrationPoint.setMaterial(mat);
+    cohesiveCrackIntegrationPoint.init();
+    // Setting of the triangular facet into the mesh free map of this integration point
+    cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
+    Boolean b = false;
+    cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
+    crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
+
+    GFemPhysicallyNonLinearForCohesiveCrackSurface pD = new GFemPhysicallyNonLinearForCohesiveCrackSurface();
+    Degeneration dg = crackIntegrationPoints.get(0);
+    //vector_u the crack opening vector at a integration point in crack surface
+    IVector vector_u = new IVector(3);
+    vector_u.setElement(0, 0.0);
+    vector_u.setElement(1, 0.01);
+    vector_u.setElement(2, 0.0);
+    //vector_n_d the vector normal to the crack surface
+    IVector vector_n_d = triangle.getNormalVector();
+    IVector vector = pD.getGlobalCohesiveForcesVector(vector_u, vector_n_d, dg);
+    System.out.println("The global cohesive forces vector is " + vector.toString());
+  }
+  
+  private static void testGetMatrixConditionNumberJeigen() {
+    System.out.println();
+    IMatrix matrixA = new IMatrix(2,2);
+    matrixA.setElement(0, 0, 2.0);
+    matrixA.setElement(0, 1, 1.0);
+    matrixA.setElement(1, 0, 1.0);
+    matrixA.setElement(1, 1, 2.0);
+    double cnA = matrixA.getMatrixConditionNumberJeigen();
+    System.out.println("matrix A is " + matrixA.toString());
+    System.out.println("The condition number of matrix A is " + cnA);
+    System.out.println("=============================================================================");
+    System.out.println();
+    
+    IMatrix matrixB = new IMatrix(2,2);
+    matrixB.setElement(0, 0, 1.000001);
+    matrixB.setElement(0, 1, 2.0);
+    matrixB.setElement(1, 0, 1.0);
+    matrixB.setElement(1, 1, 2.000001);
+    double cnB = matrixB.getMatrixConditionNumberJeigen();
+    System.out.println("matrix B is " + matrixB.toString());
+    System.out.println("The condition number of matrix B is " + cnB);
+    System.out.println("=============================================================================");
+    System.out.println();
+    
+    IMatrix matrixC = new IMatrix(2,2);
+    matrixC.setElement(0, 0, 4.1);
+    matrixC.setElement(0, 1, 2.8);
+    matrixC.setElement(1, 0, 9.7);
+    matrixC.setElement(1, 1, 6.6);
+    double cnC = matrixC.getMatrixConditionNumberJeigen();
+    System.out.println("matrix C is " + matrixC.toString());
+    System.out.println("The reference condition number of matrix C is 1.623E3");
+    System.out.println("The computed condition number of matrix C is " + cnC);
+    System.out.println("=============================================================================");
+    System.out.println();
+    
+    IMatrix matrixD = new IMatrix(2,2);
+    matrixD.setElement(0, 0, 1);
+    matrixD.setElement(0, 1, 2);
+    matrixD.setElement(1, 0, 3);
+    matrixD.setElement(1, 1, 4);
+    IMatrix matrixDscaled = matrixD.getScaledMatrix();
+    double cnD = matrixD.getMatrixConditionNumberJeigen();
+    double cnDn = matrixDscaled.getMatrixConditionNumberJeigen();
+    System.out.println("Matrix D is " + matrixD.toString());
+    System.out.println("Scaled matrix D is " + matrixDscaled.toString());
+    System.out.println("The condition number of matrix D is " + cnD);
+    System.out.println("The condition number of scaled matrix D is " + cnDn);
+    System.out.println("=============================================================================");
+    System.out.println();
+    
+    IMatrix matrixE = new IMatrix(4,4);
+    matrixE.setElement(0, 0, 1.0000);
+    matrixE.setElement(0, 1, 0.5000);
+    matrixE.setElement(0, 2, 0.3333);
+    matrixE.setElement(0, 3, 0.2500);
+    
+    matrixE.setElement(1, 0, 0.5000);
+    matrixE.setElement(1, 1, 1.0000);
+    matrixE.setElement(1, 2, 0.6667);
+    matrixE.setElement(1, 3, 0.5000);
+    
+    matrixE.setElement(2, 0, 0.3333);
+    matrixE.setElement(2, 1, 0.6667);
+    matrixE.setElement(2, 2, 1.0000);
+    matrixE.setElement(2, 3, 0.7500);
+    
+    matrixE.setElement(3, 0, 0.2500);
+    matrixE.setElement(3, 1, 0.5000);
+    matrixE.setElement(3, 2, 0.7500);
+    matrixE.setElement(3, 3, 1.0000);
+    
+    IMatrix matrixEscaled = matrixE.getScaledMatrix();
+    double cnE = matrixE.getMatrixConditionNumberJeigen();
+    double cnEn = matrixE.getMatrixScaledConditionNumberJeigen();
+    System.out.println("Matrix E is " + matrixE.toString());
+    System.out.println("Scaled matrix E is " + matrixEscaled.toString());
+    System.out.println("The condition number of matrix E is " + cnE);
+    System.out.println("The condition number of scaled matrix E is " + cnEn);
+    System.out.println("=============================================================================");
+    System.out.println();
+  }
 
   /**
    * The main method of this class.
@@ -897,7 +1121,13 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testGetLineAndPlaneIntersectionPoint();
     
-    testPointIsInsideCuboid();
+    //testPointIsInsideCuboid();
+    
+    //testGetNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw();
+    
+    // testGetGlobalCohesiveForcesVector();
+    
+    testGetMatrixConditionNumberJeigen();
   }
 
 }

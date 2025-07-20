@@ -26,17 +26,21 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
 /**
- * A double precision, squared, sparse matrix. Numbering begins with zero. Uses the compressed column storage (CCS)
- * format.
+ * A double precision, squared, sparse matrix. Numbering begins with zero. Uses
+ * the compressed column storage (CCS) format.
  * @author Marcella Andrade, Ramon P Silva, Samir Silva Saliba
  * @since May 2015, last modified November 2019.
  */
@@ -59,11 +63,14 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   private int[] ic;
   private List<Integer> jc;
-  
+
+  private double scaledConditionNumber = 0.0;
+
   /**
    * Constructs a SparseMatrix from a data structure previously set.
    * @param ap The column pointer, size n+1.
-   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   * each column.
    */
   public SparseMatrix(int[] ap, int[] ai) {
     this.n = ap.length - 1;
@@ -77,7 +84,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.jCache = -1;
     this.kCache = -1;
   }
-  
+
   /**
    * Constructs a SparseMatrix from an IMatrix object.
    * @param a an IMatrix.
@@ -128,14 +135,13 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.kCache = -1;
   }
 
-
-
   /**
    * Constructs a SparseMatrix from a data structure previously set.
    * @param ap The column pointer, size n+1.
-   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
-   * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified by
-   *          ap(j), ai(k).
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   * each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   * matrix at the position specified by ap(j), ai(k).
    */
   public SparseMatrix(int[] ap, int[] ai, double[] ax) {
     this.n = ap.length - 1;
@@ -174,7 +180,6 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.kCache = -1;
   }
 
-  
   /**
    * Sets the number of columns and rows, for a square matrix.
    * @param n the number of columns and rows.
@@ -209,7 +214,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Sets Ai A vector of integers, size nnz, containing the row pointer within each column.
+   * Sets Ai A vector of integers, size nnz, containing the row pointer within
+   * each column.
    * @param ai .
    */
   public void setAi(int[] ai) {
@@ -218,7 +224,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * getAi.
-   * @return ai A vector of integers, size nnz, containing the row pointer within each column.
+   * @return ai A vector of integers, size nnz, containing the row pointer
+   * within each column.
    */
   public int[] getAi() {
     return ai;
@@ -226,8 +233,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Gets Ax.
-   * @return the ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified
-   *         by ap(j), ai(k).
+   * @return the ax A vector of doubles, size nnz, containing the value of the
+   * sparse matrix at the position specified by ap(j), ai(k).
    */
   public double[] getAx() {
     return ax;
@@ -251,37 +258,49 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * setAx.
-   * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified by
-   *          ap(j), ai(k).
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   * matrix at the position specified by ap(j), ai(k).
    */
   public void setAx(double[] ax) {
     this.ax = ax;
   }
-  
+
   public double[] getControl() {
     return this.control;
   }
-  
+
   public void setControl(double[] control) {
     this.control = control;
   }
-  
+
   public double[] getInfo() {
     return this.info;
   }
-  
+
   public void setInfo(double[] info) {
     this.info = info;
   }
 
+  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
+
   /**
-   * Returns an estimate of the condition number of this matrix, after solving the system of equation.
+   * Returns the condition number of this matrix, by calling a native library,
+   * namely, Spectra Lib. A copy of this matrix is used inside the native
+   * method.
+   * 
    * @return the condition number of this matrix.
+   * @author ramon 29/07/2019
    */
   public double getConditionNumber() {
-    return info[67];
+    // return info[67];
+    long startTime = System.currentTimeMillis();
+    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+    long endTime = System.currentTimeMillis();
+    System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+    System.out.flush();
+    return condNum;
   }
-  
+
   /**
    * Multiply this sparse matrix by vector v.
    * @param v given double[] vector.
@@ -300,7 +319,6 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     return z;
   }
 
-  
   @Override
   public Object clone() {
     SparseMatrix aux = new SparseMatrix(this);
@@ -355,11 +373,13 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Performs a binary search in order to locate an index in the sparse data structure.
+   * Performs a binary search in order to locate an index in the sparse data
+   * structure.
    * @param i the row index.
    * @param low the left index of the search range.
    * @param high the right index of the search range.
-   * @return the index location in the row pointer ai int[] vector. If the row i is outside the range, returns -1.
+   * @return the index location in the row pointer ai int[] vector. If the row i
+   * is outside the range, returns -1.
    */
   @SuppressWarnings("unused")
   private int binarySearch(int i, int low, int high) {
@@ -380,13 +400,14 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Performs a binary search in order to locate an index in the sparse data structure.
+   * Performs a binary search in order to locate an index in the sparse data
+   * structure.
    * @param i the row index.
    * @param j the column index.
    * @param low the left index of the search range (inclusive).
    * @param high the right index of the search range (inclusive).
-   * @return the index location in the row pointer ai int[] vector. Returns -1 if entry (i, j) is outside the sparse
-   *         range.
+   * @return the index location in the row pointer ai int[] vector. Returns -1
+   * if entry (i, j) is outside the sparse range.
    */
   private int binarySearch(int i, int j, int low, int high) {
     // Check cache to avoid performing the same search
@@ -437,37 +458,38 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       return 0;
     }
   }
-  
+
   /**
-   * This is a auxiliary method to make a sparse matrix addition,
-   * it is responsible to assembly the vectors ic and jc (they are similar ap and ai), 
-   * that contain information about number of non zeros and positions, respectively.
+   * This is a auxiliary method to make a sparse matrix addition, it is
+   * responsible to assembly the vectors ic and jc (they are similar ap and ai),
+   * that contain information about number of non zeros and positions,
+   * respectively.
    * @param a first sparse matrix
    * @param b second sparse matrix
    */
   private void getAddStructure(SparseMatrix a, SparseMatrix b) {
     int[] ia = a.getAp();
     int[] ja = a.getAi();
-    
+
     int[] ib = b.getAp();
     int[] jb = b.getAi();
-    
+
     int na = a.getNumRow();
     int ma = a.getNumCol();
 
     int nb = b.getNumRow();
     int mb = b.getNumCol();
-    
+
     ic = new int[na + 1];
-    jc = new ArrayList<Integer>();    
-    
+    jc = new ArrayList<Integer>();
+
     if (na != nb || ma != mb) {
       throw (new MismatchedSizeException());
     }
-    
+
     int ip = 0;
     int[] ix = new int[na];
-    
+
     for (int i = 1; i <= ma; i++) {
       List<Integer> auxJc = new ArrayList<Integer>();
       int iaa = ia[i - 1];
@@ -475,7 +497,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
       int iba = ib[i - 1];
       int ibb = ib[i] - 1;
-      
+
       if (iab >= iaa) {
         int jp = iaa;
         while (jp <= iab) {
@@ -486,7 +508,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
           jp++;
         }
       }
-      
+
       if (ibb >= iba) {
         int jp = iba;
         while (jp <= ibb) {
@@ -515,25 +537,25 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
    */
   public void add(SparseMatrix b) {
     this.getAddStructure(this, b);
-  
+
     int[] ia = this.getAp();
     int[] ja = this.getAi();
     double[] an = this.getAx();
-    
+
     int[] ib = b.getAp();
     int[] jb = b.getAi();
     double[] bn = b.getAx();
-    
+
     int na = this.getNumRow();
     int ma = this.getNumCol();
 
     int nb = b.getNumRow();
     int mb = b.getNumCol();
-    
+
     if (na != nb || ma != mb) {
       throw (new MismatchedSizeException());
     }
-    
+
     double[] x = new double[ma];
     double[] cn = new double[this.jc.size()];
 
@@ -541,17 +563,17 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       int ih = i + 1;
       int ica = ic[i];
       int icb = ic[ih] - 1;
-      
+
       if (icb >= ica) {
         int ip = ica;
         while (ip <= icb) {
           x[jc.get(ip)] = 0;
           ip++;
         }
-        
+
         int iaa = ia[i];
         int iab = ia[ih] - 1;
-        
+
         if (iab >= iaa) {
           ip = iaa;
           while (ip <= iab) {
@@ -559,10 +581,10 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
             ip++;
           }
         }
-        
+
         int iba = ib[i];
         int ibb = ib[ih] - 1;
-        
+
         if (ibb >= iba) {
           ip = iba;
           int j = 0;
@@ -572,7 +594,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
             ip++;
           }
         }
-        
+
         ip = ica;
         while (ip <= icb) {
           cn[ip] = x[jc.get(ip)];
@@ -580,13 +602,13 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         }
       }
     }
-    
+
     this.setAi(this.convertListToVector(this.jc));
     this.setAp(this.ic);
     this.setAx(cn);
     this.setNumOfNonZeros(this.jc.size());
   }
-  
+
   /**
    * Convert a List to a Vector of integer.
    * @param list List of integer
@@ -599,144 +621,97 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     }
     return vector;
   }
-  
-  /**
-   * Remove all columns from a columns array and return a new SparseMatrix sliced.
-   * @param columns array of int
-   * @return a new SparseMatrix
-   */
-  @Override
-  public SparseMatrix delCol(int[] columns) {
-    
-    if (columns.length == 0) {
-      return (SparseMatrix) this.clone();
-    }
-    
-    Arrays.sort(columns);
-    
-    List<Integer> colpointer = new LinkedList<>();
-    List<Integer> rowpointer = new LinkedList<>();
-    List<Double> values = new LinkedList<>();
-    
-    int aux = 0;
-    int aux2 = 0;
-    int cache = 0;
-    int it;
 
-    for (int i : columns) {
-      
-      for (it = aux; it < ap[i]; it++) {
-        values.add(ax[it]);
-        rowpointer.add(ai[it]);
-      }
-      
-      aux = ap[i + 1];
-      
-      for (it = aux2; it < i; it++) {
-        colpointer.add(ap[it] - cache);
-      }
-      
-      cache = cache + ap[i + 1] - ap[i];
-      aux2 = it + 1;
-    }
-    if (columns[columns.length - 1] < ap.length - 2) {
-      for (it = aux; it < ap[ap.length - 1]; it++) {
-        values.add(ax[it]);
-        rowpointer.add(ai[it]);
-      }
-      for (it = aux2; it < ap.length - 1; it++) {
-        colpointer.add(ap[it] - cache);
-      }
-    }
-    
-    colpointer.add(values.size());
-    
-    int[] newAp = new int[colpointer.size()];
-    Object[] colpointerArr = colpointer.toArray();
-    
-    for (int i = 0; i < newAp.length; i++) {
-      newAp[i] = (int) colpointerArr[i];
-    }
-    
-    double[] newAx = new double[values.size()];
-    Object[] valuesArr = values.toArray();
-    int[] newAi = new int[rowpointer.size()];
-    Object[] rowpointerArr = rowpointer.toArray();
-    
-    for (int i = 0; i < newAx.length; i++) {
-      newAx[i] = (double) valuesArr[i];
-      newAi[i] = (int) rowpointerArr[i];
-    }
-    
-    SparseMatrix slicedMatrix = new SparseMatrix(newAp,newAi,newAx);
+  public double getNormalizedMatrixAndConditionNumber(int step) {
 
-    return slicedMatrix;
-  }
+    SparseMatrix ke = new SparseMatrix(this);
+    int n = this.getNumRow();
+    double[] tij = new double[n];
+    double[] fn = new double[n];
+    int i = 0;
+    double aii = 0;
 
-  /**
-   * Remove all rows from a row array and return a new SparseMatrix sliced.
-   * @param rows array of int
-   * @return a new SparseMatrix
-   */
-  @Override
-  public SparseMatrix delRow(int[] rows) {
-    
-    if (rows.length == 0) {
-      return (SparseMatrix) this.clone();
-    }
-    
-    Arrays.sort(rows);
-    
-    List<Integer> colpointer = new LinkedList<>();
-    List<Integer> rowpointer = new ArrayList<>();
-    List<Double> values = new LinkedList<>();
-    
-    int cache = 0;
-    
-    for (int i = 1; i < ap.length; i++) {
-      colpointer.add(ap[i - 1] - cache);
-      for (int j = ap[i - 1]; j < ap[i]; j++) {
-        if (!listContains(rows, ai[j])) {
-          rowpointer.add(ai[j]);
-          values.add(ax[j]);
+    // Compute normalized terms
+    try {
+      for (i = 0; i < n; i++) {
+        aii = ke.getElement(i, i);
+        if (aii < 0) {
+//          throw new Exception();
+          tij[i] = 1.0 / Math.sqrt(Math.abs(aii));
+        } else if (aii > 0) {
+          tij[i] = 1.0 / Math.sqrt(aii);
         } else {
-          cache++;
+          tij[i] = 0;
         }
       }
+    } catch (Exception e) {
+      System.out.println("babuskaSparseSolver(): element(" + i + "," + i + ")= " + aii);
+      System.exit(-1);
     }
-    colpointer.add(values.size());
-    
-    cache = 0;
-    for (int i : rows) {
-      for (int j = 0; j < rowpointer.size(); j++) {
-        if (i - cache < rowpointer.get(j)) {
-          rowpointer.set(j, rowpointer.get(j) - 1);
-        }
-      }
-      cache++;
-    }
-    
-    int[] newAp = new int[colpointer.size()];
-    Object[] colpointerArr = colpointer.toArray();
-    
-    for (int i = 0; i < newAp.length; i++) {
-      newAp[i] = (int) colpointerArr[i];
-    }
-    
-    double[] newAx = new double[values.size()];
-    Object[] valuesArr = values.toArray();
-    int[] newAi = new int[rowpointer.size()];
-    Object[] rowpointerArr = rowpointer.toArray();
-    
-    for (int i = 0; i < newAx.length; i++) {
-      newAx[i] = (double) valuesArr[i];
-      newAi[i] = (int) rowpointerArr[i];
-    }
-    
-    SparseMatrix slicedMatrix = new SparseMatrix(newAp,newAi,newAx);
 
-    return slicedMatrix;
+    // Normalizes this matrix, storing the result into the matrix ke
+    for (int j = 0; j < n; j++) {
+      for (int k = ap[j]; k < ap[j + 1]; k++) {
+        i = ai[k];
+        ke.getAx()[k] *= tij[i] * tij[j];
+      }
+    }
+
+    // Normalized matrix
+
+    // SparseMatrix kn = new SparseMatrix(ke);
+
+    // double a = kn.getConditionNumber();
+    // System.out.println("CN = " + a);
+
+    // return a;
+
+    // Se quiser calcular o CN tem de descomentar aqui
+
+    ke.exportSparseMatrix(step);
+    return -1;
+
   }
-  
-  
+
+  private void exportSparseMatrix(int step) {
+
+    LocalDateTime myDateObj = LocalDateTime.now();
+    DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("ddMMyyyyHHmmss");
+    String formattedDate = myDateObj.format(myFormatObj);
+    String fn = "C:/Users/thaia/OneDrive/Documentos/Doutorado DEES/Pesquisa/Matlab/" + step + ".dat";
+    // String fn = "./matriz" + formattedDate + ".dat";
+    String str = "";
+
+    try {
+      File file = new File(fn);
+      FileWriter fw = new FileWriter(file);
+      BufferedWriter out = new BufferedWriter(fw);
+      Integer is;
+      Double ds;
+      for (int j = 0; j < n; j++) {
+        for (int k = ap[j]; k < ap[j + 1]; k++) {
+          is = ai[k] + 1;
+          str = is.toString() + " ";
+          is = j + 1;
+          str = str + is.toString() + " ";
+          ds = ax[k];
+          str = str + ds.toString() + "\n";
+          out.write(str);
+        }
+      }
+      out.close();
+    } catch (IOException e) {
+      throw new UnsupportedOperationException("Exception trying to create file in SparseMatrix::exportSparseMatrix.");
+    }
+
+  }
+
+  public double getScaledConditionNumber() {
+    return scaledConditionNumber;
+  }
+
+  public void setScaledConditionNumber(double scaledConditionNumber) {
+    this.scaledConditionNumber = scaledConditionNumber;
+  }
+
 }
