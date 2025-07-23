@@ -28,23 +28,21 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Random;
 
-
 public class MeshEVRProcesses {
 
-  
   public static void main(String[] args) throws SQLException {
-    
+
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
     String url = "jdbc:sqlite:C:\\Users\\Hugo Mouro\\Desktop\\rves\\testAlgoritmo.db";
-    
+
     // caminho dos arquivos a serem executados
     String path = "C:\\Users\\Hugo Mouro\\Desktop\\rves\\f035_evr65x65_df25";
-    
+
     /**
      * ========================================================================================================
      * Tests setup - User
      * ========================================================================================================
-    */
+     */
 
     // MEF model setup
     String typeTest = GmeshFileGenerator.SIGMA_X;
@@ -52,29 +50,29 @@ public class MeshEVRProcesses {
     setup.setAgregateDegLabel("Aggregate");
     setup.setMatrixDegLabel("Matrix");
     setup.setItzDegLabel("ITZ");
-    
-    // Setup of the granulometric curve of the aggregates 
+
+    // Setup of the granulometric curve of the aggregates
     double distributionFactor = .2;
-    boolean itz = false;
-    Random rand = new Random(); 
-    
-    double[] particleFractions = {0.35};
+    boolean itz = true;
+    Random rand = new Random();
+
+    double[] particleFractions = { 0.35 };
     boolean evrSF = false;
     double evrSize = 65.0;
-    double[] evrSizeFactorList = {2.5};
-    double[] transitionZoneFactor = {0.1};
-    
-    int numberTestPerFraction = 16;
-    
-    //String class_cg = "NBRbI";
-    //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    
-    String[] classCgList = {"NBRbI"};
+    double[] evrSizeFactorList = { 2.5 };
+    double[] transitionZoneFactor = { 0.1 };
+
+    int numberTestPerFraction = 20;
+
+    // String class_cg = "NBRbI";
+    // ,"NBRbI","NBRcI", "NBRdI", "NBReI"
+
+    String[] classCgList = { "NBRbI" };
     int cont = 1;
-    
-    //Double particleFraction = 0.30;
-    //ArrayList<Double> sieves = getSieves(class_cg);
-    //ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);    
+
+    // Double particleFraction = 0.30;
+    // ArrayList<Double> sieves = getSieves(class_cg);
+    // ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);
     double particleMeshSize = 1.5;
     double matrizMeshSize = 1.5;
     /**
@@ -82,175 +80,174 @@ public class MeshEVRProcesses {
      * Tests processing
      * ========================================================================================================
      */
-    for (double evrSizeFactor: evrSizeFactorList) {
-      for (String class_cg :classCgList) {
-        for (Double particleFractionBase :particleFractions) {
-        
-          Double particleFraction = particleFractionBase + round(rand.nextDouble()*0.05, 4)*0;
+    for (double evrSizeFactor : evrSizeFactorList) {
+      for (String class_cg : classCgList) {
+        for (Double particleFractionBase : particleFractions) {
+
+          Double particleFraction = particleFractionBase + round(rand.nextDouble() * 0.05, 4) * 0;
           ArrayList<Double> sieves = getSieves(class_cg);
-          ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);
-        
+          ArrayList<Double> passingPercentage = getPassingPercentage(class_cg);
+
           for (int i = 0; i < numberTestPerFraction; i++) {
-            // EVR setup=====================================================================================================================================
+            // EVR
+            // setup=====================================================================================================================================
             double beta = passingPercentage.get(0) - passingPercentage.get(1);
-            int sizeFator = (int) Math.ceil(Math.sqrt(Math.PI*0.25/(particleFraction*beta)));
+            int sizeFator = (int) Math.ceil(Math.sqrt(Math.PI * 0.25 / (particleFraction * beta)));
             double maxAggregateSize = sieves.get(0);
             double specimenSize;
             RVE rve;
-            
+
             if (evrSF) {
-              specimenSize = round(maxAggregateSize*sizeFator, 4);
-              rve = new RVE(specimenSize, evrSizeFactor,itz, sieves, passingPercentage,
-              		particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
-			} else {
-			  specimenSize = round(evrSize*4, 4);
-			  rve = new RVE(specimenSize, itz, evrSize, sieves, passingPercentage,
-	            		particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
-			}
+              specimenSize = round(maxAggregateSize * sizeFator, 4);
+              rve = new RVE(specimenSize, evrSizeFactor, itz, sieves, passingPercentage, particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+            } else {
+              specimenSize = round(evrSize * 4, 4);
+              rve = new RVE(specimenSize, itz, evrSize, sieves, passingPercentage, particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+            }
             rve.setParticleMeshSize(particleMeshSize);
             rve.setMatrixMeshSize(matrizMeshSize);
-            
-            double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
-      
-            // Degeneration setup ===========================================================================================================================
 
-                   
-            // Persisting test information ==================================================================================================================
+            double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
+
+            // Degeneration setup
+            // ===========================================================================================================================
+
+            // Persisting test information
+            // ==================================================================================================================
             SQLiteManager.createEvrExperimentsDB(url);
-            SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(),rve.getMinAggregateSize());
+            SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(), rve.getMinAggregateSize());
             SQLiteManager.fillDistributionAggregatesTable(url, rve.getSampleParticleList(), "sample");
             SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList(), "evr");
             SQLiteManager.fillSpacingDistributionTable(url, rve.getSpCurve(), "sample");
-            SQLiteManager.fillSpacingDistributionTable(url,               rve.getSpEVR(), "evr");
+            SQLiteManager.fillSpacingDistributionTable(url, rve.getSpEVR(), "evr");
 
-            //Mesh Setup ====================================================================================================================================
-            for (Double tzf :transitionZoneFactor) {
-            	 
-            rve.updateTZF(tzf);
-            //rve.setItzMeshSize(rve.getMaxAggregateSizeEVR()*0.1*0.25);
-            String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
-            String file = path +  name;
-            //String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
-           
-            String path_geo = path + "_" + cont+ ".geo";
-            GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
-            generateGmeshFile.generateGmeshFile();
+            // Mesh Setup
+            // ====================================================================================================================================
+            for (Double tzf : transitionZoneFactor) {
+
+              rve.updateTZF(tzf);
+              // rve.setItzMeshSize(rve.getMaxAggregateSizeEVR()*0.1*0.25);
+              String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
+              String file = path + name;
+              // String path_geo = path + SQLiteManager.getLastValue(url,
+              // "evr_tests", "id") + ".geo";
+
+              String path_geo = path + "_" + cont + ".geo";
+              GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
+              generateGmeshFile.generateGmeshFile();
             }
             cont += 1;
-          }    
+          }
         }
       }
     }
     System.exit(0);
   };
-    
 
-  
   public static ArrayList<Double> getSieves(String gradingCurve) {
-    
+
     ArrayList<Double> sieves = new ArrayList<Double>();
-    //75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3, 
-    //4.75, 2.36, 1.18, 0.60, 0.30, 0.15
-    
+    // 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
+    // 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
+
     switch (gradingCurve) {
-    case "NBRaI":
-  	  sieves.add(12.5);        
+      case "NBRaI":
+        sieves.add(12.5);
         sieves.add(9.5);
         sieves.add(6.3);
         sieves.add(4.75);
-        sieves.add(2.36); 
+        sieves.add(2.36);
         break;
-    case "NBRbI":
-  	  sieves.add(25.0); 
-        sieves.add(19.0); 
-        sieves.add(12.5);        
+      case "NBRbI":
+        sieves.add(25.0);
+        sieves.add(19.0);
+        sieves.add(12.5);
         sieves.add(9.5);
         sieves.add(6.3);
         sieves.add(4.75);
         break;
-    case "NBRcI":
-  	  sieves.add(31.5); 
-        sieves.add(19.0); 
-        sieves.add(12.5);        
+      case "NBRcI":
+        sieves.add(31.5);
+        sieves.add(19.0);
+        sieves.add(12.5);
         sieves.add(9.5);
         break;
-    case "NBRdI":
-  	  sieves.add(50.0); 
-        sieves.add(37.5); 
-    	  sieves.add(31.5); 
+      case "NBRdI":
+        sieves.add(50.0);
+        sieves.add(37.5);
+        sieves.add(31.5);
         sieves.add(19.0);
         break;
-    case "NBReI":
-  	  sieves.add(75.0);
-    	  sieves.add(63.0);
-    	  sieves.add(50.0); 
-        sieves.add(37.5); 
-     	  sieves.add(31.5);  
-     	  break;
+      case "NBReI":
+        sieves.add(75.0);
+        sieves.add(63.0);
+        sieves.add(50.0);
+        sieves.add(37.5);
+        sieves.add(31.5);
+        break;
+    }
+    return sieves;
   }
-  return sieves;
-}
-  
-  public static ArrayList<Double> getPassingPercentage (String gradingCurve) {
-    
+
+  public static ArrayList<Double> getPassingPercentage(String gradingCurve) {
+
     ArrayList<Double> passingPercentage = new ArrayList<Double>();
-    
+
     switch (gradingCurve) {
-    case "NBRaI":
-  	  passingPercentage.add(1.00);
+      case "NBRaI":
+        passingPercentage.add(1.00);
         passingPercentage.add(0.98);
-        passingPercentage.add(0.60);  
-        passingPercentage.add(0.20);  
-        passingPercentage.add(0.05); 
+        passingPercentage.add(0.60);
+        passingPercentage.add(0.20);
+        passingPercentage.add(0.05);
         break;
-    case "NBRbI":
-  	  passingPercentage.add(1.00);
+      case "NBRbI":
+        passingPercentage.add(1.00);
         passingPercentage.add(0.98);
-        passingPercentage.add(0.60);  
-        passingPercentage.add(0.20);  
-        passingPercentage.add(0.08); 
+        passingPercentage.add(0.60);
+        passingPercentage.add(0.20);
+        passingPercentage.add(0.08);
         passingPercentage.add(0.05);
         break;
-    case "NBRcI":
-  	  passingPercentage.add(1.00);
+      case "NBRcI":
+        passingPercentage.add(1.00);
         passingPercentage.add(0.95);
-        passingPercentage.add(0.35);    
-        passingPercentage.add(0.08); 
+        passingPercentage.add(0.35);
+        passingPercentage.add(0.08);
         passingPercentage.add(0.05);
         break;
-    case "NBRdI":
-  	  	passingPercentage.add(1.00);
+      case "NBRdI":
+        passingPercentage.add(1.00);
         passingPercentage.add(0.95);
-        passingPercentage.add(0.25);    
-        passingPercentage.add(0.13); 
+        passingPercentage.add(0.25);
+        passingPercentage.add(0.13);
         passingPercentage.add(0.05);
         break;
-    case "NBReI":
-  	  passingPercentage.add(1.00);
+      case "NBReI":
+        passingPercentage.add(1.00);
         passingPercentage.add(0.95);
-        passingPercentage.add(0.25);    
-        passingPercentage.add(0.10); 
+        passingPercentage.add(0.25);
+        passingPercentage.add(0.10);
         passingPercentage.add(0.05);
         break;
+    }
+    return passingPercentage;
   }
-  return passingPercentage;
-}
 
   /**
    * Function to round values of a double or float.
    * 
    * @param value The value to be rounded.
    * @param place The number of decimals.
-   *
    * @return rounded value
    */
   private static double round(double value, int places) {
-    
-    if (places < 0) throw new IllegalArgumentException();
+
+    if (places < 0)
+      throw new IllegalArgumentException();
     BigDecimal bd = new BigDecimal(Double.toString(value));
     bd = bd.setScale(places, RoundingMode.HALF_UP);
     return bd.doubleValue();
   }
-
 
 }

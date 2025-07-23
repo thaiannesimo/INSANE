@@ -120,7 +120,10 @@ public class GmeshFileGenerator {
 			this.fileWriter.append("Mesh.MeshSizeExtendFromBoundary =" + 0 + "; \n");
 			this.fileWriter.append("Mesh.MeshSizeFromPoints =" + 0 + ";\n");
 			this.fileWriter.append("Mesh.MeshSizeFromCurvature =" + 0 + "; \n");
-			this.fileWriter.append("Mesh.Algorithm =" + 5 + ";");
+			this.fileWriter.append("Mesh.Algorithm =" + 5 + "; \n");
+      this.fileWriter.append("Mesh 2; \n");
+      this.fileWriter.append("Coherence Mesh; \n");
+      this.fileWriter.append("Save \"" + this.path.substring(0, this.path.length() - 4) + ".msh\"");
 
 			// Closing the file writer
 			this.fileWriter.flush();
