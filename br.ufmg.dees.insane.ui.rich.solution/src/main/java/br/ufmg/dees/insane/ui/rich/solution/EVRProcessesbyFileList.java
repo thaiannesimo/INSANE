@@ -57,11 +57,12 @@ public class EVRProcessesbyFileList {
 			if (args.length>0) {
 				path = args[0];
 			} else {
-				path = "D:\\UFMG\\Doc\\experiments\\ITZ\\test\\";
+				path = "D:\\UFMG\\Doc\\experiments\\mef\\Brazilian_discs_with_two_horizontally_notches\\";
 			}
 			
 			String DB_URL = "jdbc:sqlite:" + path +"processing_log.db";
 			ArrayList<String> filesXml = listFilesWithExtension(path, ".xml");
+			
 			
 		try (Connection conn = DriverManager.getConnection(DB_URL)) {
 			createTableIfNotExists(conn);
