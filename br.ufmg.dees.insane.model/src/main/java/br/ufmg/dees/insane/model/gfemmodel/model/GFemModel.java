@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
@@ -33,16 +36,15 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 /**
  * Class representing a GFEM model.
- * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Samuel Silva Penna
  * @since March 2011
+ * @version March 2021
  */
 public class GFemModel extends FemModel {
 
@@ -62,6 +64,8 @@ public class GFemModel extends FemModel {
 
   /** This FemModel's restraints list. */
   private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
+  
+  private DataManagerElementNeighborhood manager;
 
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
@@ -147,12 +151,16 @@ public class GFemModel extends FemModel {
   @Override
   public void init() {
     this.initKeys();
-
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
       Element elem = j.next();
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
+    }
+    
+    if (!this.getDiscontinuityType().equals("SurfaceDiscontinuityByGfem")) {
+      manager = new DataManagerElementNeighborhood(this);
+      manager.init();
     }
   }
 
@@ -404,7 +412,7 @@ public class GFemModel extends FemModel {
       Element elm = elements.next();
       if (!elm.isSplit()) {
         if (elm.checksStrainLocalization()) {
-          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
+          this.discontinuities.add(new DiscontinuityByGfem());
           if (onlyOneCrack) {
             break;
           }

@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -152,6 +153,31 @@ public class IPoint3d implements Serializable, Cloneable {
     this.y = p1.y;
     this.z = p1.z;
   }
+  
+  /**
+   * Constructs and initializes a IPoint3d from the specified IVector.
+   * 
+   * @param vector
+   *          the IVector containing the initialization x y z data
+   */
+  public IPoint3d(IVector vector) {
+    this.x = vector.getElement(0);
+    this.y = vector.getElement(1);
+    this.z = vector.getElement(2);
+  }
+  
+  /**
+   * Constructs and initializes a IPoint3d from an ArrayList of Doubles
+   * 
+   * @param pointCoords
+   *          the ArrayList containing the initialization x y z data
+   */
+  
+  public IPoint3d(ArrayList<Double> pointCoords) {
+    this.x = pointCoords.get(0);
+    this.y = pointCoords.get(1);
+    this.z = pointCoords.get(2);
+  }
 
   /**
    * Returns the coord x of this point.
@@ -247,14 +273,14 @@ public class IPoint3d implements Serializable, Cloneable {
     return (this.getX() == p.getX() && this.getY() == p.getY() && this.getZ() == p.getZ());
   }
 
-  @Override
-  public int hashCode() {
-    int hash = 7;
-    hash = 31 * hash + (int) this.getX();
-    hash = 31 * hash + (int) this.getY();
-    hash = 31 * hash + (int) this.getZ();
-    return hash;
-  }
+//  @Override
+//  public int hashCode() {
+//    int hash = 7;
+//    hash = 31 * hash + (int) this.getX();
+//    hash = 31 * hash + (int) this.getY();
+//    hash = 31 * hash + (int) this.getZ();
+//    return hash;
+//  }
 
   @Override
   public Object clone() {

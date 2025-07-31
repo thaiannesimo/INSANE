@@ -224,7 +224,6 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               String label = "";
               String solid = this.SolidFileName;
               String surface = this.SurfaceDiscontinuityFileName;
-              int[] crackTipVertices = null;
               int numIntPoints = 100;
               int numAddBranchEnrLayers = 0;
               double displacedMeshScaleFactor = 1.0;
@@ -243,6 +242,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               double[] polynomialEnrichmentRegionVertex1 = null;
               double[] polynomialEnrichmentRegionVertex2 = null;
               boolean applyAveragedAdvanceVector = false;
+              boolean isSGFEM = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -254,19 +254,6 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 numIntPoints = Integer.parseInt(stk.nextToken());
               } // end of Read "<NumberOfIntegrationPoints ...>"
-              
-              // Read "<CrackTipVertices ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "CrackTipVertices"));
-              if (!(xmlElement == null)) {
-                String ctv = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(ctv, " ");
-                crackTipVertices = new int[stk.countTokens()];
-                int i = 0;
-                while (stk.hasMoreTokens()) {
-                  crackTipVertices[i] = Integer.parseInt(stk.nextToken());
-                  i++;
-                } 
-              } // end of Read "<CrackTipVertices ...>"
               
               // Read "<NumberOfAdditionalBranchEnrichedLayers ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfAdditionalBranchEnrichedLayers"));
@@ -433,23 +420,22 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 applyAveragedAdvanceVector = Boolean.parseBoolean(stk.nextToken());
               } // end of Read "<ApplyAveragedAdvanceVector ...>"
+              
+              // Read "<IsSGFEM ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "IsSGFEM"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                isSGFEM = Boolean.parseBoolean(stk.nextToken());
+              } // end of Read "<IsSGFEM ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
-                SurfaceDiscontinuityByGfem sd = null;
-                if (crackTipVertices == null) {
-                  sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
-                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
-                      polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, globalCrackFrontNormalVector, 
-                      isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector,
-                      polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2, applyAveragedAdvanceVector);
-                } else {
-                  sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
-                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
-                      displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, 
-                      globalCrackFrontNormalVector, isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor,
-                      crackMustCompletelySplitTheSolid, fixedCrackDirectionVector, polynomialEnrichmentRegionVertex1, 
-                      polynomialEnrichmentRegionVertex2, applyAveragedAdvanceVector);
-                }
+                SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
+                    discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
+                    polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, globalCrackFrontNormalVector, 
+                    isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector,
+                    polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2, applyAveragedAdvanceVector, isSGFEM);
+
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 ((GFemModel) super.getModel()).setDiscontinuityType(DiscontinuityType);
                 ListIterator<Element> elms = ((GFemModel) super.getModel()).getElementsList().listIterator();

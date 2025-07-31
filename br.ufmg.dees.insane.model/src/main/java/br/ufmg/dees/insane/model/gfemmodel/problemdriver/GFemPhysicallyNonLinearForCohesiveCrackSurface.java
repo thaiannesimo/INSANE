@@ -202,7 +202,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
               Boolean obj = false;
               ((GFemElement) e).setElementValues(key, obj);
             }
-          }
+          } 
           ///////////////////////////////////////////////////////////////////////////////////////////////////
           
           IMatrix rotation = new IMatrix(3, 3);
@@ -437,7 +437,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
             //System.out.println(globalDisplacementJump.toString());
           } 
           sD.addDisplacementJumpList(globalDisplacementJump);
-          sD.addIntegrationPointsList(representation.getCartesianCoords());
+          sD.addIntegrationPointsList(representation.getCartesianCoords()); 
           ////////////////////////////////////////////////////////////
           
           IMatrix rotation = new IMatrix(3, 3);
@@ -451,10 +451,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
             tGlobal = this.getGlobalCohesiveForcesVector2(globalDisplacementJump, rotation, degeneration);
           } else {
             tGlobal = this.getGlobalCohesiveForcesVector(globalDisplacementJump, triangleNormalVector, degeneration);
-          } 
-          /*IVector tGlobal = new IVector(3);
-          tGlobal.zero();
-          tGlobal.setElement(0, 1.0); */  
+          }   
           
           IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
           //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
@@ -526,7 +523,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
     }
     
     ///////////////////////////////////////////////////////////////////////////////////////////////
-    if (!keys.isEmpty()) {
+    /*if (!keys.isEmpty()) {
       StringBuilder sb = sD.getFilePathFromPersistence();
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
@@ -538,7 +535,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       double scale = sD.getDisplacedMeshScaleFactor();
       sD.writeDisplacementJumpVectorToVtkFile(completeFilename.toString(), scale);
       this.nIteration++;
-    } 
+    } */
     ///////////////////////////////////////////////////////////////////////////////////////////////
     
     /*double elemCrackArea = internalForce.sum();

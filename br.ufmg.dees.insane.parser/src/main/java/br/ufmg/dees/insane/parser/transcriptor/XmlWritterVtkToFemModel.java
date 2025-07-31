@@ -182,7 +182,6 @@ public class XmlWritterVtkToFemModel {
       text.println("    <SurfaceDiscontinuityList>");
       text.println("      <SurfaceDiscontinuity class='" + surfaceDiscontinuity.getDiscontinuityClass() + "' label='surface discontinuity'>");
       text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
-      text.println("        <CrackTipVertices>" + "</CrackTipVertices>");
       text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + Integer.valueOf(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
       text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + Boolean.valueOf(true) + "</DiscardBranchEnrichedElementsOnDCMComputations>");
       text.println("        <TreatBlendingElements>" + Boolean.valueOf(false) + "</TreatBlendingElements>");
@@ -200,6 +199,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <CrackMustCompletelySplitTheSolid>" + Boolean.valueOf(false) + "</CrackMustCompletelySplitTheSolid>");
       text.println("        <FixedCrackDirectionVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</FixedCrackDirectionVector>");
       text.println("        <ApplyAveragedAdvanceVector>" + Boolean.valueOf(false) + "</ApplyAveragedAdvanceVector>");
+      text.println("        <IsSGFEM>" + Boolean.valueOf(false) + "</IsSGFEM>");
       text.println("      </SurfaceDiscontinuity>");
       text.println("    </SurfaceDiscontinuityList>");
     }

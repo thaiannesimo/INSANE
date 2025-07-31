@@ -46,6 +46,8 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
     // TODO Auto-generated method stub
     return null;
   }
+  
+  public abstract IMatrix mountC(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv);
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -101,6 +103,16 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
   public int getNumberOfPreviousVariables() {
     // TODO Auto-generated method stub
     return 0;
+  }
+  
+  public static CrackingConstModel createInstance(String constModel) {
+    CrackingConstModel cm = null;
+    if (CohesiveCrackConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new CohesiveCrackConstModel();
+    } else if (ContinuumDamageToCohesiveCrackLawConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new ContinuumDamageToCohesiveCrackLawConstModel();
+    }
+    return cm;
   }
 
 }

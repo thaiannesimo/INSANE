@@ -101,6 +101,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /** The incidence of this Element. */
   private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
+  
+  /**
+   * The cloud of this Element. The cloud represents the elements in the
+   * Neighborhood connected by the edges composed of incidence orientation
+   */
+  protected ArrayList<Element> cloud;  
 
   /** The AnalysisModel of this Element. */
   private AnalysisModel analysisModel;
@@ -1373,6 +1379,42 @@ public abstract class Element implements Serializable, Comparable<Element> {
     stepRst.setSize(3);
     return (new IPoint3d(stepRst.getElement(0), stepRst.getElement(1), stepRst.getElement(2)));
   }
+  
+  /**
+   * METHOD IMPLEMENTED IN HUMBERTOS'S BRANCH - JUST COPIED HERE
+   * 
+   * Returns the natural coordinates of a given point.
+   * 
+   * <p>
+   * *NOTE 1*: This method is equal to {@link #getNaturalCoords(IPoint3d)}, but
+   * returns a INaturalCoords object, instead of a IPoint3d, which makes more
+   * sense. Like {@link #getNaturalCoords(IPoint3d)}, it assumes that 'point'
+   * belongs to the element.
+   * 
+   * <p>
+   * *NOTE 2*: As {@link #getNaturalCoords(IPoint3d)} works properly just for
+   * quadrilateral/tetrahedral elements, which have regular quadratures, this
+   * method will fail for triangular-like elements. So, it might be override by
+   * these element types.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The XYZ coordinates of the point.
+   * @return naturalCoords The natural coordinates of the point.
+   */
+
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /*
+     * This is a workaround to transform the IPoint3d object to a INaturalCoords
+     * object.
+     */
+    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
+    INaturalCoords naturalCoords = new INaturalCoords();
+    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
+    return naturalCoords;
+  }
 
   /**
    * convergence.
@@ -2027,6 +2069,24 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+  
+  public ArrayList<Element> getCloud() {
+    return cloud;
+  }
+
+  public void setCloud(ArrayList<Element> cloud) {
+    this.cloud = cloud;
+  }
+  
+  /**
+   * Return the list of element's corner vertices.
+   * 
+   * @return the corner vertices list
+   */
+  
+  public ArrayList<ElementNode> getCornerVertices() {
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
 }

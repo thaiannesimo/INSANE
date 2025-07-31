@@ -155,4 +155,36 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
     this.k0 = k0;
   }
 
+  @Override
+  public double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr) {
+    // Energy dissipated for damage law curve from k0 to the critical equivalent
+    // strain
+    double damageLawEnergy = -this.k0 * epsCr * epsCr / (2 * (this.kf - this.k0)) + (this.kf * this.k0 * epsCr) / (this.kf - this.k0) + this.k0 * this.k0 * this.k0 / (2 * (this.kf - this.k0))
+        - (this.kf * this.k0 * this.k0) / (this.kf - this.k0);
+    damageLawEnergy = damageLawEnergy * e0 * length;
+
+    // Energy dissipated at the elastic phase
+    double elasticEnergy = ft * this.k0 * length / 2;
+
+    // Energy related to the transformation of material to a linear elastic
+    // isotropic constitutive model
+
+    double secantEnergy = (1 - dcr) * e0 * length * epsCr * epsCr / 2;
+
+    double totalEnergy = elasticEnergy + damageLawEnergy - secantEnergy;
+
+    return totalEnergy;
+  }
+
+  @Override
+  public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
+    double function = criticalDamage - (kf / (kf - k0)) * (1.0 - (k0 / value));
+    return function;
+  }
+  
+  public double getTotalDamageLawDissipatedEnergy(double ft, double length) {
+    double totalEnergy = ft * this.kf * length/ 2;
+    return totalEnergy;
+  }
+
 }

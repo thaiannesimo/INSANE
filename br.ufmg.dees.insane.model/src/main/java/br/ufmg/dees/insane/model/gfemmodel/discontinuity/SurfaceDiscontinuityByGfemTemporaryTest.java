@@ -854,9 +854,8 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     Segment_3 segment = new Segment_3(a, b);
     
     DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
-    Point_3 intersectionPoint = geoHand.getLineAndPlaneIntersectionPoint(segment, vecTriangles);
-    
-    System.out.println("Intersection point coords: " + intersectionPoint.x() + ", " + intersectionPoint.y() + ", " + intersectionPoint.z());
+    Point_3 intersectionPoint = geoHand.getLineAndPlaneIntersectionPoint(segment, vecTriangles, a);
+    System.out.println("Intersection point coords: " + intersectionPoint.x() + ", " + intersectionPoint.y() + ", " + intersectionPoint.z()); 
   }
   
   private static void testPointIsInsideCuboid() {

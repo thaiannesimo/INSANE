@@ -110,7 +110,7 @@ public class StableEnrichmentType extends EnrichmentType {
       double[] integPoint, ElementNode currentNode, Element localElement) {
 
     ArrayList<ArrayList<Double>> originalXDerived = this.enrich
-        .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+        .getXDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, integPoint, currentNode, localElement);
 
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
@@ -189,7 +189,7 @@ public class StableEnrichmentType extends EnrichmentType {
       double[] integPoint, ElementNode currentNode, Element localElement) {
 
     ArrayList<ArrayList<Double>> originalYDerived = this.enrich
-        .getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+        .getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, integPoint, currentNode, localElement);
 
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
@@ -269,7 +269,7 @@ public class StableEnrichmentType extends EnrichmentType {
       double[] integPoint, ElementNode currentNode, Element localElement) {
 
     ArrayList<ArrayList<Double>> originalZDerived = this.enrich
-        .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
+        .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, integPoint, currentNode, localElement);
 
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);

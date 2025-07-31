@@ -758,15 +758,21 @@ public class CrackGrowthByGfem {
     parZ.add(0);
     this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 
-    this.buildCrack(element);
+    try {
+      this.buildCrack(element);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
   }
 
   /**
    * Build a crack through the representation of a "not necessarily linear" Discontinuity by the nodal enrichment with
    * discontinuous function.
    * @param element An any element that is crossed by this discontinuity (Identified by nucleation phenomenon).
+   * @throws Exception 
    */
-  private void buildCrack(Element element) {
+  private void buildCrack(Element element) throws Exception {
     ArrayList<ElementLine> elementEdges = element.getShape().getLines(element.getIncidence());
     Element currentElement;
     ArrayList<ElementLine> currentElementEdges;
@@ -1040,8 +1046,9 @@ public class CrackGrowthByGfem {
 
   /**
    * Updates the representation of this discontinuity due to the propagation.
+   * @throws Exception 
    */
-  public void update() {
+  public void update() throws Exception {
     ArrayList<ElementLine> firstElementEdges;
     ArrayList<ElementLine> lastElementEdges;
     ArrayList<ElementLine> currentElementEdges;

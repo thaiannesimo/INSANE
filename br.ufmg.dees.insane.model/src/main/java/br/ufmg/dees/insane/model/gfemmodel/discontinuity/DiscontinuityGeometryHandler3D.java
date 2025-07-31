@@ -3914,9 +3914,10 @@ public class DiscontinuityGeometryHandler3D {
     return result;
   }
   
-  public Point_3 getLineAndPlaneIntersectionPoint(Segment_3 segment, Vector<Triangle_3> triangles) {
+  public Point_3 getLineAndPlaneIntersectionPoint(Segment_3 segment, Vector<Triangle_3> triangles, Point_3 refPoint) {
     AABB_tree_Triangle_3_soup lineAndPlaneAaBbTree = new AABB_tree_Triangle_3_soup(triangles.iterator());
     Point_3 intersectionPoint = null;
+    List<Point_3> intersectionPointList = new ArrayList<Point_3>();
     if (lineAndPlaneAaBbTree.do_intersect(segment)) {
       Vector<Object_and_Integer> intersectionsOfCutCurrentSegmentWithObjectTriangles = new Vector<Object_and_Integer>();
       lineAndPlaneAaBbTree.all_intersections(segment, intersectionsOfCutCurrentSegmentWithObjectTriangles);
@@ -3927,9 +3928,17 @@ public class DiscontinuityGeometryHandler3D {
         Object currentIntersection = currentIntersectionObjectAndPrimitiveId.getFirst();
 
         if (currentIntersection.is_Point_3()) {
-          intersectionPoint = currentIntersection.get_Point_3();
+          Point_3 currentIntersectionPoint = currentIntersection.get_Point_3();
+          intersectionPointList.add(currentIntersectionPoint);
         }
       }  
+    }
+    if (intersectionPointList.size() == 1) {
+      intersectionPoint = intersectionPointList.get(0);
+    } else {
+      double tolerance = 1.0e-6;
+      this.removingDuplicatedPoints(intersectionPointList, tolerance);
+      intersectionPoint = this.getPointNearestFromProvidedPoint(refPoint, intersectionPointList);
     }
     return intersectionPoint;
   }

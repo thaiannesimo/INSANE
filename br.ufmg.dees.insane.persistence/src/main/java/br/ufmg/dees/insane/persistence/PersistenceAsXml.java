@@ -8327,7 +8327,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } // end of Read "<SecondPoint ...>"
 
               if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
-                ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+                ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem());
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
                 ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
               } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
