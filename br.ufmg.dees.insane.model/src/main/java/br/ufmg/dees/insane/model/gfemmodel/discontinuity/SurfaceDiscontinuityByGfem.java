@@ -4574,6 +4574,11 @@ public class SurfaceDiscontinuityByGfem {
           System.out.println("Current crack length = " + this.currentCrackLength);
           System.out.println("Total crack length = " + this.totalCrackLength);
           
+          if (this.computeCrackDirectionUsingSiFs == true) {
+            // Computation of SIFs
+            computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+          }
+          
           this.setThereWasCrackPropagation(true); 
           countLoopPropagation++;
           int outsideVerticesCounter = 0;
@@ -4583,13 +4588,11 @@ public class SurfaceDiscontinuityByGfem {
           currentCrackTipPointsOutside.clear();
           List<Vertex> currentTipVertices = this.getSurfaceTip();
           ListIterator<Vertex> currentTipVerticesIt = currentTipVertices.listIterator();
-          int nOfNegativeSIFs = 0;
+          
           while (currentTipVerticesIt.hasNext()) {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
             if (this.computeCrackDirectionUsingSiFs == true) {
-              // Computation of SIFs
-              computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
               double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
               double phi = 0;
               double psi = 0;
@@ -4599,10 +4602,11 @@ public class SurfaceDiscontinuityByGfem {
               //System.out.println("SIFs : " + sIF0 + "  " + sIF1 + "  " + sIF2);
               if (Double.isNaN(sIF0) || Double.isNaN(sIF1) || Double.isNaN(sIF2)) {
                 System.out.println("SIF is NaN!!!" );
+                System.out.println("The crack direction will be calculated WITHOUT SIFs");
                 this.computeCrackDirectionUsingSiFs = false;
               } else if (sIF0 < 0) {
                 System.out.println("SIF for Mode I is negative! " + "SIF = " + sIF0);
-                nOfNegativeSIFs++;
+                System.out.println("The crack direction will be calculated WITHOUT SIFs");
                 this.computeCrackDirectionUsingSiFs = false;
               } else {
                 phi = this.getCrackDeflectionAnglePhi(sIF0, sIF1, sIF2);
@@ -4612,17 +4616,11 @@ public class SurfaceDiscontinuityByGfem {
                 currentTipVertex.setCrackDeflectionAnglePsi(psi);
                 initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
                 numberOfInitialBeta++;
-              }
-              if (nOfNegativeSIFs == currentTipVertices.size()) {
-                System.out.println("Number of negative SIF Mode I = " + nOfNegativeSIFs);
-                System.out.println("Number of crack tip vertices = " + currentTipVertices.size());
-                System.out.println("SIF for Mode I is negative for all crack tip points!");
-                System.out.println("The crack direction will be computed WITHOUT SIFs");
-                this.computeCrackDirectionUsingSiFs = false;
-              }
-              if (Double.isNaN(phi) || Double.isNaN(psi)) {
-                System.out.println("The crack direction will be calculated WITHOUT SIFs");
-                this.computeCrackDirectionUsingSiFs = false;
+                if (Double.isNaN(phi) || Double.isNaN(psi)) {
+                  System.out.println("phi = " + phi + "; " + "psi = " + psi);
+                  System.out.println("The crack direction will be calculated WITHOUT SIFs");
+                  this.computeCrackDirectionUsingSiFs = false;
+                }
               }
             }
 
@@ -6630,6 +6628,7 @@ public class SurfaceDiscontinuityByGfem {
         } 
       }
     }
+    List<Vertex> listOfVerticesWithNegativeSIF = new ArrayList<Vertex>();
     vertices = this.getSurfaceTip().listIterator();
     while (vertices.hasNext()) {
       Vertex vertex = vertices.next();
@@ -6768,12 +6767,54 @@ public class SurfaceDiscontinuityByGfem {
         sIFs[2] = k3;
         sIFsAtVertices.put(vertex, sIFs);
         vertex.clearDcmPoints();
+        if (sIFs[0] < 0) {
+          listOfVerticesWithNegativeSIF.add(vertex);
+        }
       } else {
         double[] sIFs = new double[3];
         sIFs[0] = 0;
         sIFs[1] = 0;
         sIFs[2] = 0;
         sIFsAtVertices.put(vertex, sIFs);
+      }
+    }
+    
+    // if a vertex has a negative SIF0, computes the averaged SIF0 and applies to it
+    double totalSIF0 = 0;
+    double totalSIF1 = 0;
+    double totalSIF2 = 0;
+    double averagedSIF0 = 0;
+    double averagedSIF1 = 0;
+    double averagedSIF2 = 0;
+    int nOfVertices = 0;
+    if (!listOfVerticesWithNegativeSIF.isEmpty()) {
+      vertices = this.getSurfaceTip().listIterator();
+      while (vertices.hasNext()) {
+        Vertex currentTipVertex = vertices.next();
+        if ((currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) || (currentTipVertex.isOnBoundary() && this.nStep == 0)) {
+          if (!listOfVerticesWithNegativeSIF.contains(currentTipVertex)) {
+            double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
+            double sIF0 = sIFsAtVertex[0];
+            double sIF1 = sIFsAtVertex[1];
+            double sIF2 = sIFsAtVertex[2];
+            totalSIF0 += sIF0;
+            totalSIF1 += sIF1;
+            totalSIF2 += sIF2;
+            nOfVertices++;
+          }
+        }
+      }
+      averagedSIF0 = totalSIF0 / nOfVertices;
+      averagedSIF1 = totalSIF1 / nOfVertices;
+      averagedSIF2 = totalSIF2 / nOfVertices;
+      ListIterator<Vertex> verticesWithNegativeSIF = listOfVerticesWithNegativeSIF.listIterator();
+      while (verticesWithNegativeSIF.hasNext()) {
+        Vertex verticeWithNegativeSIF = verticesWithNegativeSIF.next();
+        double[] sIFs = new double[3];
+        sIFs[0] = averagedSIF0;
+        sIFs[1] = averagedSIF1;
+        sIFs[2] = averagedSIF2;
+        sIFsAtVertices.put(verticeWithNegativeSIF, sIFs);
       }
     }
     
@@ -6807,6 +6848,19 @@ public class SurfaceDiscontinuityByGfem {
           neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
         }
         sIFsAtVertices.put(vtx, sIFsAtVertices.get(neighbor));
+      }
+    }
+    // Certifies that all crack tip vertices has a positive SIF0 
+    vertices = this.getSurfaceTip().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vtx = vertices.next();
+      double[] sIFs = sIFsAtVertices.get(vtx);
+      if (sIFs[0] <= 0) {
+        double[] sIFsAvgd = new double[3];
+        sIFsAvgd[0] = averagedSIF0;
+        sIFsAvgd[1] = averagedSIF1;
+        sIFsAvgd[2] = averagedSIF2;
+        sIFsAtVertices.put(vtx, sIFsAvgd);
       }
     }
   }
