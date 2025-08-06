@@ -158,6 +158,11 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled extends Phase
       IVector newP = new IVector(this.assembler.getSizeOfXu());
       newP.add2(currentP, 0);
       this.setProportionalLoad(newP);
+      
+      IVector currentConstantLoad = this.getConstantLoad();
+      IVector newConstantLoad = new IVector(this.assembler.getSizeOfXu());
+      newConstantLoad.add2(currentConstantLoad, 0);
+      this.setConstantLoad(newConstantLoad);
     
       x = this.assembler.getXu();
       initialX = x;

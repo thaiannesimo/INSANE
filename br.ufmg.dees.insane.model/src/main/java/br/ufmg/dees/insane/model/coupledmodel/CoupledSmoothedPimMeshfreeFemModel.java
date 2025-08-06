@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamage
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -33,6 +34,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemModification;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemRefinement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -662,6 +664,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     Iterator<Element> elemListIterator = elemList.iterator();
     while (elemListIterator.hasNext()) {
       Element element = (Element) elemListIterator.next();
+    
+      this.reduceIntegrationOrderToOne(element);
+    
       IMatrix coord = element.getCartesianNodalCoordsMatrix();
       double area = 0.5 * ((coord.getElement(1, 0) - coord.getElement(0, 0)) * (coord.getElement(2, 1) - coord.getElement(0, 1)) 
                          - (coord.getElement(2, 0) - coord.getElement(0, 0)) * (coord.getElement(1, 1) - coord.getElement(0, 1)));
@@ -692,6 +697,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
         if (isInsideRegion && elem.getShape() instanceof T3) {
           newElementList.add(elem);
+      
+          this.reduceIntegrationOrderToOne(elem);
+      
           Iterator<ElementNode> insideNodesIterator = elem.getVertices().iterator();
           while (insideNodesIterator.hasNext()) {
             ElementNode elementNode = (ElementNode) insideNodesIterator.next();
@@ -719,20 +727,15 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     Iterator<Element> elemListIterator = elemList.iterator();
     while (elemListIterator.hasNext()) {
       Element element = (Element) elemListIterator.next();
+
+      this.reduceIntegrationOrderToOne(element);
+      
       IMatrix coord = element.getCartesianNodalCoordsMatrix();
       double area = 0.5 * ((coord.getElement(1, 0) - coord.getElement(0, 0)) * (coord.getElement(2, 1) - coord.getElement(0, 1)) 
                          - (coord.getElement(2, 0) - coord.getElement(0, 0)) * (coord.getElement(1, 1) - coord.getElement(0, 1)));
       double radius = Math.sqrt(area) * this.scale;
 
       IPoint3d centerPoint = element.getDegenerations().get(0).getRepresentation().getCartesianCoords();
-//      List<IPoint3d> region = new ArrayList<IPoint3d>();
-//      double angle = 0;
-//      for (int i = 0; i < 18; i++) {
-//        double x = centerPoint.getX() + radius * Math.cos(angle);
-//        double y = centerPoint.getY() + radius * Math.sin(angle);
-//        region.add(new IPoint3d(x, y));
-//        angle = angle + (20 * Math.PI / 180);
-//      }
       
       Iterator<Element> eListIterator = this.getElementsList().iterator();
       while (eListIterator.hasNext()) {
@@ -740,14 +743,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         Element elem = (Element) eListIterator.next();
         IPoint3d ipCoord = elem.getDegenerations().get(0).getRepresentation().getCartesianCoords();
         
-//        isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(ipCoord, region);
         isInsideRegion = centerPoint.distance(ipCoord) <= radius;
         if (isInsideRegion && elem.getShape() instanceof T3) {
-          newElementList.add(elem);
+
+          this.reduceIntegrationOrderToOne(elem);
           
-//          System.out.println("======================================================================");
-//          System.out.println("Elemento: " + elem.getLabel());
-//          System.out.println("======================================================================");
+          newElementList.add(elem);
           
           Iterator<ElementNode> insideNodesIterator = elem.getVertices().iterator();
           while (insideNodesIterator.hasNext()) {
@@ -1353,23 +1354,59 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         IPoint3d naturalCoords = element.getNaturalCoords(node.getPoint());
         IVector shapeFunctions = element.getShape().getShapeFunction(naturalCoords.getCoords(), null);
         
-        // vectors with the nodal values
-        IVector svxVector = new IVector(element.getIncidence().size());
-        IVector svyVector = new IVector(element.getIncidence().size());
-  
         // fill the vectors with the nodal values
+
+        //---------------------------------------------------------------------------------------------------
         DoublePointValues doublePointValue = new DoublePointValues();
-        int i = 0;
-        for (ElementNode elemNode : element.getIncidence()) {
-          DoublePointValues dpv = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
-          svxVector.setElement(i, dpv.getDoublePointValue(0));
-          svyVector.setElement(i, dpv.getDoublePointValue(1));
-          i++;
+        
+        ArrayList<IVector> svVector = new ArrayList<IVector>();
+        int incidenceSize = element.getIncidence().size();
+        int auxSvVectorSize = ((DoublePointValues) node.getNodeValues().get(Node.STATE_VARIABLE)).getSize();
+        for (int i = 0; i < auxSvVectorSize; i++) {
+          IVector aux = new IVector(incidenceSize);
+          svVector.add(aux);
+        }
+        
+        // fill the vectors with the nodal values
+        for (int i = 0; i < svVector.size(); i++) {
+          int auxElemNodePos = 0;
+          for (ElementNode elemNode : element.getIncidence()) {
+            DoublePointValues dpv = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
+          svVector.get(i).setElement(auxElemNodePos, dpv.getDoublePointValue(i));
+          auxElemNodePos ++;
+          }
         }
         
         // interpolate the values to the specified point
-        doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
-        doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
+        int pos = 0;
+        for (Iterator<IVector> iterator = svVector.iterator(); iterator.hasNext();) {
+      IVector vector = (IVector) iterator.next();
+      doublePointValue.addDoublePointValue(pos, shapeFunctions.dot(vector));
+      pos ++;
+    }
+        
+        
+        //---------------------------------------------------------------------------------------------------
+//        // vectors with the nodal values
+//        IVector svxVector = new IVector(element.getIncidence().size());
+//        IVector svyVector = new IVector(element.getIncidence().size());
+//  
+//        // fill the vectors with the nodal values
+//        DoublePointValues doublePointValue = new DoublePointValues();
+//        int i = 0;
+//        for (ElementNode elemNode : element.getIncidence()) {
+//          DoublePointValues dpv = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
+//          svxVector.setElement(i, dpv.getDoublePointValue(0));
+//          svyVector.setElement(i, dpv.getDoublePointValue(1));
+//          i++;
+//        }
+//        
+//        // interpolate the values to the specified point
+//        doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
+//        doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
+        //---------------------------------------------------------------------------------------------------
+
+        
         
         // save the state variable on the node
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
@@ -1955,23 +1992,32 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         IVector shapeFunctions = element.getShape().getShapeFunction(naturalCoords.getCoords(), null);
         
         // vectors with the nodal values
-        IVector svxVector = new IVector(element.getIncidence().size());
-        IVector svyVector = new IVector(element.getIncidence().size());
+        ArrayList<IVector> svVector = new ArrayList<IVector>();
+        int incidenceSize = element.getIncidence().size();
+        int auxSvVectorSize = ((DoublePointValues) node.getNodeValues().get(Node.STATE_VARIABLE)).getSize();
+        for (int i = 0; i < auxSvVectorSize; i++) {
+          IVector aux = new IVector(incidenceSize);
+          svVector.add(aux);
+        }
         
         DoublePointValues doublePointValue = new DoublePointValues();
         //HashMap<Object, Object> setPreviousVariables = new HashMap<>();
         HashMap<Object, Object> setConstitutiveVariables = new HashMap<>();
         boolean isFirst = true;
         int numVertex = face.getVertices().size();
-        int i = 0;
+        
+        int auxElemNodePos = 0;
+
         for (Vertex v : face.getVertices()) {
           Node n = this.getNode(v.getId());
           
           // state variable
           DoublePointValues dpv = (DoublePointValues) n.getNodeValues().get(Node.STATE_VARIABLE);
-          svxVector.setElement(i, dpv.getDoublePointValue(0));
-          svyVector.setElement(i, dpv.getDoublePointValue(1));
-          i++;
+          
+          for (int j = 0; j < svVector.size(); j++) {
+            svVector.get(j).setElement(auxElemNodePos, dpv.getDoublePointValue(j));
+          }        
+          auxElemNodePos++;
           
           // internal variable
           if (isMid) {
@@ -1991,8 +2037,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
         }
         
-        doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
-        doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
+        int pos = 0;
+        for (Iterator<IVector> iterator = svVector.iterator(); iterator.hasNext();) {
+          IVector vector = (IVector) iterator.next();
+          doublePointValue.addDoublePointValue(pos, shapeFunctions.dot(vector));
+          pos ++;
+        }
         
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
         //node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
@@ -2124,9 +2174,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       
 
       if ((Tensor) cv.get(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES) == null) {
-        Tensor strainEigenvalues = new Tensor(2);
+        //Tensor strainEigenvalues = new Tensor(2);
         IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(this.getGlobalAnalysisModel().getActiveInternalVariablesTensor((IVector) cv.get("IVAR")));
         IMatrix values = r3.getD();
+        Tensor strainEigenvalues = new Tensor(values.getNumRow());
         strainEigenvalues.setTensor(values);
         equivalentStrain = mazars.getEquivalentStrain(strainEigenvalues);
       } else {
@@ -3298,6 +3349,52 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
                                                                                            
        // }
       }
+    }
+  }
+  
+  /**
+   * The method reduces the integration order to one integration point
+   * @param e element
+   */
+  private void reduceIntegrationOrderToOne(Element e) {
+    int numIPs = e.getDegenerations().size();
+    if( numIPs > 1) {
+      HashMap<Object, Object> newConstitutiveVariables = new HashMap<>();
+      HashMap<Object, Object> newPreviousVariables = new HashMap<>();
+      boolean isFirst = true;
+      int aux = 0;
+      for (int i = 0; i < numIPs; i++) {
+      Degeneration dg = e.getDegenerations().get(aux);
+            HashMap<Object, Object> oldConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
+            HashMap<Object, Object> oldPreviousVariables = dg.getRepresentation().getPreviousVariables();
+            this.averageInternalVariables(newConstitutiveVariables, oldConstitutiveVariables, numIPs, isFirst);
+            this.averageInternalVariables(newPreviousVariables, oldPreviousVariables, numIPs, isFirst);
+            if (!isFirst) {
+              // delete unused degenerations
+        e.getDegenerations().remove(dg);
+        aux--;
+      }
+            isFirst = false;
+            aux++;
+          }
+      
+      // set new constitutive and previous variables
+      e.getDegenerations().get(0).getRepresentation().setConstitutiveVariables(newConstitutiveVariables);
+      e.getDegenerations().get(0).getRepresentation().setPreviousVariables(newPreviousVariables);
+
+      // change the integration order
+      int[] newIntegrationOrder = {1,0,0};
+      ((ParametricElement) e).setIntegrationOrder(newIntegrationOrder);
+      
+      INaturalCoords inc = new INaturalCoords();
+      inc.setCsi1(0.3333333333);
+      inc.setCsi2(0.3333333333);
+
+      IVector cpc = e.getCartesianPointCoords(inc.toDouble());
+
+      // set new natural and cartesian coordinates of the integration point
+      e.getDegenerations().get(0).getRepresentation().setNaturalcoords(inc);
+      e.getDegenerations().get(0).getRepresentation().setCartesianCoords(new IPoint3d(cpc));
     }
   }
   
