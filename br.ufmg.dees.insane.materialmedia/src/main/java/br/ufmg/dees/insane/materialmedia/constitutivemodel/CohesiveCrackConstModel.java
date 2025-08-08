@@ -202,13 +202,11 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
    */
   public IMatrix mountCelastic(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
-    t.setZero();
-    double a = Double.MAX_VALUE;
-    //double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
-    //double dinit = this.getInitialCrackShearStiffness(cv);
+    // double a = Double.MAX_VALUE;
+    double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
+    double dinit = this.getInitialCrackShearStiffness(cv);
     double t11 = a;
-    //double t22 = dinit;
-    double t22 = a;
+    double t22 = dinit;
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     return t;
@@ -246,22 +244,44 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     double previousKapa = this.getPreviousKapa(cv);
 
     double function = providedKapa - previousKapa;
+    
+    if (providedKapa < 0) {
+      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(true));
+    } else if (providedKapa <= previousKapa) {
+      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(true));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
+    } else {
+      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(true));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
+    }
 
-    if (providedKapa >= 0 && function > 0) {
+    if (function > 0) {
       this.setKapa(providedKapa, cv);
       if (wc > 0) {
         if (providedKapa > wc && this.getIsTractionFree(cv) == false) {
           this.setKapa(wc, cv);
           cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(true));
-          //System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
+          System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
         } 
       }  
-    } 
+    } else {
+      this.setKapa(previousKapa, cv);
+    }
     
-    double kappa = this.getKapa(cv);
-
-    t1 = (ft) * Math.exp(-1.0 * (ft / gf) * kappa);
-    t2 = dinit * Math.exp(hs * kappa) * us;
+    if ((Boolean) cv.get(CohesiveCrackConstModel.ISCLOSED)) {
+      double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
+      t1 = a * providedKapa;
+    } else if ((Boolean) cv.get(CohesiveCrackConstModel.ISUNLOADING)) {
+      t1 = (ft / this.getKapa(cv)) * Math.exp((-1.0 * ft / gf) * this.getKapa(cv)) * providedKapa;
+    } else {
+      t1 = (ft) * Math.exp(-1.0 * (ft/ gf) * this.getKapa(cv));
+    }
+    
+    t2 = dinit * Math.exp(hs * this.getKapa(cv)) * us;
 
     /*DecimalFormat exp = new DecimalFormat("0.00E00");
     String result = "";
@@ -276,7 +296,9 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     t.setElement(0, t1);
     t.setElement(1, t2);
     
-    this.setLocalCohesiveForces(t, cv);
+    if ((Boolean) cv.get(CohesiveCrackConstModel.ISLOADING)) {
+      this.setLocalCohesiveForces(t, cv);
+    }
     //this.setLoadFunction(e, cv);
 
     return t;
@@ -316,25 +338,29 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     } catch (MaterialNotValid e) {
       e.printStackTrace();
     }
+    
+    IVector localCohesiveForces = new IVector(2);
+    localCohesiveForces.setElement(0, ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH));
+    
     previous.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
     previous.put(CohesiveCrackConstModel.KAPPA, Double.valueOf(0));
     previous.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(true));
     previous.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstModel.HAVECHANGED, Integer.valueOf(0));
-    previous.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, new IVector(2));
+    previous.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, localCohesiveForces);
     previous.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstModel.KAPA_INCREASE_RATE, Double.valueOf(0));
     cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
     cv.put(CohesiveCrackConstModel.KAPPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstModel.PROVIDED_KAPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstModel.PREVIOUS_KAPA, Double.valueOf(0)); // -1.0e15
-    cv.put(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack) mat).getMaterialValues(CohesiveCrackConstitutiveModel3D.INITIAL_CRACK_SHEAR_STIFFNESS));
+    cv.put(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS));
     cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(true));
     cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstModel.HAVECHANGED, Integer.valueOf(0));
-    cv.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, new IVector(2));
+    cv.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, localCohesiveForces);
     cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstModel.KAPA_INCREASE_RATE_LIST, new ArrayList<Double>());
     cv.put(CohesiveCrackConstModel.KAPA_INCREASE_RATE, Double.valueOf(0));
@@ -491,6 +517,11 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
   public void update(HashMap previous, HashMap vm) {
     double currentKapa = this.getKapa(vm);
     this.setPreviousKapa(currentKapa, vm);
+    previous.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, vm.get(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS));
+    previous.put(CohesiveCrackConstModel.KAPPA, vm.get(CohesiveCrackConstModel.KAPPA));
+    previous.put(CohesiveCrackConstModel.PROVIDED_KAPA, vm.get(CohesiveCrackConstModel.PROVIDED_KAPA));
+    previous.put(CohesiveCrackConstModel.PREVIOUS_KAPA, vm.get(CohesiveCrackConstModel.PREVIOUS_KAPA));
+    previous.put(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES, vm.get(CohesiveCrackConstModel.LOCAL_COHESIVE_FORCES));
   }
 
   @Override

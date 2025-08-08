@@ -662,4 +662,10 @@ public class NearTipEnrichment extends EnrichmentType {
     return false;
   }
 
+  @Override
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

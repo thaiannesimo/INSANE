@@ -782,4 +782,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     // TODO Auto-generated method stub  
   }
 
+  @Override
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

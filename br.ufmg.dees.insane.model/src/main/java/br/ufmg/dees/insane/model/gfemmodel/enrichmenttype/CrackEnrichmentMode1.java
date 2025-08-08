@@ -1263,6 +1263,12 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   public void setCrackIntersectionPoint(IPoint3d crackIntersectionPoint) {
     this.crackIntersectionPoint = crackIntersectionPoint;
   }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
   
   
 

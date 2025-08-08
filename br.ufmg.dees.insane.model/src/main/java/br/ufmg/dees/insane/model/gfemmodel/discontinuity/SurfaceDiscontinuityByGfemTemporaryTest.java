@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularAreaGaussPoint;
+import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -972,10 +973,11 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     Representation representation = new Representation();
     triangle.computeMyLocalVectors();
-    IntegrationPoint standardQuad = new TriangularAreaGaussPoint();
+    IntegrationPoint cohesiveCrack2DQuad = new TriangularAreaGaussPoint();
+    IntegrationPoint cohesiveCrack3DQuad = new VolumeGaussPoint();
     int integrationOrder = 1;
     Shape feInterpol = new T3();
-    sD.set2dIntegrationPointIn3dDomain(triangle, element, 0, representation, standardQuad, integrationOrder, feInterpol);
+    sD.set2dIntegrationPointIn3dDomain(triangle, element, 0, representation, cohesiveCrack2DQuad, cohesiveCrack3DQuad, integrationOrder, feInterpol);
     representation.setAnalysisModel(cohesiveCrackAnalysisModel);
     representation.setCm(cohesiveCrackConstitutiveModel);
     PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();

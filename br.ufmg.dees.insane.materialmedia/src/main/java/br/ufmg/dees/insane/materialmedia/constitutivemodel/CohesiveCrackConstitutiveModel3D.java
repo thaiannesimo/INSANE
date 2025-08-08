@@ -471,7 +471,7 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     t.setElement(0, t11);
     t.setElement(1, t22);
     
-    //this.setLocalCohesiveForces(t, cv);
+    this.setLocalCohesiveForces(t, cv);
 
     return t;
   }

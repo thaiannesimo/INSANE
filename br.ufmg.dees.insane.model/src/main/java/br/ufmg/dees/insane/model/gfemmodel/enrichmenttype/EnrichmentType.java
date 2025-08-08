@@ -533,5 +533,16 @@ public abstract class EnrichmentType {
 	}
 
 	// BRUNA END
+	
+	/**
+   * getStandardEnrichmentMultipliers.
+   * 
+   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+   * @param currentNode                 currentNode
+   * @param element                     element
+   * @return EnrichmentMultipliers
+   */
+  public abstract ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element);
 
 }

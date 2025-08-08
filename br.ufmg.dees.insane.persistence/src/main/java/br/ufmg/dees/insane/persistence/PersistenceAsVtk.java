@@ -141,10 +141,10 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         }
         setPathToSurfaceDiscontinuityByGfem(nStep);
         if (nStep == 0) {
-          fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
+          //fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
         } else {
           fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
-          fillVtkFilesFromDisplacedMesh(nStep);
+          //fillVtkFilesFromDisplacedMesh(nStep);
           //fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkEnrichedNodesFileFromSurfaceDiscontinuity(nStep);
           //fillVtkNormalVectorsFileFromSurfaceDiscontinuity(nStep);
@@ -155,6 +155,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
           //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkTriangleError1FileFromSurfaceDiscontinuity();
           fillVtkIntegrationPointsCrackInitiationFileFromSurfaceDiscontinuity(nStep);
+          fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(nStep);
           fillVtkCrackTipPointsFileFromSurfaceDiscontinuity(nStep);
           fillVtkSurfaceTipEdgesPointsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkDisplacementJumpFileFromSurfaceDiscontinuity(nStep, nIteration);
@@ -1522,6 +1523,38 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       if (!points.isEmpty()) {
         surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), points);
         surfaceDiscontinuity.getIntegrationPointsForCrackInitiation().clear();
+      }
+    }
+  }
+  
+  /**
+   * This method fills a VTK file with a list of the integration points used for cohesive crack crack computation.
+   * @param nStep the number of the current step
+   */
+  public void fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(int nStep) {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("COHESIVE_CRACK_IPs").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      completeFilename1.append("STEP-").append(fmt.format(nStep));
+      completeFilename1.append("-Cohesive_Crack_IPs");
+      completeFilename1.append(".vtk");
+
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+
+      List<double[]> points = surfaceDiscontinuity.getCohesiveCrackIntegrationPoints();
+      if (!points.isEmpty()) {
+        surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), points);
+        surfaceDiscontinuity.getCohesiveCrackIntegrationPoints().clear();
       }
     }
   }

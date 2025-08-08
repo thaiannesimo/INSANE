@@ -163,7 +163,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         this.initialX_ext = this.x_ext;
-        this.testIntegrationOverSurface();
+        //this.testIntegrationOverSurface();
         //this.computeMatrixConditionNumber();
         currentIteration = 1;
         return;
@@ -227,11 +227,11 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     this.f = assembler.getFp();
     if (this.cohesivePropagationWasStarted) {
       f_coh = assembler.getCohesiveFp();
-      System.out.println();
+      /*System.out.println();
       System.out.println("=====================================================");
       System.out.println("COHESIVE FORCE IN STEP " + this.label + ": " + f_coh.sum());
       System.out.println("=====================================================");
-      System.out.println();
+      System.out.println(); */
       this.f.add(f_coh);
       //this.f.sub(f_coh);
     }

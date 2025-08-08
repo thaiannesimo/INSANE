@@ -524,7 +524,7 @@ public class StableEnrichmentType extends EnrichmentType {
       for (int i = 0; i < originalMultipliersX.size(); i++) {
         if (this.enrich instanceof DiscontinuousEnrichment) {
           stableMultiplyFuncX
-              .add(originalMultipliersX.get(i) - k * shapeIX.get(i) - (1 - k) * multipliersToShiftX.get(i));
+          .add(originalMultipliersX.get(i) - k * shapeIX.get(i) - (1 - k) * multipliersToShiftX.get(i));
         } else {
           stableMultiplyFuncX.add(originalMultipliersX.get(i) - shapeIX.get(i));
         }
@@ -533,7 +533,7 @@ public class StableEnrichmentType extends EnrichmentType {
       for (int i = 0; i < originalMultipliersY.size(); i++) {
         if (this.enrich instanceof DiscontinuousEnrichment) {
           stableMultiplyFuncY
-              .add(originalMultipliersY.get(i) - k * shapeIY.get(i) - (1 - k) * multipliersToShiftY.get(i));
+          .add(originalMultipliersY.get(i) - k * shapeIY.get(i) - (1 - k) * multipliersToShiftY.get(i));
         } else {
           stableMultiplyFuncY.add(originalMultipliersY.get(i) - shapeIY.get(i));
         }
@@ -544,7 +544,7 @@ public class StableEnrichmentType extends EnrichmentType {
       for (int i = 0; i < originalMultipliersX.size(); i++) {
         if (this.enrich instanceof DiscontinuousEnrichment) {
           stableMultiplyFuncX
-              .add(originalMultipliersX.get(i) - k * shapeIX.get(i) - (1 - k) * multipliersToShiftX.get(i));
+          .add(originalMultipliersX.get(i) - k * shapeIX.get(i) - (1 - k) * multipliersToShiftX.get(i));
         } else {
           stableMultiplyFuncX.add(originalMultipliersX.get(i) - shapeIX.get(i));
         }
@@ -553,7 +553,7 @@ public class StableEnrichmentType extends EnrichmentType {
       for (int i = 0; i < originalMultipliersY.size(); i++) {
         if (this.enrich instanceof DiscontinuousEnrichment) {
           stableMultiplyFuncY
-              .add(originalMultipliersY.get(i) - k * shapeIY.get(i) - (1 - k) * multipliersToShiftY.get(i));
+          .add(originalMultipliersY.get(i) - k * shapeIY.get(i) - (1 - k) * multipliersToShiftY.get(i));
         } else {
           stableMultiplyFuncY.add(originalMultipliersY.get(i) - shapeIY.get(i));
         }
@@ -562,7 +562,7 @@ public class StableEnrichmentType extends EnrichmentType {
       for (int i = 0; i < originalMultipliersZ.size(); i++) {
         if (this.enrich instanceof DiscontinuousEnrichment) {
           stableMultiplyFuncZ
-              .add(originalMultipliersZ.get(i) - k * shapeIZ.get(i) - (1 - k) * multipliersToShiftZ.get(i));
+          .add(originalMultipliersZ.get(i) - k * shapeIZ.get(i) - (1 - k) * multipliersToShiftZ.get(i));
         } else {
           stableMultiplyFuncZ.add(originalMultipliersZ.get(i) - shapeIZ.get(i));
         }
@@ -1028,31 +1028,99 @@ public class StableEnrichmentType extends EnrichmentType {
   }
   // BRUNA END
 
-@Override
-public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-    ElementNode currentNode) {
-  // TODO Auto-generated method stub
-  return null;
-}
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-@Override
-public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-    ElementNode currentNode) {
-  // TODO Auto-generated method stub
-  return null;
-}
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-@Override
-public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-    ElementNode currentNode) {
-  // TODO Auto-generated method stub
-  return null;
-}
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-@Override
-public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-    ElementNode currentNode) {
-  // TODO Auto-generated method stub
-  return null;
-}
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
+      ElementNode currentNode, Element element) {
+
+    ArrayList<ArrayList<Double>> originalMultipliers = this.enrich.getEnrichmentMultipliers(naturalCoordsInGlobalCoords,
+        currentNode, element);
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+    IVector originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
+    ArrayList<ElementNode> incidence = element.getIncidence();
+    int problemDimension = cN.getNumCol();
+
+    // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
+
+    ArrayList<Double> originalMultipliersAuxX = new ArrayList<Double>();
+    ArrayList<Double> originalMultipliersAuxY = new ArrayList<Double>();
+    ArrayList<Double> originalMultipliersAuxZ = new ArrayList<Double>();
+
+    if (problemDimension == 1) {
+      originalMultipliersAuxX = originalMultipliers.get(0);
+    }
+    if (problemDimension == 2) {
+      originalMultipliersAuxX = originalMultipliers.get(0);
+      originalMultipliersAuxY = originalMultipliers.get(1);
+    }
+    if (problemDimension == 3) {
+      originalMultipliersAuxX = originalMultipliers.get(0);
+      originalMultipliersAuxY = originalMultipliers.get(1);
+      originalMultipliersAuxZ = originalMultipliers.get(2);
+    }
+
+    // Piecewise linear/bi-linear FE interpolant
+
+    // FE Interpolant ArrayLists
+
+    ArrayList<Double> shapeIX = new ArrayList<Double>();
+    ArrayList<Double> shapeIY = new ArrayList<Double>();
+    ArrayList<Double> shapeIZ = new ArrayList<Double>();
+
+    for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+      shapeIX.add(0.0);
+    }
+    for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
+      shapeIY.add(0.0);
+    }
+    for (int i = 0; i < originalMultipliersAuxZ.size(); i++) {
+      shapeIZ.add(0.0);
+    }
+
+    int numberOfNodes = incidence.size();
+
+    this.setFeInterpolant(shapeIX, shapeIY, shapeIZ, numberOfNodes, incidence, currentNode, element,
+        originalShapeFunction, problemDimension, originalMultipliersAuxX, originalMultipliersAuxY,
+        originalMultipliersAuxZ);
+
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+
+    this.setSgfemModifiedEnrichment(problemDimension, originalMultipliersAuxX, originalMultipliersAuxY,
+        originalMultipliersAuxZ, shapeIX, shapeIY, shapeIZ, multipliers, currentNode, element);
+
+    return multipliers;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+    return null;
+  }
+
 }
