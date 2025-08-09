@@ -14,9 +14,6 @@ import br.ufmg.dees.insane.solution.Solution;
 import java.io.File;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 import javax.xml.namespace.QName;
 
@@ -26,43 +23,12 @@ import org.apache.commons.math3.util.Pair;
 public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
-
-//  private static String[] MICROSCALE_PATHS = new String[] { 
-//      "C:\\temp\\test2\\Micro9BCSTol.xml", 
-//  };
-//  private static String MACROSCALE_PATH = "C:\\temp\\test2\\MacroBCSTolmasterdof.xml";
-  
+ 
   private static String[] MICROSCALE_PATHS = new String[] { 
-      "C:\\temp\\test0\\RVE1.xml", 
-      "C:\\temp\\test0\\RVE2.xml",
-      "C:\\temp\\test0\\RVE3.xml",
-      "C:\\temp\\test0\\RVE4.xml",
-      "C:\\temp\\test0\\RVE5.xml",
-      "C:\\temp\\test0\\RVE6.xml",
-      "C:\\temp\\test0\\RVE7.xml",
-      "C:\\temp\\test0\\RVE8.xml",
-      "C:\\temp\\test0\\RVE9.xml",
-      "C:\\temp\\test0\\RVE10.xml",
-      "C:\\temp\\test0\\RVE11.xml",
-      "C:\\temp\\test0\\RVE12.xml",
-      "C:\\temp\\test0\\RVE13.xml",
-      "C:\\temp\\test0\\RVE14.xml",
-      "C:\\temp\\test0\\RVE15.xml",
-      "C:\\temp\\test0\\RVE16.xml",
-//      "C:\\temp\\test0\\RVE1_2.xml", 
-//      "C:\\temp\\test0\\RVE2_2.xml",
-//      "C:\\temp\\test0\\RVE3_2.xml",
-//      "C:\\temp\\test0\\RVE4_2.xml",
-//      "C:\\temp\\test0\\RVE5_2.xml",
-//      "C:\\temp\\test0\\RVE6_2.xml",
-//      "C:\\temp\\test0\\RVE7_2.xml",
-//      "C:\\temp\\test0\\RVE8_2.xml",
-//      "C:\\temp\\test0\\RVE9_2.xml",
-//      "C:\\temp\\test0\\RVE10_2.xml",
-//      "C:\\temp\\test0\\RVE11_2.xml",
-//      "C:\\temp\\test0\\RVE12_2.xml",
+      "C:\\temp\\RVEBharali_esp1Pf.xml",
+      "C:\\temp\\RVEBharali_esp2Pf.xml", 
       };
-  private static String MACROSCALE_PATH = "C:\\temp\\test0\\Macro.xml";
+  private static String MACROSCALE_PATH = "C:\\temp\\MacroBCSBharaliIsotropicoPf.xml";
 
   public static void main(String[] args) throws Exception {
     SetPaths(args);

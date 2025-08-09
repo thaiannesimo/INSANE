@@ -1124,7 +1124,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_11,
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_22,
               // PhaseFieldMacroscaleConstitutiveModel.FLUCTPF_33};
-              cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.PHI, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI };
+              cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.PHI, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, PhaseFieldMacroscaleConstitutiveModel.PHI_HOMOG };
 
             } else {
               cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI,

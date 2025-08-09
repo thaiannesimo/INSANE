@@ -313,6 +313,7 @@ import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SinglePhysicsSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.datamanager.SinglePhysicsDataManager;
+import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsSetuper;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
@@ -471,10 +472,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** The Model of this persistence. */
   protected Model model;
-  
+
   /** The Conditions of this persistence. */
   private Conditions conditions;
-
 
   /** The Analysis Manager of this persistence. */
   private SimulationManager simulationManager;
@@ -663,185 +663,242 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(simulationManagerElement == null)) {
         text = simulationManagerElement.getAttributeValue(new QName(null, "class")).trim();
         simulationManager = SimulationManager.createInstance(text);
-        
-        //********************************************************************** 
-        // BEGIN <<  SinglePhysicsSimulationManager >>        
-        //**********************************************************************
-          if ((simulationManager.getClass().getSimpleName()).equals("SinglePhysicsSimulationManager")) {
-            SinglePhysicsSimulationManager sm = (SinglePhysicsSimulationManager) simulationManager;
-            SinglePhysicsDataManager gdm = (SinglePhysicsDataManager)sm.getDataManager();
-            
-            //Set the reference to the model
-            gdm.setModel(model);
-            //Set the reference to the conditions
-            gdm.setConditions(conditions);
-            //Set the reference to solution
-            sm.setSolution(solution);
-            
-            //Fill the setupers
-            OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
-            if (!(setupersList == null)) {
-              //Read the <Setuper>
-              OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
-              if (!(setuperElement == null)) {
-                String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
-                SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
-                sm.setSetuper(setuper);
-              }
+
+        // **********************************************************************
+        // BEGIN << SinglePhysicsSimulationManager >>
+        // **********************************************************************
+        if ((simulationManager.getClass().getSimpleName()).equals("SinglePhysicsSimulationManager")) {
+          SinglePhysicsSimulationManager sm = (SinglePhysicsSimulationManager) simulationManager;
+          SinglePhysicsDataManager gdm = (SinglePhysicsDataManager) sm.getDataManager();
+
+          // Set the reference to the model
+          gdm.setModel(model);
+          // Set the reference to the conditions
+          gdm.setConditions(conditions);
+          // Set the reference to solution
+          sm.setSolution(solution);
+
+          // Fill the setupers
+          OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
+          if (!(setupersList == null)) {
+            // Read the <Setuper>
+            OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
+            if (!(setuperElement == null)) {
+              String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
+              SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
+              sm.setSetuper(setuper);
             }
-          
-          //Fill the combinations list
+          }
+
+          // Fill the combinations list
           OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
-          Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
+          Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();
           while (combSetsListIter.hasNext()) {
-            // Read each "<CombinationSet ...>"                              
+            // Read each "<CombinationSet ...>"
             OMElement xmlElement = combSetsListIter.next();
             String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
             CombinationSet combinationSet = new CombinationSet(combSetLabel);
-            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
-              //Read the <BoundaryConditionSet>
+            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {
+              // Read the <BoundaryConditionSet>
               OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
-              if (!(bcXmlElement == null)) {            
+              if (!(bcXmlElement == null)) {
                 String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
                 String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
                 String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
-                BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
-                    label, stateVarBcCombinationId, dualVarBcCombinationId);
+                BoundaryConditionsSet bcSet = new BoundaryConditionsSet(label, stateVarBcCombinationId, dualVarBcCombinationId);
                 conditions.addBoundaryConditionsSet(bcSet);
                 combinationSet.setBoundaryConditionSetId(label);
               }
-              //Read the <InitialConditionSet>
+              // Read the <InitialConditionSet>
               OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
-              if (!(icXmlElement == null)) {            
+              if (!(icXmlElement == null)) {
                 String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
                 combinationSet.setInitialConditionSetId(label);
               }
               conditions.addCombinationSet(combinationSet);
-            }    // end of Read each "<CombinationSet ...>"   
+            }    // end of Read each "<CombinationSet ...>"
           } // end of while (combSetsListIter.hasNext())
         }
-          //********************************************************************** 
-          // END <<  SinglePhysicsSimulationManager >>        
-          //**********************************************************************
-          
-          //********************************************************************** 
-          // BEGIN <<  MultiscaleSimulationManager >>        
-          //**********************************************************************
-            if ((simulationManager.getClass().getSimpleName()).equals("MultiscaleSimulationManager")) {
-              MultiscaleSimulationManager sm = (MultiscaleSimulationManager) simulationManager;
-              MultiscaleDataManager gdm = (MultiscaleDataManager)sm.getDataManager();
-              
-              //Set the reference to the model
-              gdm.setModel(model);
-              //Set the reference to the conditions
-              gdm.setConditions(conditions);
-              //Set the reference to solution
-              sm.setSolution(solution);
-              
-              //Fill the setupers
-              OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
-              if (!(setupersList == null)) {
-                //Read the <Setuper>
-                OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
-                if (!(setuperElement == null)) {
-                  String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
-                  SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
-                  sm.setSetuper(setuper);
+        // **********************************************************************
+        // END << SinglePhysicsSimulationManager >>
+        // **********************************************************************
+
+        // **********************************************************************
+        // BEGIN << MultiscaleSimulationManager >>
+        // **********************************************************************
+        if ((simulationManager.getClass().getSimpleName()).equals("MultiscaleSimulationManager")) {
+          MultiscaleSimulationManager sm = (MultiscaleSimulationManager) simulationManager;
+          MultiscaleDataManager gdm = (MultiscaleDataManager) sm.getDataManager();
+
+          // Set the reference to the model
+          gdm.setModel(model);
+          // Set the reference to the conditions
+          gdm.setConditions(conditions);
+          // Set the reference to solution
+          sm.setSolution(solution);
+
+          // Fill the setupers
+          OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
+          if (!(setupersList == null)) {
+            // Read the <Setuper>
+            OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
+            if (!(setuperElement == null)) {
+              String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
+              SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
+              sm.setSetuper(setuper);
+
+              if (setuper instanceof SinglePhysicsMultiscaleSetuper) {
+                // Reading Use of Fluctuation matrix
+                SinglePhysicsMultiscaleSetuper stp = (SinglePhysicsMultiscaleSetuper) setuper;
+                OMElement fluctuation = setuperElement.getFirstChildWithName(new QName(ns, "UseFluctuation"));
+                if (fluctuation != null) {
+                  boolean useFluctuation = fluctuation.getText().equalsIgnoreCase("true");
+                  stp.setUseFluctuation(useFluctuation);
+                } else {
+                  stp.setUseFluctuation(true);
+                }
+                
+                // Reading Use Selective Homogenization
+                OMElement sh = setuperElement.getFirstChildWithName(new QName(ns, "UseSelectiveHomogenization"));
+                if (sh != null) {
+                  boolean useSh = sh.getText().equalsIgnoreCase("true");
+                  stp.setUseSelectiveHomogenization(useSh);
+                } else {
+                  stp.setUseFluctuation(false);
+                }
+                
+             // Reading Fix Phase-field at boundary
+                OMElement fixPf = setuperElement.getFirstChildWithName(new QName(ns, "FixPfAtBoundary"));
+                if (sh != null) {
+                  boolean toFix = fixPf.getText().equalsIgnoreCase("true");
+                  stp.setFixPhaseFieldOnBoundary(toFix);
+                } else {
+                  stp.setUseFluctuation(true);
                 }
               }
-            
-            //Fill the combinations list
-            OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
-            Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
-            while (combSetsListIter.hasNext()) {
-              // Read each "<CombinationSet ...>"                              
-              OMElement xmlElement = combSetsListIter.next();
-              String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
-              CombinationSet combinationSet = new CombinationSet(combSetLabel);
-              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
-                //Read the <BoundaryConditionSet>
-                OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
-                if (!(bcXmlElement == null)) {            
-                  String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
-                  String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
-                  String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
-                  BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
-                      label, stateVarBcCombinationId, dualVarBcCombinationId);
-                  conditions.addBoundaryConditionsSet(bcSet);
-                  combinationSet.setBoundaryConditionSetId(label);
-                }
-                //Read the <InitialConditionSet>
-                OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
-                if (!(icXmlElement == null)) {            
-                  String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
-                  combinationSet.setInitialConditionSetId(label);
-                }
-                conditions.addCombinationSet(combinationSet);
-              }    // end of Read each "<CombinationSet ...>"   
-            } // end of while (combSetsListIter.hasNext())
-          }
-            //********************************************************************** 
-            // END <<  MultiscaleSimulationManager >>        
-            //**********************************************************************
-            //********************************************************************** 
-            // BEGIN <<  MultiscaleSimulationManagerOnlyMicroPF >>        
-            //**********************************************************************
-              if ((simulationManager.getClass().getSimpleName()).equals("MultiscaleSimulationManagerOnlyMicroPF")) {
-                MultiscaleSimulationManagerOnlyMicroPF sm = (MultiscaleSimulationManagerOnlyMicroPF) simulationManager;
-                MultiscaleDataManager gdm = (MultiscaleDataManager)sm.getDataManager();
-                
-                //Set the reference to the model
-                gdm.setModel(model);
-                //Set the reference to the conditions
-                gdm.setConditions(conditions);
-                //Set the reference to solution
-                sm.setSolution(solution);
-                
-                //Fill the setupers
-                OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
-                if (!(setupersList == null)) {
-                  //Read the <Setuper>
-                  OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
-                  if (!(setuperElement == null)) {
-                    String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
-                    SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
-                    sm.setSetuper(setuper);
-                  }
-                }
-              
-              //Fill the combinations list
-              OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
-              Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
-              while (combSetsListIter.hasNext()) {
-                // Read each "<CombinationSet ...>"                              
-                OMElement xmlElement = combSetsListIter.next();
-                String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
-                CombinationSet combinationSet = new CombinationSet(combSetLabel);
-                if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
-                  //Read the <BoundaryConditionSet>
-                  OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
-                  if (!(bcXmlElement == null)) {            
-                    String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
-                    String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
-                    String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
-                    BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
-                        label, stateVarBcCombinationId, dualVarBcCombinationId);
-                    conditions.addBoundaryConditionsSet(bcSet);
-                    combinationSet.setBoundaryConditionSetId(label);
-                  }
-                  //Read the <InitialConditionSet>
-                  OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
-                  if (!(icXmlElement == null)) {            
-                    String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
-                    combinationSet.setInitialConditionSetId(label);
-                  }
-                  conditions.addCombinationSet(combinationSet);
-                }    // end of Read each "<CombinationSet ...>"   
-              } // end of while (combSetsListIter.hasNext())
             }
-              //********************************************************************** 
-              // END <<  MultiscaleSimulationManager >>        
-              //**********************************************************************
+          }
+
+          // Fill the combinations list
+          OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+          Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();
+          while (combSetsListIter.hasNext()) {
+            // Read each "<CombinationSet ...>"
+            OMElement xmlElement = combSetsListIter.next();
+            String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+            CombinationSet combinationSet = new CombinationSet(combSetLabel);
+            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {
+              // Read the <BoundaryConditionSet>
+              OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
+              if (!(bcXmlElement == null)) {
+                String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+                String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+                BoundaryConditionsSet bcSet = new BoundaryConditionsSet(label, stateVarBcCombinationId, dualVarBcCombinationId);
+                conditions.addBoundaryConditionsSet(bcSet);
+                combinationSet.setBoundaryConditionSetId(label);
+              }
+              // Read the <InitialConditionSet>
+              OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
+              if (!(icXmlElement == null)) {
+                String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                combinationSet.setInitialConditionSetId(label);
+              }
+              conditions.addCombinationSet(combinationSet);
+            }    // end of Read each "<CombinationSet ...>"
+          } // end of while (combSetsListIter.hasNext())
+        }
+        // **********************************************************************
+        // END << MultiscaleSimulationManager >>
+        // **********************************************************************
+        // **********************************************************************
+        // BEGIN << MultiscaleSimulationManagerOnlyMicroPF >>
+        // **********************************************************************
+        if ((simulationManager.getClass().getSimpleName()).equals("MultiscaleSimulationManagerOnlyMicroPF")) {
+          MultiscaleSimulationManagerOnlyMicroPF sm = (MultiscaleSimulationManagerOnlyMicroPF) simulationManager;
+          MultiscaleDataManager gdm = (MultiscaleDataManager) sm.getDataManager();
+
+          // Set the reference to the model
+          gdm.setModel(model);
+          // Set the reference to the conditions
+          gdm.setConditions(conditions);
+          // Set the reference to solution
+          sm.setSolution(solution);
+
+       // Fill the setupers
+          OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
+          if (!(setupersList == null)) {
+            // Read the <Setuper>
+            OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
+            if (!(setuperElement == null)) {
+              String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
+              SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
+              sm.setSetuper(setuper);
+
+              if (setuper instanceof SinglePhysicsMultiscaleSetuper) {
+                // Reading Use of Fluctuation matrix
+                SinglePhysicsMultiscaleSetuper stp = (SinglePhysicsMultiscaleSetuper) setuper;
+                OMElement fluctuation = setuperElement.getFirstChildWithName(new QName(ns, "UseFluctuation"));
+                if (fluctuation != null) {
+                  boolean useFluctuation = fluctuation.getText().equalsIgnoreCase("true");
+                  stp.setUseFluctuation(useFluctuation);
+                } else {
+                  stp.setUseFluctuation(true);
+                }
+                
+                // Reading Use Selective Homogenization
+                OMElement sh = setuperElement.getFirstChildWithName(new QName(ns, "UseSelectiveHomogenization"));
+                if (sh != null) {
+                  boolean useSh = sh.getText().equalsIgnoreCase("true");
+                  stp.setUseSelectiveHomogenization(useSh);
+                } else {
+                  stp.setUseFluctuation(false);
+                }
+                
+             // Reading Fix Phase-field at boundary
+                OMElement fixPf = setuperElement.getFirstChildWithName(new QName(ns, "FixPfAtBoundary"));
+                if (sh != null) {
+                  boolean toFix = fixPf.getText().equalsIgnoreCase("true");
+                  stp.setFixPhaseFieldOnBoundary(toFix);
+                } else {
+                  stp.setUseFluctuation(true);
+                }
+              }
+            }
+          }
+
+          // Fill the combinations list
+          OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+          Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();
+          while (combSetsListIter.hasNext()) {
+            // Read each "<CombinationSet ...>"
+            OMElement xmlElement = combSetsListIter.next();
+            String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+            CombinationSet combinationSet = new CombinationSet(combSetLabel);
+            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {
+              // Read the <BoundaryConditionSet>
+              OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
+              if (!(bcXmlElement == null)) {
+                String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+                String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+                BoundaryConditionsSet bcSet = new BoundaryConditionsSet(label, stateVarBcCombinationId, dualVarBcCombinationId);
+                conditions.addBoundaryConditionsSet(bcSet);
+                combinationSet.setBoundaryConditionSetId(label);
+              }
+              // Read the <InitialConditionSet>
+              OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
+              if (!(icXmlElement == null)) {
+                String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                combinationSet.setInitialConditionSetId(label);
+              }
+              conditions.addCombinationSet(combinationSet);
+            }    // end of Read each "<CombinationSet ...>"
+          } // end of while (combSetsListIter.hasNext())
+        }
+        // **********************************************************************
+        // END << MultiscaleSimulationManager >>
+        // **********************************************************************
 
         // end of if (!(xmlElement==null))
       } else {
@@ -861,7 +918,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-  
+
   public void fillStateVarIcListFromFile(String fileName) throws Exception {
 
     NodalStateVariableInitialCondition nodalStateVarIc;
@@ -882,7 +939,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           if (!(stateVarIcSetNode == null) && (stateVarIcSetNode.getLocalName().trim().equals("NodeStateVarIcSet"))) {
             String setId = stateVarIcSetNode.getAttributeValue(new QName(null, "label")).trim();
             initialConditionSet = new InitialConditionSet(setId);
-            //read each State Variable IC element into this set:
+            // read each State Variable IC element into this set:
             Iterator<OMElement> stateVarIcsIter = stateVarIcSetNode.getChildElements();
             while (stateVarIcsIter.hasNext()) {
               OMElement stateVarIcNode = stateVarIcsIter.next();
@@ -894,20 +951,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 OMElement nodeListElement = stateVarIcNode.getFirstChildWithName(new QName(ns, "Nodes"));
                 if (!(nodeListElement == null)) {
                   text = nodeListElement.getText().trim();
-                  StringTokenizer stk = new StringTokenizer(text, " ");              
+                  StringTokenizer stk = new StringTokenizer(text, " ");
                   int cont = stk.countTokens();
-                  StringPointValues nodes = new StringPointValues();              
+                  StringPointValues nodes = new StringPointValues();
                   for (int i = 0; i < cont; i++) {
                     nodes.addPointValue(stk.nextToken());
                   }
-                  nodalStateVarIc.setEntitiesList(nodes);             
+                  nodalStateVarIc.setEntitiesList(nodes);
                 }
 
-                //Read the "<PrescribedValues ...>"
+                // Read the "<PrescribedValues ...>"
                 OMElement prescribedValuesElement = stateVarIcNode.getFirstChildWithName(new QName(ns, "InitialValues"));
                 if (!(prescribedValuesElement == null)) {
                   text = prescribedValuesElement.getText().trim();
-                  StringTokenizer stk = new StringTokenizer(text, " ");              
+                  StringTokenizer stk = new StringTokenizer(text, " ");
                   int cont = stk.countTokens();
                   DoublePointValues prescribedValues = new DoublePointValues();
                   for (int i = 0; i < cont; i++) {
@@ -917,14 +974,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 initialConditionSet.addInitialCondition(nodalStateVarIc);
               }
-            } //end of read of each initial condition element    
+            } // end of read of each initial condition element
             conditions.addInitialConditionsSet(initialConditionSet);
           }
         }
-      }      
+      }
     } catch (Exception e) {
       System.out.println("Error fill state var boundary conditions.");
-    } 
+    }
   }
 
   public void fillStateVarBcListFromFile(String fileName) throws Exception {
@@ -955,19 +1012,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             OMElement nodeListElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "Nodes"));
             if (!(nodeListElement == null)) {
               text = nodeListElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " ");              
+              StringTokenizer stk = new StringTokenizer(text, " ");
               int cont = stk.countTokens();
-              StringPointValues nodes = new StringPointValues();              
+              StringPointValues nodes = new StringPointValues();
               for (int i = 0; i < cont; i++) {
                 nodes.addPointValue(stk.nextToken());
               }
-              nodalStateVarBc.setEntitiesList(nodes);             
+              nodalStateVarBc.setEntitiesList(nodes);
             }
             // Read the "<AffectedDOFs ...>"
             OMElement restraintsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "AffectedDOFs"));
             if (!(restraintsElement == null)) {
               text = restraintsElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " ");              
+              StringTokenizer stk = new StringTokenizer(text, " ");
               int cont = stk.countTokens();
               BooleanPointValues affectedDofs = new BooleanPointValues();
               for (int i = 0; i < cont; i++) {
@@ -975,11 +1032,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
               nodalStateVarBc.setAffectedDofs(affectedDofs);
             }
-            //Read the "<PrescribedValues ...>"
+            // Read the "<PrescribedValues ...>"
             OMElement preDisplacementsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "PrescribedValues"));
             if (!(preDisplacementsElement == null)) {
               text = preDisplacementsElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " ");              
+              StringTokenizer stk = new StringTokenizer(text, " ");
               int cont = stk.countTokens();
               DoublePointValues prescribedValues = new DoublePointValues();
               for (int i = 0; i < cont; i++) {
@@ -1013,9 +1070,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("StateVarBcCase"))) {
                 text = xmlElement.getText().trim();
                 stateVarBcCase = new StateVariableBoundaryConditionCase();
-                int stateVarBcId = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());                
+                int stateVarBcId = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());
                 ArrayList<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs();
-                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1); //TODO: improve the way of getting a StateVariableBoundaryCondition
+                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1); // TODO:
+                                                                                 // improve
+                                                                                 // the
+                                                                                 // way
+                                                                                 // of
+                                                                                 // getting
+                                                                                 // a
+                                                                                 // StateVariableBoundaryCondition
                 stateVarBcCase.setStateVariableBoundaryCondition(svbc);
                 stateVarBcCase.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
                 stateVarBcCase.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
@@ -1030,7 +1094,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill state var boundary conditions.");
     }
   }
-
 
   /**
    * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
@@ -1762,14 +1825,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           text = xmlElement.getText().trim();
           ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(Double.parseDouble(text));
         }
-        
+
         // Read "<PhaseFieldUpperBound ...>" -- In phase-field models
         xmlElement = stepElement.getFirstChildWithName(new QName(ns, "PhaseFieldUpperBound"));
         if (xmlElement != null && step instanceof PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver) {
           text = xmlElement.getText().trim();
           ((PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver) step).setPfMaxBound(Double.parseDouble(text));
         }
-        
+
         ((StaticEquilibriumPath) solution).setStep(step);
       }
 
@@ -2464,10 +2527,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           IConsole.println(e.getMessage());
         }
       }
-      
+
       // Setting model label
       OMAttribute omLabel = modelElement.getAttribute(new QName(null, "label"));
-      if(omLabel != null) {
+      if (omLabel != null) {
         model.setLabel(omLabel.getAttributeValue());
       }
 
@@ -6841,7 +6904,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               String[] degenerationList = text.split(" ");
-              for(int i = 0; i < degenerationList.length; i++) {
+              for (int i = 0; i < degenerationList.length; i++) {
                 String degeneration = degenerationList[i];
                 elm.addDegeneration(model.getDegeneration(degeneration));
               }
@@ -12877,7 +12940,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(i))));
               positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
-            //numberOfDegreesOfFreedom = positionsOfInterest.size();
+            // numberOfDegreesOfFreedom = positionsOfInterest.size();
           }
 
           elmNodeValues.addChild(elmLabels);
@@ -15834,13 +15897,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement sm = elementRoot.getFirstChildWithName(new QName(ns, "SimulationManager"));
       OMElement nt = sm.getFirstChildWithName(new QName(ns, "NumberOfThreads"));
       return Integer.parseInt(nt.getText());
-      
-    } catch(Exception e) {
+
+    } catch (Exception e) {
       System.out.println("Error in defining number of threads. Returning 1 as default.");
       return 1;
     }
   }
-  
+
   // END OF FILLFILEFROMMODEL
 
   /**
@@ -16110,10 +16173,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         Exception e = new Exception(validationMsg);
-        //IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-        //IConsole.println("Exception:\n" + e.getMessage());
-        //IConsole.setShow(true);
-        //IConsole.getConsole().setVisible(true);
+        // IConsole.println("Error reading Xml File: method readXmlFile(String
+        // filename)");
+        // IConsole.println("Exception:\n" + e.getMessage());
+        // IConsole.setShow(true);
+        // IConsole.getConsole().setVisible(true);
       }
       parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
@@ -16129,10 +16193,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // docElement=builder.getDocument();
       return elem;
     } catch (Exception e) {
-      //IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-      //IConsole.println("Exception:\n" + e.getLocalizedMessage());
-      //IConsole.setShow(true);
-      //IConsole.getConsole().setVisible(true);
+      // IConsole.println("Error reading Xml File: method readXmlFile(String
+      // filename)");
+      // IConsole.println("Exception:\n" + e.getLocalizedMessage());
+      // IConsole.setShow(true);
+      // IConsole.getConsole().setVisible(true);
       throw new Exception(e.getLocalizedMessage());
     }
   } // end of readXmlFile
@@ -16298,7 +16363,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public SimulationManager getSimulationManager() {
     return simulationManager;
   }
-  
+
   public void setSimulationManager(SimulationManager simulationManager) {
     this.simulationManager = simulationManager;
   }
@@ -16311,7 +16376,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setDataManager(ModelDataManager dm) {
     this.dataManager = dm;
   }
-  
+
   public void setElementRoot(OMElement elementRoot) {
     this.elementRoot = elementRoot;
   }

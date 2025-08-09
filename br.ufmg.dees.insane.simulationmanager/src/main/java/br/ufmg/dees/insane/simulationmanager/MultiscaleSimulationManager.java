@@ -554,7 +554,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     for (Element e : macro.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
         Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
-        SinglePhysicsMultiscaleSetuper.setModelForHomogenization(micro);
+        SinglePhysicsMultiscaleSetuper stp = (SinglePhysicsMultiscaleSetuper) this.setuper;
+        stp.setModelForHomogenization(micro);
       }
     }
   }
