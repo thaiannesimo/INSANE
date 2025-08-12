@@ -4550,7 +4550,7 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception the exception
    */
   public void update() throws Exception {
-    /*if (this.nStep == 6) {
+    /*if (this.nStep == 0) {
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
       List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
       initialCrackPoints.addAll(this.geometryHandler.cutPointsList);
@@ -4568,7 +4568,7 @@ public class SurfaceDiscontinuityByGfem {
       currentCrackFrontAdvance = this.prescribedCrackFrontAdvance;
     }
     if (this.nStep != 0) {
-      //this.setMeshDisplacedPoints();
+      this.setMeshDisplacedPoints();
       int countLoopPropagation = 0;
       boolean propagation = true;
       while (propagation) {
@@ -10438,10 +10438,12 @@ public class SurfaceDiscontinuityByGfem {
     ListIterator<Element> elms = this.getModel().getElementsList().listIterator();
     while (elms.hasNext()) {
       Element elm = elms.next();
-      Vector<IMatrix> points = ((Vector<IMatrix>)elm.getElementValues("mPoints"));
+      Vector<IMatrix> points = new Vector<IMatrix>();
+      points.addAll(((Vector<IMatrix>)elm.getElementValues("mPoints")));
       Vector<Integer> pointIsAbove = (Vector<Integer>) elm.getElementValues("mPointIsAbove");
       Vector<Double> mPointsR = (Vector<Double>) elm.getElementValues("mPointsR");
       Vector<Double> mPointsPhi = (Vector<Double>) elm.getElementValues("mPointsPhi");
+      ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")).clear();
       for (int i = 0; i < points.size(); i++) {
         IMatrix initialPosition = points.get(i);   
         double r = mPointsR.get(i);
@@ -10450,17 +10452,62 @@ public class SurfaceDiscontinuityByGfem {
         double[] pointGlobalCoords = {initialPosition.getElement(0, 0), initialPosition.getElement(1, 0), initialPosition.getElement(2, 0)};
         IMatrix pointDisplacement = this.giveMeDisplacement(pointGlobalCoords, elm, pointAbove, r, phi);
         IMatrix xDisplaced = initialPosition.add2(pointDisplacement.scale2(this.getDisplacedMeshScaleFactor()));
-        ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")).set(i, xDisplaced);
+        ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")).add(xDisplaced);
       }
       
-      elm.setElementValues("previous_mPointsDisplaced", ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")));
-      elm.setElementValues("previous_mTriangleAbove", ((Vector<Integer>) elm.getElementValues("mTriangleAbove")));
-      elm.setElementValues("previous_mConnectTriangle", (Vector<IMatrix>) elm.getElementValues("mConnectTriangle"));
-      elm.setElementValues("previous_mPoints", (Vector<IMatrix>) elm.getElementValues("mPoints"));
-      elm.setElementValues("previous_mTriangleInFaceId", (Vector<Integer>) elm.getElementValues("mTriangleInFaceId"));
-      elm.setElementValues("previous_mNeighboursOfFaces", (int[][]) elm.getElementValues("mNeighboursOfFaces"));
-      elm.setElementValues("previous_mTetrahedronIsSeparated", (int)elm.getElementValues("mTetrahedronIsSeparated"));
-      elm.setElementValues("previous_mTetrahedronIsPartiallySeparated", (int)elm.getElementValues("mTetrahedronIsPartiallySeparated")); 
+      if (elm.getElementValues().containsKey("previous_mPointsDisplaced")) {
+        ((Vector<IMatrix>) elm.getElementValues("previous_mPointsDisplaced")).clear();
+        ((Vector<IMatrix>) elm.getElementValues("previous_mPointsDisplaced")).addAll((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced"));
+      } else {
+        Vector<IMatrix> previous_mPointsDisplaced = new Vector<IMatrix>();
+        previous_mPointsDisplaced.addAll((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced"));
+        elm.setElementValues("previous_mPointsDisplaced", previous_mPointsDisplaced);
+      }
+      
+      if (elm.getElementValues().containsKey("previous_mTriangleAbove")) {
+        ((Vector<Integer>) elm.getElementValues("previous_mTriangleAbove")).clear();
+        ((Vector<Integer>) elm.getElementValues("previous_mTriangleAbove")).addAll(((Vector<Integer>) elm.getElementValues("mTriangleAbove")));
+      } else {
+        Vector<Integer> previous_mTriangleAbove = new Vector<Integer>();
+        previous_mTriangleAbove.addAll(((Vector<Integer>) elm.getElementValues("mTriangleAbove")));
+        elm.setElementValues("previous_mTriangleAbove", previous_mTriangleAbove);
+      }
+      
+      if (elm.getElementValues().containsKey("previous_mConnectTriangle")) {
+        ((Vector<IMatrix>) elm.getElementValues("previous_mConnectTriangle")).clear();
+        ((Vector<IMatrix>) elm.getElementValues("previous_mConnectTriangle")).addAll((Vector<IMatrix>) elm.getElementValues("mConnectTriangle"));
+      } else {
+        Vector<IMatrix> previous_mConnectTriangle = new Vector<IMatrix>();
+        previous_mConnectTriangle.addAll((Vector<IMatrix>) elm.getElementValues("mConnectTriangle"));
+        elm.setElementValues("previous_mConnectTriangle", previous_mConnectTriangle);
+      }
+      
+      if (elm.getElementValues().containsKey("previous_mPoints")) {
+        ((Vector<IMatrix>) elm.getElementValues("previous_mPoints")).clear();
+        ((Vector<IMatrix>) elm.getElementValues("previous_mPoints")).addAll((Vector<IMatrix>) elm.getElementValues("mPoints"));
+      } else {
+        Vector<IMatrix> previous_mPoints = new Vector<IMatrix>();
+        previous_mPoints.addAll((Vector<IMatrix>) elm.getElementValues("mPoints"));
+        elm.setElementValues("previous_mPoints", previous_mPoints);
+      }
+      
+      if (elm.getElementValues().containsKey("previous_mTriangleInFaceId")) {
+        ((Vector<Integer>) elm.getElementValues("previous_mTriangleInFaceId")).clear();
+        ((Vector<Integer>) elm.getElementValues("previous_mTriangleInFaceId")).addAll((Vector<Integer>) elm.getElementValues("mTriangleInFaceId"));
+      } else {
+        Vector<Integer> previous_mTriangleInFaceId = new Vector<Integer>();
+        previous_mTriangleInFaceId.addAll((Vector<Integer>) elm.getElementValues("mTriangleInFaceId"));
+        elm.setElementValues("previous_mTriangleInFaceId", previous_mTriangleInFaceId);
+      }
+      
+      int[][] previous_mNeighboursOfFaces = (int[][]) elm.getElementValues("mNeighboursOfFaces");
+      elm.setElementValues("previous_mNeighboursOfFaces", previous_mNeighboursOfFaces);
+      
+      int previous_mTetrahedronIsSeparated = (int) elm.getElementValues("mTetrahedronIsSeparated");
+      elm.setElementValues("previous_mTetrahedronIsSeparated", previous_mTetrahedronIsSeparated);
+      
+      int previous_mTetrahedronIsPartiallySeparated = (int) elm.getElementValues("mTetrahedronIsPartiallySeparated");
+      elm.setElementValues("previous_mTetrahedronIsPartiallySeparated", previous_mTetrahedronIsPartiallySeparated); 
     }
   }
 

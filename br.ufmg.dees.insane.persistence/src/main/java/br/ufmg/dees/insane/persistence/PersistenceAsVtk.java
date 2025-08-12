@@ -144,7 +144,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
           //fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
         } else {
           fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
-          //fillVtkFilesFromDisplacedMesh(nStep);
+          fillVtkFilesFromDisplacedMesh(nStep);
           //fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkEnrichedNodesFileFromSurfaceDiscontinuity(nStep);
           //fillVtkNormalVectorsFileFromSurfaceDiscontinuity(nStep);
