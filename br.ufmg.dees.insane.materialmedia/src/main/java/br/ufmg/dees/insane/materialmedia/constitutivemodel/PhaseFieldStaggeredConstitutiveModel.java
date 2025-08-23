@@ -32,6 +32,8 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   
   public static final String CDF = "CDF";
   
+  public static final String E_DEGRADATION = "E_DEGRADATION";
+  
   public static boolean historicSolver;
     
   @Override
@@ -117,6 +119,8 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.CDF, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.E_DEGRADATION,0.0);
+
   }
   
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
@@ -127,6 +131,7 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y));
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, cv.get(PhaseFieldStaggeredConstitutiveModel.Y));
     previous.put(PhaseFieldStaggeredConstitutiveModel.CDF, cv.get(PhaseFieldStaggeredConstitutiveModel.CDF));
+    previous.put(PhaseFieldStaggeredConstitutiveModel.E_DEGRADATION, cv.get(PhaseFieldStaggeredConstitutiveModel.E_DEGRADATION));
   }
   
   public String[] getConstitutiveVariablesLabels() {

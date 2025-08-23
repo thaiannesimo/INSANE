@@ -273,6 +273,19 @@ public class StgPfMieheConstModel extends PhaseFieldStaggeredConstitutiveModel {
     previous.put(StgPfMieheConstModel.ACTIVE_TR_STRAINS, cv.get(StgPfMieheConstModel.ACTIVE_TR_STRAINS));
   }
   
+  public String[] getConstitutiveVariablesLabels() {
+    return new String[] {
+        StgPfMieheConstModel.Y_MAX, 
+        StgPfMieheConstModel.Y,
+        StgPfMieheConstModel.CDF,
+        StgPfMieheConstModel.E_DEGRADATION,
+        StgPfMieheConstModel.PSI0_NEGATIVE,
+        StgPfMieheConstModel.PSI0_POSITIVE,
+        StgPfMieheConstModel.PHI_X,
+        StgPfMieheConstModel.PHI_Y,
+    };
+    }; 
+  
   /**
    * This method mounts fourth-order constitutive tangent tensor.
    * @param am Analysis Model.

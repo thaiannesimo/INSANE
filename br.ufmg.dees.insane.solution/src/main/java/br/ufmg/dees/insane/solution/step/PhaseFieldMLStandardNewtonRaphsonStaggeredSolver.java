@@ -28,6 +28,15 @@ import tech.tablesaw.api.Row;
 import tech.tablesaw.api.StringColumn;
 import tech.tablesaw.api.Table;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.time.Instant;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+
 /**
  * This class
  * 
@@ -39,67 +48,139 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 
   private static final long serialVersionUID = 1L;
 
+  
+  //=== helpers de CSV ===
+  private static final Object CSV_LOCK = new Object();
+  private static final Path LOG_DIR = Paths.get(System.getProperty("user.home"), "phasefield-logs");
+  private static final Path SUMMARY_CSV = LOG_DIR.resolve("convergence_summary.csv");
+  private static final Path ITER_CSV    = LOG_DIR.resolve("convergence_iterations.csv");
+  
+  private static void ensureCsvWithHeader(Path path, String header) throws IOException {
+     if (!Files.exists(path)) {
+         Files.createDirectories(path.getParent());
+         try (BufferedWriter w = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
+                 StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+             w.write(header);
+             w.newLine();
+         }
+     }
+  }
+  
+  private static void appendCsvRow(Path path, String row) throws IOException {
+     synchronized (CSV_LOCK) {
+         try (BufferedWriter w = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
+                 StandardOpenOption.CREATE, StandardOpenOption.APPEND, StandardOpenOption.WRITE)) {
+             w.write(row);
+             w.newLine();
+         }
+     }
+  }
+
   @SuppressWarnings("rawtypes")
   protected void convergePhaseField() throws Exception {
+    
+    
+    
+    // cria arquivos com cabeçalho na 1ª vez
+    ensureCsvWithHeader(SUMMARY_CSV, "step, inter_proc,timestamp,invocation_id,converged,iterations,total_ms");
+    ensureCsvWithHeader(ITER_CSV,    "step, inter_proc,timestamp,invocation_id,iteration,iter_ms");
+
+    final String invocationId = UUID.randomUUID().toString();
+    final long tStart = System.nanoTime();
+    int itersUsed = 0;
+    boolean convergedThisCall = false;
+
     for (int i = 0; i < numMaxIterations; i++) {
-      // chamar o ml
-      IVector xFiPrevius = ((PhaseFieldAssembler) assembler).getXufi();
-      xFiPrevius.scale(-1);
-      Table toml = getExtrapolatedValues();
-      toml = toml.sortOn("node_id");
+        long iterStart = System.nanoTime();  // <<< INICIALIZA AQUI, ANTES DE QUALQUER TRY
+        try {
+            // ===== sua lógica da iteração =====
+            IVector xFiPrevius = ((PhaseFieldAssembler) assembler).getXufi();
+            xFiPrevius.scale(-1);
+            Table toml = getExtrapolatedValues().sortOn("node_id");
 
-      // Initialize Python session manager with a pool size of 1
-      try (PythonSessionManager sessionManager = PythonSessionManager.getInstance(1)) {
+            try (PythonSessionManager sessionManager = PythonSessionManager.getInstance(1)) {
+                SharedInterpreter interpreter = sessionManager.getInterpreter();
 
-        SharedInterpreter interpreter = sessionManager.getInterpreter();
+                try (TablesawTableToDataFrameBinder strainsBinder =
+                         new TablesawTableToDataFrameBinder(interpreter, "strains")) {
 
-        try (TablesawTableToDataFrameBinder strainsBinder = new TablesawTableToDataFrameBinder(interpreter, "strains")) {
+                    NumpyToJavaArrayBinder<double[]> phaseField =
+                        new NumpyToJavaArrayBinder<>(interpreter, "phase_field", double[].class);
 
-          NumpyToJavaArrayBinder<double[]> phaseField = new NumpyToJavaArrayBinder<double[]>(interpreter, "phase_field", double[].class);
+                    String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
 
-          String path = "C:\\Users\\Saulo\\UFMG\\doc\\collaboration\\Adalberto\\MLP_PF\\exp_03\\pf_prediction_pipeline.ins";
+                    try (@SuppressWarnings("unchecked")
+                         MLPredictorEngine ml = new MLPredictorEngine(path, interpreter, strainsBinder, phaseField)) {
 
-          try (@SuppressWarnings("unchecked")
-          MLPredictorEngine ml = new MLPredictorEngine(path, interpreter, strainsBinder, phaseField)) {
-            // Convert the Java HashMap to a Python DataFrame
-            strainsBinder.update(toml);
-            ml.predict();
+                        strainsBinder.update(toml);
+                        ml.predict();
 
-            double[] pf = phaseField.getPythonValue();
-            xFi = new IVector(pf);
-            dxFi = xFi.add2(xFiPrevius);
+                        double[] pf = phaseField.getPythonValue();
+                        Objects.requireNonNull(pf, "Predição phase_field veio nula");
 
-            String dfName = strainsBinder.getPythonVariableName();
-            // Execute Python commands to display and process the DataFrame
-            interpreter.exec(String.format("print('DataFrame %s contents:')", dfName));
-            interpreter.exec(String.format("print(%s)", dfName));
-            // Capture Python stdout
-            String output = getPythonOutput(interpreter);
-            System.out.println("Python Output:\n" + output);
-            System.out.println("Campos de Fase previsto via ML:\n");
-            System.out.println(Arrays.toString(pf));
+                        xFi = new IVector(pf);
+                        dxFi = xFi.add2(xFiPrevius);
+                    } finally {
+                        sessionManager.releaseInterpreter(interpreter);
+                    }
+                }
+            }
 
-          } finally {
-            sessionManager.releaseInterpreter(interpreter);
-          }
+            ((PhaseFieldAssembler) assembler).setXufi(xFi);
+            this.setFiConvergence();
+            this.hasChanged();
+            this.setChanged();
+            this.notifyObservers();
 
         } catch (Exception e) {
-          e.printStackTrace();
+            // registra stacktrace, mas ainda assim mede e loga o tempo da iteração
+            e.printStackTrace();
+        } finally {
+            // mede e grava o tempo da iteração SEMPRE
+            long iterMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - iterStart);
+            itersUsed = i + 1;
+            try {
+                String rowIter = String.join(",",
+                        Integer.toString(this.stepCount),
+                        Integer.toString(this.getCurrentIteration()),
+                        Instant.now().toString(),
+                        invocationId,
+                        Integer.toString(itersUsed),
+                        Long.toString(iterMs)
+                );
+                appendCsvRow(ITER_CSV, rowIter);
+            } catch (IOException ioe) {
+                ioe.printStackTrace();
+            }
         }
-        ((PhaseFieldAssembler) assembler).setXufi(xFi);
-        this.setFiConvergence();
-        this.hasChanged();
-        this.setChanged();
-        this.notifyObservers();
+
+        // condição de parada após a iteração
         if (!convResultFi) {
-          currentIterationFi++;
+            currentIterationFi++;
         } else {
-          ((PhaseFieldAssembler) assembler).getPfFp();
-          this.initialXFi = this.xFi;
-          currentIterationFi = 1;
-          break;
+            ((PhaseFieldAssembler) assembler).getPfFp();
+            this.initialXFi = this.xFi;
+            currentIterationFi = 1;
+            convergedThisCall = true;
+            break;
         }
-      }
+    }
+
+    // resumo da invocação (total)
+    long totalMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - tStart);
+    try {
+        String rowSum = String.join(",",
+              Integer.toString(this.stepCount),
+                Integer.toString(this.getCurrentIteration()),
+                Instant.now().toString(),
+                invocationId,
+                Boolean.toString(convergedThisCall),
+                Integer.toString(itersUsed),
+                Long.toString(totalMs)
+        );
+        appendCsvRow(SUMMARY_CSV, rowSum);
+    } catch (IOException ioe) {
+        ioe.printStackTrace();
     }
   }
 
@@ -144,10 +225,18 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
       pointValues[i] = strainMatrix;
 
     }
-
-    IMatrix interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
-
-    return interpolatedValues;
+      IMatrix interpolatedValues;
+      if (points.length<2) {
+        if (points.length==1) {
+          interpolatedValues = pointValues[0];
+        } else {
+          interpolatedValues = pointValues[0];
+        }
+      }else {
+        interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
+      }
+      
+      return interpolatedValues;
   }
 
   private Table getElementNodesTable() {
@@ -245,13 +334,16 @@ public class PhaseFieldMLStandardNewtonRaphsonStaggeredSolver extends PhaseField
 
     for (Node node : this.assembler.getModel().getNodesList()) {
       IMatrix values = calculateExtrapolatedResults(node, elmNodes, integrationPoints, ve);
-
-      nodeIds.add(((IntPointValues) node.getNodeValues(node.ADDITIONAL_EQUATIONS)).getIntPointValue(0));
-      strain_xx.add(values.getElement(0, 0));
-      strain_yy.add(values.getElement(1, 0));
-      strain_xy.add(values.getElement(2, 0));
-      cdf.add(values.getElement(0, 1));
-      cdfMax.add(values.getElement(0, 2));
+      int nodeId = ((IntPointValues) node.getNodeValues(node.ADDITIONAL_EQUATIONS)).getIntPointValue(0);
+      
+      if (nodeId>0) {
+        nodeIds.add(nodeId);
+        strain_xx.add(values.getElement(0, 0));
+        strain_yy.add(values.getElement(1, 0));
+        strain_xy.add(values.getElement(2, 0));
+        cdf.add(values.getElement(0, 1));
+        cdfMax.add(values.getElement(0, 2));
+      }
     }
 
     Table table = Table.create("NodesStrains").addColumns(DoubleColumn.create("node_id", nodeIds), DoubleColumn.create("strain_xx", strain_xx), DoubleColumn.create("strain_yy", strain_yy),

@@ -10,9 +10,24 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.time.Instant;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 /**
  * This class calculates a step using the standard newton raphson method, for a phase field staggered solver.
@@ -33,6 +48,34 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   protected boolean convResultFi;
   private boolean bothConvergence;
   private double globalTolerance;
+  
+  
+  //=== helpers de CSV ===
+  private static final Object CSV_LOCK = new Object();
+  private static final Path LOG_DIR = Paths.get(System.getProperty("user.home"), "phasefield-logs");
+  private static final Path SUMMARY_CSV = LOG_DIR.resolve("convergence_summary.csv");
+  private static final Path ITER_CSV    = LOG_DIR.resolve("convergence_iterations.csv");
+  
+  private static void ensureCsvWithHeader(Path path, String header) throws IOException {
+     if (!Files.exists(path)) {
+         Files.createDirectories(path.getParent());
+         try (BufferedWriter w = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
+                 StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+             w.write(header);
+             w.newLine();
+         }
+     }
+  }
+  
+  private static void appendCsvRow(Path path, String row) throws IOException {
+     synchronized (CSV_LOCK) {
+         try (BufferedWriter w = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
+                 StandardOpenOption.CREATE, StandardOpenOption.APPEND, StandardOpenOption.WRITE)) {
+             w.write(row);
+             w.newLine();
+         }
+     }
+  }
   
 
   public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
@@ -155,8 +198,19 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * @throws Exception
    */
   protected void convergePhaseField() throws Exception {
-    for (int i = 0; i < numMaxIterations; i++) {
+    
+    // cria arquivos com cabeçalho na 1ª vez
+    ensureCsvWithHeader(SUMMARY_CSV, "step, inter_proc,timestamp,invocation_id,converged,iterations,total_ms");
+    ensureCsvWithHeader(ITER_CSV,    "step, inter_proc,timestamp,invocation_id,iteration,iter_ms");
 
+    final String invocationId = UUID.randomUUID().toString();
+    final long tStart = System.nanoTime();
+    int itersUsed = 0;
+    boolean convergedThisCall = false;
+    
+    for (int i = 0; i < numMaxIterations; i++) {
+      long iterStart = System.nanoTime();  // <<< INICIALIZA AQUI, ANTES DE QUALQUER TRY
+      try {
       // iterations phase field
       xFi = ((PhaseFieldAssembler) assembler).getXufi();
       initialXFi = xFi;
@@ -174,6 +228,30 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
+      
+    } catch (Exception e) {
+      // registra stacktrace, mas ainda assim mede e loga o tempo da iteração
+      e.printStackTrace();
+  } finally {
+      // mede e grava o tempo da iteração SEMPRE
+      long iterMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - iterStart);
+      itersUsed = i + 1;
+      try {
+          String rowIter = String.join(",",
+                  Integer.toString(this.stepCount),
+                  Integer.toString(this.getCurrentIteration()),
+                  Instant.now().toString(),
+                  invocationId,
+                  Integer.toString(itersUsed),
+                  Long.toString(iterMs)
+          );
+          appendCsvRow(ITER_CSV, rowIter);
+      } catch (IOException ioe) {
+          ioe.printStackTrace();
+      }
+  }
+
+      
       if (!convResultFi) {
         currentIterationFi++;
       } else {
@@ -181,6 +259,22 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         currentIterationFi = 1;
         break;
       }
+    }
+    // resumo da invocação (total)
+    long totalMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - tStart);
+    try {
+        String rowSum = String.join(",",
+              Integer.toString(this.stepCount),
+                Integer.toString(this.getCurrentIteration()),
+                Instant.now().toString(),
+                invocationId,
+                Boolean.toString(convergedThisCall),
+                Integer.toString(itersUsed),
+                Long.toString(totalMs)
+        );
+        appendCsvRow(SUMMARY_CSV, rowSum);
+    } catch (IOException ioe) {
+        ioe.printStackTrace();
     }
   }
   

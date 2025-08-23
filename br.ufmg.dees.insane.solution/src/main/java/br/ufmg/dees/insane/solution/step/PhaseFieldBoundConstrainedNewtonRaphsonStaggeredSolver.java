@@ -10,7 +10,14 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 
-
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.time.Instant;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 /**
  * This class overrides the convergePhaseField method in order to use the Bound-constrained solution.
  * @author Rafael Bayao
@@ -21,6 +28,12 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
 
 
   private static final long serialVersionUID = 1L;
+  
+  //=== helpers de CSV ===
+  private static final Object CSV_LOCK = new Object();
+  private static final Path LOG_DIR = Paths.get(System.getProperty("user.home"), "phasefield-logs");
+  private static final Path SUMMARY_CSV = LOG_DIR.resolve("convergence_summary_PhaseFieldBoundConstrained.csv");
+  private static final Path ITER_CSV    = LOG_DIR.resolve("convergence_iterations_PhaseFieldBoundConstrained.csv");
   
   //Stock the index of the corresponding set 
   private ArrayList<Integer> activeSetIndex = new ArrayList<>();
@@ -50,8 +63,19 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
 
   @Override
   protected void convergePhaseField() throws Exception {
+    
+    // cria arquivos com cabeçalho na 1ª vez
+    ensureCsvWithHeader(SUMMARY_CSV, "step, inter_proc,timestamp,invocation_id,converged,iterations,total_ms");
+    ensureCsvWithHeader(ITER_CSV,    "step, inter_proc,timestamp,invocation_id,iteration,iter_ms");
+
+    final String invocationId = UUID.randomUUID().toString();
+    final long tStart = System.nanoTime();
+    int itersUsed = 0;
+    boolean convergedThisCall = false;
+
     for (int i = 0; i < numMaxIterations; i++) {
-      
+      long iterStart = System.nanoTime();  // <<< INICIALIZA AQUI, ANTES DE QUALQUER TRY
+      try {
       //Reset the Active and Inactive index
       this.cleanSetsIndexes();
       
@@ -125,6 +149,29 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
+      
+      } catch (Exception e) {
+        // registra stacktrace, mas ainda assim mede e loga o tempo da iteração
+        e.printStackTrace();
+    } finally {
+        // mede e grava o tempo da iteração SEMPRE
+        long iterMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - iterStart);
+        itersUsed = i + 1;
+        try {
+            String rowIter = String.join(",",
+                    Integer.toString(this.stepCount),
+                    Integer.toString(this.getCurrentIteration()),
+                    Instant.now().toString(),
+                    invocationId,
+                    Integer.toString(itersUsed),
+                    Long.toString(iterMs)
+            );
+            appendCsvRow(ITER_CSV, rowIter);
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
+        }
+    }
+      
       if (!convResultFi) {
         currentIterationFi++;
         if (currentIterationFi == 80) {
@@ -137,6 +184,22 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       }
     }
     System.out.println("estorou iteraçoes");
+    // resumo da invocação (total)
+    long totalMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - tStart);
+    try {
+        String rowSum = String.join(",",
+              Integer.toString(this.stepCount),
+                Integer.toString(this.getCurrentIteration()),
+                Instant.now().toString(),
+                invocationId,
+                Boolean.toString(convergedThisCall),
+                Integer.toString(itersUsed),
+                Long.toString(totalMs)
+        );
+        appendCsvRow(SUMMARY_CSV, rowSum);
+    } catch (IOException ioe) {
+        ioe.printStackTrace();
+    }
   }
 
 
@@ -319,7 +382,28 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   }
 
 
+
   
+  private static void ensureCsvWithHeader(Path path, String header) throws IOException {
+     if (!Files.exists(path)) {
+         Files.createDirectories(path.getParent());
+         try (BufferedWriter w = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
+                 StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+             w.write(header);
+             w.newLine();
+         }
+     }
+  }
+  
+  private static void appendCsvRow(Path path, String row) throws IOException {
+     synchronized (CSV_LOCK) {
+         try (BufferedWriter w = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
+                 StandardOpenOption.CREATE, StandardOpenOption.APPEND, StandardOpenOption.WRITE)) {
+             w.write(row);
+             w.newLine();
+         }
+     }
+  }  
   
     
 }
