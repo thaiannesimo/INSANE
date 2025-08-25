@@ -101,6 +101,7 @@ private static final long serialVersionUID = 1L;
       try {
         K_Zi = assembler.getIncrementalCuu();
         K_coh_Zi = assembler.getCohesiveIncrementalCuu();
+        K_coh_Zi.negate();
         //f_int_Zi = K_Zi.mul(q_Zi);
         //f_int_Zi = assembler.getFp();
         //f_coh_Zi = assembler.getCohesiveFp();
@@ -113,8 +114,8 @@ private static final long serialVersionUID = 1L;
         this.computeS();
       } */
 
-      double sigmaTest = s.dot(q_Zi);
-      System.out.println("Sigma from S calculus = " + sigmaTest);
+      //double sigmaTest = s.dot(q_Zi);
+      //System.out.println("Sigma from S calculus = " + sigmaTest);
       
       this.getDqAndDelta_Lambda();
       
@@ -229,6 +230,7 @@ private static final long serialVersionUID = 1L;
       //f_int_Zi = K_Zi.mul(q_Zi);
       f_int_Zi = assembler.getFp();
       f_coh_Zi = assembler.getCohesiveFp();
+      f_coh_Zi.negate();
       this.f = f_int_Zi.sub2(f_coh_Zi);
       for (int i = 0; i < q_Zi.getSize(); i++) {
         r_Zi.setElement(i, this.f.getElement(i) - ref_Zi.getElement(i));

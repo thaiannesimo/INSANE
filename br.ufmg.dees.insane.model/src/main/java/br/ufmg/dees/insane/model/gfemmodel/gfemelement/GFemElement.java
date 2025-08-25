@@ -1498,8 +1498,8 @@ public class GFemElement extends ParametricElement {
           cont++;
         }
       }
-      globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
-      //globalDisplacementJump = nOnCrack.mul(totalVariables);
+      //globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
+      globalDisplacementJump = nOnCrack.mul(totalVariables);
     }
     return globalDisplacementJump;
   }

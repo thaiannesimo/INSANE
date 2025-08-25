@@ -200,6 +200,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <FixedCrackDirectionVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</FixedCrackDirectionVector>");
       text.println("        <ApplyAveragedAdvanceVector>" + Boolean.valueOf(false) + "</ApplyAveragedAdvanceVector>");
       text.println("        <IsSGFEM>" + Boolean.valueOf(false) + "</IsSGFEM>");
+      text.println("        <IsCohesiveCrackLengthControl>" + Boolean.valueOf(false) + "</IsCohesiveCrackLengthControl>");
       text.println("      </SurfaceDiscontinuity>");
       text.println("    </SurfaceDiscontinuityList>");
     }

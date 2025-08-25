@@ -106,14 +106,14 @@ private static final long serialVersionUID = 1L;
         this.computeS();
       } */
       
-      double sigmaTest = s.dot(q_ZB);
-      System.out.println("Sigma from S calculus = " + sigmaTest);
+      //double sigmaTest = s.dot(q_ZB);
+      //System.out.println("Sigma from S calculus = " + sigmaTest);
       
       this.getDqAndDelta_Lambda();
       
       is.setIterationCounter(currentIteration);
       double lf;
-      if (!cohesivePropagationWasStarted) {
+      if (!cohesivePropagationWasStarted || currentIteration == 1) {
         lf = is.getPredictor();
       } else {
         lf = delta_lambda_ZB;
@@ -161,8 +161,8 @@ private static final long serialVersionUID = 1L;
       sel.solveEquations();
       dq_ZB = sel.getXVector();
     } else {
-      IMatrix KT_ZB = K_ZB.sub2(K_coh_ZB);
-      //IMatrix KT_ZB = K_ZB.add2(K_coh_ZB);
+      //IMatrix KT_ZB = K_ZB.sub2(K_coh_ZB);
+      IMatrix KT_ZB = K_ZB.add2(K_coh_ZB);
       sel.setSystem(KT_ZB.scale2(-1.0), r_ZB);
       sel.solveEquations();
       dqb_ZB = sel.getXVector();
@@ -213,8 +213,8 @@ private static final long serialVersionUID = 1L;
       f_coh_ZB = assembler.getCohesiveFp();
       f_int_ZB = assembler.getFp();
       //f_int_ZB = K_ZB.mul(q_ZB);
-      this.f = f_int_ZB.sub2(f_coh_ZB);
-      //this.f = f_int_ZB.add2(f_coh_ZB);
+      //this.f = f_int_ZB.sub2(f_coh_ZB);
+      this.f = f_int_ZB.add2(f_coh_ZB);
       r_ZB.sub(this.f, ref_ZB);
       //r_ZB.sub(this.f ,f_ext_ZB.scale2(loadFactorTotal));
     } else {

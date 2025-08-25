@@ -500,6 +500,11 @@ public class SurfaceDiscontinuityByGfem {
    * True if is Stable GFEM or false if is standard GFEM.
    */
   private boolean isSGFEM;
+  
+  /**
+   * True if the problem is controled by cohesive crack length (cohesive crack opening) or false if it isn't.
+   */
+  private boolean isCohesiveCrackLengthControl;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -533,7 +538,7 @@ public class SurfaceDiscontinuityByGfem {
       double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, double[] globalCrackFrontNormalVector,
       boolean isCohesiveCrack, double prescribedCrackFrontAdvance, 
       double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, 
-      double[] polynomialEnrichmentRegionVertex2, boolean applyAveragedAdvanceVector, boolean isSGFEM) {
+      double[] polynomialEnrichmentRegionVertex2, boolean applyAveragedAdvanceVector, boolean isSGFEM, boolean isCohesiveCrackLengthControl) {
     this.phiCCWAboveFactor = phiCCWAboveFactor;
     this.label = label;
     this.solid = solid;
@@ -589,8 +594,8 @@ public class SurfaceDiscontinuityByGfem {
     parZ.add(1);
     parZ.add(2);*/
     this.polyEnrichment.setEnrichmentParameters(parX, parY, parZ);
-    //this.signEnrichment = new SignEnrichment3D();
-    this.signEnrichment = new ShiftedHeaviside3D();
+    this.signEnrichment = new SignEnrichment3D();
+    //this.signEnrichment = new ShiftedHeaviside3D();
     this.signEnrichment.setEnrichmentParameters(parX, parY, parZ);
     this.computeCrackDirectionUsingSiFs = false;
     if (isCohesiveCrack) {
@@ -604,7 +609,7 @@ public class SurfaceDiscontinuityByGfem {
       ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
       this.numberOfBranchFunctions = 4;
     }
-    
+
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
     this.branchFunctionEnrichedNodes = new ArrayList<Node>();
@@ -647,14 +652,14 @@ public class SurfaceDiscontinuityByGfem {
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrack2DQuad = new TriangularAreaGaussPoint();
       cohesiveCrack3DQuad = new VolumeGaussPoint();
-      //cohesiveCrackIntegrationOrder = 3;
-      cohesiveCrackIntegrationOrder = 1;
+      cohesiveCrackIntegrationOrder = 3;
+      //cohesiveCrackIntegrationOrder = 1;
       cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
@@ -677,6 +682,7 @@ public class SurfaceDiscontinuityByGfem {
       this.branchEnrichment = new StableEnrichmentType(this.branchEnrichment);
       ((StableEnrichmentType) this.branchEnrichment).setK(0.1);
     }
+    this.isCohesiveCrackLengthControl = isCohesiveCrackLengthControl; 
   }
   
   /**
@@ -4550,23 +4556,24 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception the exception
    */
   public void update() throws Exception {
-    /*if (this.nStep == 0) {
-      //////////////////////////////////////////////////////////////////////////////////////////////////////////
-      List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
-      initialCrackPoints.addAll(this.geometryHandler.cutPointsList);
-      Polyhedron_3 initialCrack = this.geometryHandler.advancingFrontSurfaceReconstruction(initialCrackPoints);
-      buildInitialCohesiveCrack(initialCrack, 0); 
-      //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    } */
-    if (this.computeCrackDirectionUsingSiFs == false) {
-      if (this.currentCrackLength >= 0.4 * this.totalCrackLength) {
-        this.computeCrackDirectionUsingSiFs = true;
-      }
-    } 
     double currentCrackFrontAdvance = this.standardCrackFrontAdvance;
     if (this.prescribedCrackFrontAdvance > 0) {
       currentCrackFrontAdvance = this.prescribedCrackFrontAdvance;
     }
+    if (this.nStep == 0) {
+      //////////////////////////////////////////////////////////////////////////////////////////////////////////
+      /*List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
+      initialCrackPoints.addAll(this.geometryHandler.cutPointsList);
+      Polyhedron_3 initialCrack = this.geometryHandler.advancingFrontSurfaceReconstruction(initialCrackPoints);
+      buildInitialCohesiveCrack(initialCrack, 0); */
+      //////////////////////////////////////////////////////////////////////////////////////////////////////////
+      this.currentCrackLength = currentCrackFrontAdvance;
+    } 
+    /*if (this.computeCrackDirectionUsingSiFs == false) {
+      if (this.currentCrackLength >= 0.33 * this.totalCrackLength) {
+        this.computeCrackDirectionUsingSiFs = true;
+      }
+    } */
     if (this.nStep != 0) {
       this.setMeshDisplacedPoints();
       int countLoopPropagation = 0;
@@ -4591,6 +4598,12 @@ public class SurfaceDiscontinuityByGfem {
           System.out.println("Current crack length = " + this.currentCrackLength);
           System.out.println("Total crack length = " + this.totalCrackLength);
           
+          if (this.computeCrackDirectionUsingSiFs == false) {
+            if (this.currentCrackLength >= 0.2 * this.totalCrackLength) {
+              this.computeCrackDirectionUsingSiFs = true;
+            }
+          }
+          
           if (this.computeCrackDirectionUsingSiFs == true) {
             // Computation of SIFs
             computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
@@ -4610,6 +4623,8 @@ public class SurfaceDiscontinuityByGfem {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
             if (this.computeCrackDirectionUsingSiFs == true) {
+              // Computation of SIFs
+              //computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
               double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
               double phi = 0;
               double psi = 0;
@@ -4720,7 +4735,7 @@ public class SurfaceDiscontinuityByGfem {
               this.removePointsFromList(this.updatedSurfaceVerticesOutside, previousSurfaceTipPoints);
               int lastPosition = this.polyhedron3List.size() - 1;
               this.polyhedron3List.remove(lastPosition);
-              currentCrackFrontAdvance = 0.5 * currentCrackFrontAdvance;
+              currentCrackFrontAdvance = 1.05 * currentCrackFrontAdvance;
               // slightly adjust the crack propagation direction in order to solve the geometry problem
               System.out.println("There was treatment of the surface discontinuity geometry!!!");
             }
@@ -4858,7 +4873,6 @@ public class SurfaceDiscontinuityByGfem {
 
           if (this.isCohesiveCrack) {
             buildCohesiveCrack(newCrackFrontOutside, countLoopPropagation);
-            //propagation = false;
           }
 
           System.out.print("Updated surface tip vertices labels: ");
@@ -4867,20 +4881,18 @@ public class SurfaceDiscontinuityByGfem {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             System.out.print(currentTipVertex.getLabel() + " ");
           }
-
-          ////////////temporary test - begin 
-          //propagation = false;
-          ////////////temporary test - end
           
           if (this.isCohesiveCrack()) {
             if (!this.cohesivePropagationWasStarted) {
               this.cohesivePropagationWasStarted = true;
-              firstCohesivePropagationIsOver = true;
             }
-            /*if (firstCohesivePropagationIsOver) {
+            if (isCohesiveCrackLengthControl && firstCohesivePropagationIsOver) {
               propagation = false;
-            } */
+            } 
           }
+          
+          // To maintain accuracy in calculating the crack direction, the crack can only advance once at each step.
+          propagation = false;
           
           System.out.println();
           System.out.println("Step: " + nStep + "  - crack propagation: " + countLoopPropagation);
@@ -6645,11 +6657,14 @@ public class SurfaceDiscontinuityByGfem {
         } 
       }
     }
+    int nVerticesForDCMComputation = 0;
+    int nVerticesWithZeroDCMPoints = 0;
     List<Vertex> listOfVerticesWithNegativeSIF = new ArrayList<Vertex>();
     vertices = this.getSurfaceTip().listIterator();
     while (vertices.hasNext()) {
       Vertex vertex = vertices.next();
       if ((vertex.isInsideBoundaries() && !vertex.isOnBoundary()) || (vertex.isOnBoundary() && this.nStep == 0)) {
+        nVerticesForDCMComputation++;
         DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
         dcm.setG(transverseElasticityModulus);
         dcm.setKapa(kapa);
@@ -6773,6 +6788,9 @@ public class SurfaceDiscontinuityByGfem {
         } 
         if (!dataPoints.isEmpty()) {
           this.addDataPoints(Integer.valueOf(vertex.getLabel()), dataPoints);
+        } else {
+          System.out.println("Vertex " + vertex.getLabel() + " has no DCM points");
+          nVerticesWithZeroDCMPoints++;
         }
         dcm.computeSiFs();
         double k1 = dcm.getK1();
@@ -6794,6 +6812,12 @@ public class SurfaceDiscontinuityByGfem {
         sIFs[2] = 0;
         sIFsAtVertices.put(vertex, sIFs);
       }
+    }
+    
+    // if vertices has no DCM points, changes the method used for crack direction computation from SIFs to averaged stresses
+    if (nVerticesWithZeroDCMPoints > 0 && nVerticesWithZeroDCMPoints > 0.5 * nVerticesForDCMComputation) {
+      this.computeCrackDirectionUsingSiFs = false;
+      System.out.println("Very few DCM points: the crack direction will be computed WITH averaged stresses");
     }
     
     // if a vertex has a negative SIF0, computes the averaged SIF0 and applies to it
@@ -7410,6 +7434,7 @@ public class SurfaceDiscontinuityByGfem {
    * @param prescribedAdvance the prescribed surface discontinuity front advance
    */
   private void computeAdvanceVectors(double prescribedAdvance) {
+    int nVerticesWithCrackDirectionVectorShifted = 0;
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
@@ -7443,6 +7468,7 @@ public class SurfaceDiscontinuityByGfem {
       double testConormalDirectionVector = previousConormalDirectionVector.dot(crackDirectionVector);
       if (testConormalDirectionVector < 0) {
         crackDirectionVector = crackDirectionVector.scale2(-1.0);
+        nVerticesWithCrackDirectionVectorShifted++;
       } 
       IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
       if (!providedCrackDirectionVector.isZero(1.0e-8)) {
@@ -7451,14 +7477,20 @@ public class SurfaceDiscontinuityByGfem {
       currentTipVertex.setAdvanceVectorDj(crackDirectionVector);
       this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
     }
+    
+    if (nVerticesWithCrackDirectionVectorShifted > 0) {
+      System.out.println("The crack direction vector was multiplied by (-1) for " + nVerticesWithCrackDirectionVectorShifted + " vertices");
+      System.out.println("The LEFM criterion with SIFs computation may be not suitable for crack direction computation");
+    }
+    
     if (applyAveragedAdvanceVector) {
       averageAdvanceVectorForAllTipVertices();
     }
     currentTipVertices = this.getSurfaceTip().listIterator();
     boolean stop = false;
-    while (currentTipVertices.hasNext()) {
+    while (currentTipVertices.hasNext() && !stop) {
       Vertex currentTipVertex = currentTipVertices.next();
-      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary() && !stop) {
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
         this.surfaceGeometry.setReferenceVertexFromPreviousTip(currentTipVertex);
         stop = true;
       }
@@ -7731,16 +7763,18 @@ public class SurfaceDiscontinuityByGfem {
   public boolean verifiesPropagationCriterion(double ft, double currentCrackFrontAdvance, boolean propagation) throws Exception {
     boolean result = false;
     if (this.isCohesiveCrack) {
-      /*if (firstCohesivePropagationIsOver) {
-        result = true;
+      if (isCohesiveCrackLengthControl) {
+        if (firstCohesivePropagationIsOver) {
+          result = true;
+        } else {
+          result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
+          if (this.cohesivePropagationWasStarted && result == false) {
+            firstCohesivePropagationIsOver = true;
+          } 
+        } 
       } else {
         result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
-        if (this.cohesivePropagationWasStarted && result == false) {
-          firstCohesivePropagationIsOver = true;
-        } 
-      } */
-      result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
-      
+      } 
     } else {
       result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
       //result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
@@ -7960,7 +7994,7 @@ public class SurfaceDiscontinuityByGfem {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= 0.95 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.9 * numberOfTipVertices);
+    result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.9 * numberOfTipVertices);
     //result = averagedSigma1 >= 0.95 * tensileStrength;
     //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
@@ -10026,8 +10060,8 @@ public class SurfaceDiscontinuityByGfem {
             cohesiveCrackIntegrationPoint.init();
             // Setting of the triangular facet into the mesh free map of this integration point
             cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
-            /*Boolean b = false;
-            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); */
+            Boolean b = false;
+            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
             crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
             
             k++;

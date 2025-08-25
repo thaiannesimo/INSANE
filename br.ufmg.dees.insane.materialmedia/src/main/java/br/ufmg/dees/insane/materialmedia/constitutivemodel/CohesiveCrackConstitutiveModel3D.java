@@ -99,6 +99,8 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
    * The intermediate crack shear stiffness used in this constitutive model
    */
   public static final String INTERMEDIATE_CRACK_SHEAR_STIFFNESS = "dkappa1";
+  
+  public static final String IS_TRACTION_FREE = "IS_TRACTION_FREE";
 
   /**
    * The default constructor of this class.
@@ -138,6 +140,7 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     previous.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
     previous.put(CohesiveCrackConstitutiveModel3D.HAVECHANGED, Integer.valueOf(0));
     previous.put(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES, new IVector(2));
+    previous.put(CohesiveCrackConstitutiveModel3D.IS_TRACTION_FREE, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
     cv.put(CohesiveCrackConstitutiveModel3D.KAPPA, Double.valueOf(0));
     cv.put(CohesiveCrackConstitutiveModel3D.PROVIDED_KAPA, Double.valueOf(0));
@@ -149,6 +152,7 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     cv.put(CohesiveCrackConstitutiveModel3D.ISCLOSED, Boolean.valueOf(false));
     cv.put(CohesiveCrackConstitutiveModel3D.HAVECHANGED, Integer.valueOf(0));
     cv.put(CohesiveCrackConstitutiveModel3D.LOCAL_COHESIVE_FORCES, new IVector(2));
+    cv.put(CohesiveCrackConstitutiveModel3D.IS_TRACTION_FREE, Boolean.valueOf(false));
   }
   
   /**
@@ -541,6 +545,11 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     if (!(mat instanceof ConcreteCohesiveCrack)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
+  }
+  
+  @Override
+  public boolean getIsTractionFree(HashMap<Object, Object> cv) {
+    return (boolean) cv.get(CohesiveCrackConstitutiveModel3D.IS_TRACTION_FREE);
   }
 
 }

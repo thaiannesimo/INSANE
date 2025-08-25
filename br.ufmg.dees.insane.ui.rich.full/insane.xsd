@@ -1601,6 +1601,7 @@
 	    <xs:element maxOccurs="1" minOccurs="0" ref="FixedCrackDirectionVector" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="ApplyAveragedAdvanceVector" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="IsSGFEM" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="IsCohesiveCrackLengthControl" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1627,6 +1628,7 @@
   <xs:element name="FixedCrackDirectionVector" type="xs:string" />
   <xs:element name="ApplyAveragedAdvanceVector" type="xs:string" />
   <xs:element name="IsSGFEM" type="xs:string" />
+  <xs:element name="IsCohesiveCrackLengthControl" type="xs:string" />
   
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

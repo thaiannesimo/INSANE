@@ -865,13 +865,13 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
     sFinal.add(sCurrent);
 
     ///// TEST
-    IVector stresses = e.getPointDualInternalVariables(localPoint);
+    /*IVector stresses = e.getPointDualInternalVariables(localPoint);
     //double[] displacements = e.getStateVariables();
     matrixM.transpose();
     IVector ftest = matrixM.mul(stresses);
     //System.out.println(" M = " + matrixM.toString());
     System.out.println(" Stresses = " + stresses.toString());
-    System.out.println(" Result = " + ftest.toString());
+    System.out.println(" Result = " + ftest.toString()); */
     ///// TEST
    
     return sFinal;
