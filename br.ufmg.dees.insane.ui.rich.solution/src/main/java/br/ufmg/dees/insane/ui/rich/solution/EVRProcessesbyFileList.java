@@ -57,7 +57,7 @@ public class EVRProcessesbyFileList {
 			if (args.length>0) {
 				path = args[0];
 			} else {
-				path = "D:\\UFMG\\Doc\\experiments\\mef\\Brazilian_discs_with_two_horizontally_notches\\";
+				path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\002\\";
 			}
 			
 			String DB_URL = "jdbc:sqlite:" + path +"processing_log.db";
@@ -87,7 +87,7 @@ public class EVRProcessesbyFileList {
                 String formattedDuration = formatDuration(duration);
 
                 logProcessing(conn, file, startDate, startTime, endDate, endTime, formattedDuration, heapBefore, heapAfter);
-                System.out.println("Total time: " + formattedDuration);
+                System.out.println("Total time: " + formattedDuration);  
 			}
 			System.exit(0);
 		} catch (SQLException e) {

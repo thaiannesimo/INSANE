@@ -1,31 +1,19 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.Concrete;
-import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.Wu2017LinearEnergeticFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.WuXiCrackFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
-import br.ufmg.dees.insane.parser.gmeshToXml.ModelManager;
+
 import br.ufmg.dees.insane.parser.gmeshToXml.SetUpXMLFile;
 import br.ufmg.dees.insane.parser.gmeshfilegenerator.GmeshFileGenerator;
 import br.ufmg.dees.insane.parser.parserRVE.RVE;
-import br.ufmg.dees.insane.persistence.PersistenceAsCsv;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+
 import br.ufmg.dees.insane.persistence.SQLiteManager;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
+
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
+
 import java.util.Random;
 
 import com.ibm.icu.text.DecimalFormat;
@@ -39,7 +27,7 @@ public class MeshEVRProcesses {
 	// tag
     String tag = "NBR_b_eve_sf2.5_pf030";
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_3";
+    String path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\amostra";
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
     String url = "jdbc:sqlite:" + path;
     
@@ -65,9 +53,9 @@ public class MeshEVRProcesses {
     boolean evrSF = true;
     double evrSize = 65.0;
     double[] evrSizeFactorList = {2.5};
-    double[] transitionZoneFactor = {0.1};
+    double[] transitionZoneFactor = {0, 0.025, 0.05, 0.1, 0.15};
     
-    int numberTestPerFraction = 10;
+    int numberTestPerFraction = 15;
     
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
