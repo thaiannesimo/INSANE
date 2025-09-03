@@ -38,10 +38,9 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import java.text.DecimalFormat;
 
 /**
- * A Standard Newton-Raphson class for nonlinear cohesive cracks problems, where the zero stress intensity factor condition is imposed.
- * For cohesive cracks, the stress intensity factor at the crack front should vanish, which implies that the crack closes smoothly.
+ * A Standard Newton-Raphson class for nonlinear cohesive cracks problems.
  * @author Kelson Wolff
- * @since November 2020
+ * @since August 2025
  * @see https://doi.org/10.1002/nme.849
  *
  */
@@ -49,78 +48,58 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
   
   protected IVector f_coh;
   protected IMatrix K_coh;
-  protected IMatrix K_ext;
-  protected IVector f_ext;
-  protected IVector r_ext;
-  protected IVector q_ext;
-  protected IVector initialX_ext;
-  protected IVector x_ext;
-  protected IVector dx_ext;
-  protected IVector dxp_ext;
-  protected IVector dxq_ext;
-  protected double lambda_ext;
-  protected double loadFactorTotal_ext;
+  protected IVector x_cohesive;
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
   protected double totalArea;
-
-  private static final long serialVersionUID = 1L;
+  protected boolean elasticConvResult;
+  protected boolean cohesiveConvResult;
+  protected boolean isCohesiveIteration;
   
+  private static final long serialVersionUID = 1L;
+
   public StandardNewtonRaphsonForCohesiveCracks2() {
+    // TODO Auto-generated constructor stub
     super(); 
-    lambda_ext = 0;
-    loadFactorTotal_ext = 0;
     totalArea = 0;
   }
 
+  public StandardNewtonRaphsonForCohesiveCracks2(int numMaxIterations, double tolerance, byte convType) {
+    super(numMaxIterations, tolerance, convType);
+    // TODO Auto-generated constructor stub
+    totalArea = 0;
+  }
+  
   @Override
   public void execute() throws Exception {
+    elasticConvResult = false;
+    cohesiveConvResult = false;
+    isCohesiveIteration = false;
+    
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
     
-    x_ext = ((GFemAssembler) assembler).getAdditionalXu();
-    initialX_ext = x_ext;
-    dx_ext = new IVector(x.getSize());
-    dxp_ext = new IVector(x.getSize());
-    dxq_ext = new IVector(x.getSize());
-    
-    sD = (SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0);
-    cohesivePropagationWasStarted = this.sD.getCohesivePropagationWasStarted();
-    
     f_coh = new IVector(x.getSize());
     K_coh = new IMatrix(x.getSize(), x.getSize());
-    K_ext = new IMatrix(x.getSize(), x.getSize());
 
     r = new IVector(getProportionalLoad());
-    r.scale(loadFactorTotal);
+    r.scale(initialLoadFactor);
     r.add(getConstantLoad());
-    
-    r_ext = new IVector(getProportionalLoad());
-    r_ext.scale(loadFactorTotal_ext);
-    //r_ext.scale(loadFactorTotal);
-    r_ext.add(getConstantLoad());
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
-    
-    f_ext = new IVector(x.getSize());
-    q_ext = new IVector(x.getSize());
 
     solverAdapter.setAssembler(assembler);
     solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
 
-    stepCount++;
-
     for (int j = 0; j < numMaxIterations; j++) {
-      
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
-      
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -130,54 +109,303 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
-      this.K_ext = assembler.getIncrementalCuu();
 
-      // this.getXPXQ();
       this.getXpAndXq();
       
       is.setIterationCounter(currentIteration);
-      double lf = 0;
-      double lf_ext = 0;
+      double lf;
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
           lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
         } else {
           lf = is.getPredictor();
-          lf_ext = is.getPredictor();
         }
       } else {
         lf = is.getCorrector();
-        lf_ext = is.getCorrector();
-        //this.setExternalLambda();
       }
       
-      //this.assignStepState(lf);
-      this.assignStepState2(lf, lf_ext);
+      this.assignStepState(lf);
       
       //compute Q
       this.residue();
-      
-      setConvergence();
+      this.setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-      if (!convResult) {
+      if (cohesiveConvResult && elasticConvResult) {
+        this.initialLoadFactor = this.loadFactorTotal;
+        this.initialX = this.x;
+        currentIteration = 1;
+        return;
+      } else {
+        currentIteration++;
+      }
+    }
+  }
+  
+  protected void getXpAndXq() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    if (isCohesiveIteration) {
+      try {
+        K_coh = assembler.getCohesiveIncrementalCuu();
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+      cuu.add(K_coh);
+    }
+    sel.setSystem(cuu, p);
+    sel.solveEquations();
+    dxp = sel.getXVector();
+
+    sel.setBVector(q);
+    sel.solveEquations();
+    dxq = sel.getXVector();
+  }
+  
+  public void assignStepState(double lambda) {
+    solverAdapter.assignAndUpdateSolverVariables(lambda);
+    dx.add(dxp.scale2(lambda), dxq);
+    x.add(dx);
+    if (isCohesiveIteration) {
+      assembler.setXu(x);
+    } else {
+      ((GFemAssembler) assembler).setAdditionalXu(x);
+    }
+    r.add(p.scale2(lambda));
+    loadFactorTotal += lambda;
+  }
+  
+  public void residue() throws Exception {
+    this.f = assembler.getFp();
+    if (isCohesiveIteration) {
+      f_coh = assembler.getCohesiveFp();
+      this.f.add(f_coh);
+    }
+    q.sub(r, this.f); 
+  }
+  
+  public void setConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    if (convType == FORCE) {
+      if (isCohesiveIteration) {
+        cohesiveConvResult = conv.checkConvergence(q, r);
+      } else {
+        elasticConvResult = conv.checkConvergence(q, r);
+      } 
+    } else if (convType == DISPLACEMENT) {
+      if (isCohesiveIteration) {
+        cohesiveConvResult = conv.checkConvergence(dx, x);
+      } else {
+        elasticConvResult = conv.checkConvergence(dx, x);
+      } 
+    } else if (convType == BOTH) {
+      if (isCohesiveIteration) {
+        cohesiveConvResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+      } else {
+        elasticConvResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+      }
+    }
+    this.currentError = conv.getError();
+    if (elasticConvResult == true) {
+      isCohesiveIteration = true;
+    }
+  }
+  
+  /*@Override
+  public void execute() throws Exception {
+    x_cohesive = assembler.getXu();
+    this.initialLoadFactor = this.loadFactorTotal;
+    this.executeElasticStep();
+    // Set the elastic displacements in ADDITIONAL_STATE_VARIABLE
+    ((GFemAssembler) assembler).setAdditionalXu(x);
+    assembler.setXu(x_cohesive);
+    sD = (SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0);
+    cohesivePropagationWasStarted = this.sD.getCohesivePropagationWasStarted();
+    this.executeCohesiveStep();
+    if (elasticConvResult && cohesiveConvResult)
+      convResult = true;
+  } */
+  
+  //////////////ELASTIC STEP - START  ///////////////////////  
+  
+  private void executeElasticStep() throws Exception {
+    x = ((GFemAssembler) assembler).getAdditionalXu();
+    initialX = x;
+    dx = new IVector(x.getSize());
+    dxp = new IVector(x.getSize());
+    dxq = new IVector(x.getSize());
+    
+    r = new IVector(getProportionalLoad());
+    r.scale(loadFactorTotal);
+    r.add(getConstantLoad());
+
+    f = new IVector(r.getSize());
+    q = new IVector(r.getSize());
+
+    solverAdapter.setAssembler(assembler);
+    solverAdapter.setSolverType(this.solverType);
+    solverAdapter.initIterationSolverVariables();
+
+    stepCount++;
+
+    for (int j = 0; j < numMaxIterations; j++) {
+      if (toleranceControl.isControled()) {
+        tolerance = toleranceControl.getTolerance(tolerance, j);
+      }
+      if (equilibriumType == (byte) 1) {
+        this.cuu = assembler.getIncrementalCuu();
+      } else if (equilibriumType == (byte) 2) {
+        this.cuu = assembler.getTotalCuu();
+      } else if (equilibriumType == (byte) 3) {
+        this.cuu = assembler.getCuu();
+      } else {
+        this.cuu = assembler.getIncrementalCuu();
+      }
+
+      this.getElasticXpAndXq();
+      
+      is.setIterationCounter(currentIteration);
+      double lf;
+      if (currentIteration == 1) {
+        if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
+          lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+        } else {
+          lf = is.getPredictor();
+        }
+      } else {
+        lf = is.getCorrector();
+      }
+      
+      this.assignElasticStepState(lf);
+      
+      //compute Q
+      this.elasticResidue();
+      this.setElasticConvergence();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers();
+      if (!elasticConvResult) {
+        currentIteration++;
+      } else {
+        this.loadFactorTotal = this.initialLoadFactor;
+        this.initialX = this.x;
+        currentIteration = 1;
+        return; 
+      }
+    } 
+  } 
+  
+  protected void getElasticXpAndXq() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(cuu, p);
+    sel.solveEquations();
+    dxp = sel.getXVector();
+
+    sel.setBVector(q);
+    sel.solveEquations();
+    dxq = sel.getXVector();
+  }
+  
+  public void assignElasticStepState(double lambda) {
+    solverAdapter.assignAndUpdateSolverVariables(lambda);
+    dx.add(dxp.scale2(lambda), dxq);
+    x.add(dx);
+    assembler.setXu(x);
+    r.add(p.scale2(lambda));
+    loadFactorTotal += lambda;
+  }
+  
+  protected void elasticResidue() throws Exception {
+    this.f = assembler.getFp();
+    q.sub(r, this.f); 
+  }
+
+  private void setElasticConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    if (convType == FORCE) {
+      elasticConvResult = conv.checkConvergence(q, r); 
+    } else if (convType == DISPLACEMENT) {
+      elasticConvResult = conv.checkConvergence(dx, x); 
+    } else if (convType == BOTH) {
+      elasticConvResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+    }
+    this.currentError = conv.getError();
+  }
+  
+  /////////////  ELASTIC STEP - END  ///////////////////////
+
+  ////////////// COHESIVE STEP - START  ///////////////////////
+  
+  private void executeCohesiveStep() throws Exception {
+    x = assembler.getXu();
+    initialX = x;
+    dx = new IVector(x.getSize());
+    dxp = new IVector(x.getSize());
+    dxq = new IVector(x.getSize());
+    
+    f_coh = new IVector(x.getSize());
+    K_coh = new IMatrix(x.getSize(), x.getSize());
+
+    r = new IVector(getProportionalLoad());
+    r.scale(initialLoadFactor);
+    r.add(getConstantLoad());
+
+    f = new IVector(r.getSize());
+    q = new IVector(r.getSize());
+
+    solverAdapter.setAssembler(assembler);
+    solverAdapter.setSolverType(this.solverType);
+    solverAdapter.initIterationSolverVariables();
+
+    for (int j = 0; j < numMaxIterations; j++) {
+      if (toleranceControl.isControled()) {
+        tolerance = toleranceControl.getTolerance(tolerance, j);
+      }
+      if (equilibriumType == (byte) 1) {
+        this.cuu = assembler.getIncrementalCuu();
+      } else if (equilibriumType == (byte) 2) {
+        this.cuu = assembler.getTotalCuu();
+      } else if (equilibriumType == (byte) 3) {
+        this.cuu = assembler.getCuu();
+      } else {
+        this.cuu = assembler.getIncrementalCuu();
+      }
+
+      this.getCohesiveXpAndXq();
+      
+      is.setIterationCounter(currentIteration);
+      double lf;
+      if (currentIteration == 1) {
+        if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
+          lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+        } else {
+          lf = is.getPredictor();
+        }
+      } else {
+        lf = is.getCorrector();
+      }
+      
+      this.assignCohesiveStepState(lf);
+      
+      //compute Q
+      this.cohesiveResidue();
+      this.setCohesiveConvergence();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers();
+      if (!cohesiveConvResult) {
         currentIteration++;
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        this.initialX_ext = this.x_ext;
-        //this.testIntegrationOverSurface();
-        //this.computeMatrixConditionNumber();
         currentIteration = 1;
-        return;
+        return; 
       }
-    }
-    
-  }
+    } 
+  } 
   
-  @Override
-  protected void getXpAndXq() {
+  protected void getCohesiveXpAndXq() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     if (this.cohesivePropagationWasStarted) {
       try {
@@ -187,9 +415,7 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
         e.printStackTrace();
       }
       cuu.add(K_coh);
-      //cuu.sub(K_coh);
     }
-    
     sel.setSystem(cuu, p);
     sel.solveEquations();
     dxp = sel.getXVector();
@@ -197,82 +423,39 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();
-    
-    sel.setSystem(K_ext, p);
-    sel.solveEquations();
-    dxp_ext = sel.getXVector();
-
-    sel.setBVector(q_ext);
-    sel.solveEquations();
-    dxq_ext = sel.getXVector();
   }
   
-  @Override
-  public void assignStepState(double lambda) {
+  public void assignCohesiveStepState(double lambda) {
     solverAdapter.assignAndUpdateSolverVariables(lambda);
     dx.add(dxp.scale2(lambda), dxq);
     x.add(dx);
     assembler.setXu(x);
     r.add(p.scale2(lambda));
-    
-    //dx_ext.add(dxp_ext.scale2(lambda_ext), dxq_ext);
-    dx_ext.add(dxp_ext.scale2(lambda), dxq_ext);
-    x_ext.add(dx_ext);
-    ((GFemAssembler) assembler).setAdditionalXu(x_ext);
-    //r_ext.add(p.scale2(lambda_ext));
-    r_ext.add(p.scale2(lambda));
-    
     loadFactorTotal += lambda;
-    //loadFactorTotal_ext += lambda_ext;
   }
   
-  protected void assignStepState2(double lambda, double lambda_ext) {
-    solverAdapter.assignAndUpdateSolverVariables(lambda);
-    dx.add(dxp.scale2(lambda), dxq);
-    x.add(dx);
-    assembler.setXu(x);
-    r.add(p.scale2(lambda));
-    
-    dx_ext.add(dxp_ext.scale2(lambda_ext), dxq_ext);
-    //dx_ext.add(dxp_ext.scale2(lambda), dxq_ext);
-    x_ext.add(dx_ext);
-    ((GFemAssembler) assembler).setAdditionalXu(x_ext);
-    r_ext.add(p.scale2(lambda_ext));
-    //r_ext.add(p.scale2(lambda));
-    
-    loadFactorTotal += lambda;
-    loadFactorTotal_ext += lambda_ext;
-  }
-  
-  @Override
-  public void residue() throws Exception {
+  protected void cohesiveResidue() throws Exception {
     this.f = assembler.getFp();
     if (this.cohesivePropagationWasStarted) {
       f_coh = assembler.getCohesiveFp();
-      /*System.out.println();
-      System.out.println("=====================================================");
-      System.out.println("COHESIVE FORCE IN STEP " + this.label + ": " + f_coh.sum());
-      System.out.println("=====================================================");
-      System.out.println(); */
       this.f.add(f_coh);
-      //this.f.sub(f_coh);
     }
-    q.sub(r, this.f);
-    
-    this.f_ext = assembler.getFp();
-    q_ext.sub(r_ext, this.f_ext);
+    q.sub(r, this.f); 
+  }
+
+  private void setCohesiveConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    if (convType == FORCE) {
+      cohesiveConvResult = conv.checkConvergence(q, r); 
+    } else if (convType == DISPLACEMENT) {
+      cohesiveConvResult = conv.checkConvergence(dx, x); 
+    } else if (convType == BOTH) {
+      cohesiveConvResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+    }
+    this.currentError = conv.getError();
   }
   
-  /*protected void setExternalLambda() {
-    double lmbd = 0;
-    if (this.is instanceof DisplacementControl) {
-      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
-      double control = ((DisplacementControl) this.is).getLoadFactorControl();
-      lmbd = (-this.dxq_ext.getElement(eqCtrl - 1) / this.dxp_ext.getElement(eqCtrl - 1));
-      lmbd = lmbd * control;
-    }
-    this.lambda_ext = lmbd;
-  } */
+  //////////////COHESIVE STEP - END  ///////////////////////
   
   private void testIntegrationOverSurface() {
     double area = ((GFemAssembler) assembler).getIntegralOverSurface();
@@ -287,6 +470,19 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
     fmt.applyPattern("0.0000E00");
     System.out.println("==========================================================");
     System.out.println("Step " + this.getLabel() + ", iter. " + this.currentIteration + ": c_uu condition number = " + fmt.format(conditionNumber));
+    System.out.println("==========================================================");
+  }
+  
+  protected void printCohesiveResults() {
+    double displ = 0;
+    if (this.is instanceof DisplacementControl) {
+      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
+      displ = this.x.getElement(eqCtrl - 1);
+    }
+    System.out.println("==========================================================");
+    System.out.println("COHESIVE LOAD-DISPLACEMENT RESPONSE FOR STEP " + stepCount + ": ");
+    System.out.println("LOAD FACTOR = " + loadFactorTotal);
+    System.out.println("DISPLACEMENT = " + displ);
     System.out.println("==========================================================");
   }
 

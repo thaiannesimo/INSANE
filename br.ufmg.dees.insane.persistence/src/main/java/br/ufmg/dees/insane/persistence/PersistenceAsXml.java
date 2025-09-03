@@ -345,6 +345,7 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks2;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks3;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonWithZeroSIFCondition;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonWithZeroSIFCondition2;
@@ -1250,6 +1251,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new StandardNewtonRaphsonForCohesiveCracks();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
           step = new StandardNewtonRaphsonForCohesiveCracks2();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks3")) {
+          step = new StandardNewtonRaphsonForCohesiveCracks3();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonWithZeroSIFCondition")) {
           step = new StandardNewtonRaphsonWithZeroSIFCondition();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonWithZeroSIFCondition2")) {

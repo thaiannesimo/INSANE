@@ -58,8 +58,8 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   protected IVector dx_ext;
   protected IVector dxp_ext;
   protected IVector dxq_ext;
-  //protected double lambda_ext;
-  //protected double loadFactorTotal_ext;
+  protected double lambda_ext;
+  protected double loadFactorTotal_ext;
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
   protected double totalArea;
@@ -68,8 +68,8 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   
   public StandardNewtonRaphsonForCohesiveCracks() {
     super(); 
-    //lambda_ext = 0;
-    //loadFactorTotal_ext = 0;
+    lambda_ext = 0;
+    loadFactorTotal_ext = 0;
     totalArea = 0;
   }
 
@@ -136,24 +136,28 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       this.getXpAndXq();
       
       is.setIterationCounter(currentIteration);
-      double lf;
+      double lf = 0;
+      double lf_ext = 0;
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
           lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
         } else {
           lf = is.getPredictor();
+          lf_ext = is.getPredictor();
         }
       } else {
         lf = is.getCorrector();
+        lf_ext = is.getCorrector();
         //this.setExternalLambda();
       }
       
       this.assignStepState(lf);
+      //this.assignStepState2(lf, lf_ext);
       
       //compute Q
       this.residue();
       
-      setConvergence();
+      this.setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
@@ -166,6 +170,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         //this.testIntegrationOverSurface();
         //this.computeMatrixConditionNumber();
         currentIteration = 1;
+        this.printCohesiveResults();
         return;
       }
     }
@@ -183,7 +188,6 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
         e.printStackTrace();
       }
       cuu.add(K_coh);
-      //cuu.sub(K_coh);
     }
     
     sel.setSystem(cuu, p);
@@ -211,34 +215,57 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     assembler.setXu(x);
     r.add(p.scale2(lambda));
     
-    //dx_ext.add(dxp_ext.scale2(lambda_ext), dxq_ext);
-    dx_ext.add(dxp_ext.scale2(lambda), dxq_ext);
-    x_ext.add(dx_ext);
-    ((GFemAssembler) assembler).setAdditionalXu(x_ext);
-    //r_ext.add(p.scale2(lambda_ext));
-    r_ext.add(p.scale2(lambda));
+    if (currentIteration == 1) {
+      dx_ext.add(dxp_ext.scale2(lambda), dxq_ext);
+      x_ext.add(dx_ext);
+      ((GFemAssembler) assembler).setAdditionalXu(x_ext);
+      r_ext.add(p.scale2(lambda));
+    }
     
     loadFactorTotal += lambda;
-    //loadFactorTotal_ext += lambda_ext;
   }
+  
+  /*protected void assignStepState2(double lambda, double lambda_ext) {
+    solverAdapter.assignAndUpdateSolverVariables(lambda);
+    dx.add(dxp.scale2(lambda), dxq);
+    x.add(dx);
+    assembler.setXu(x);
+    r.add(p.scale2(lambda));
+    
+    dx_ext.add(dxp_ext.scale2(lambda_ext), dxq_ext);
+    x_ext.add(dx_ext);
+    ((GFemAssembler) assembler).setAdditionalXu(x_ext);
+    r_ext.add(p.scale2(lambda_ext));
+    
+    loadFactorTotal += lambda;
+    loadFactorTotal_ext += lambda_ext;
+  }*/
   
   @Override
   public void residue() throws Exception {
     this.f = assembler.getFp();
+    this.f_ext = assembler.getFp();
     if (this.cohesivePropagationWasStarted) {
       f_coh = assembler.getCohesiveFp();
-      /*System.out.println();
-      System.out.println("=====================================================");
-      System.out.println("COHESIVE FORCE IN STEP " + this.label + ": " + f_coh.sum());
-      System.out.println("=====================================================");
-      System.out.println(); */
       this.f.add(f_coh);
-      //this.f.sub(f_coh);
     }
     q.sub(r, this.f);
-    
-    this.f_ext = assembler.getFp();
-    q_ext.sub(r_ext, this.f_ext);
+    if (currentIteration == 1) {
+      q_ext.sub(r_ext, this.f_ext);
+    }
+  }
+  
+  @Override
+  public void setConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    if (convType == FORCE) {
+      convResult = conv.checkConvergence(q, r);
+    } else if (convType == DISPLACEMENT) {
+      convResult = conv.checkConvergence(dx, x);
+    } else if (convType == BOTH) {
+      convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+    }
+    this.currentError = conv.getError();
   }
   
   /*protected void setExternalLambda() {
@@ -265,6 +292,19 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     fmt.applyPattern("0.0000E00");
     System.out.println("==========================================================");
     System.out.println("Step " + this.getLabel() + ", iter. " + this.currentIteration + ": c_uu condition number = " + fmt.format(conditionNumber));
+    System.out.println("==========================================================");
+  }
+  
+  protected void printCohesiveResults() {
+    double displ = 0;
+    if (this.is instanceof DisplacementControl) {
+      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
+      displ = this.x.getElement(eqCtrl - 1);
+    }
+    System.out.println("==========================================================");
+    System.out.println("COHESIVE LOAD-DISPLACEMENT RESPONSE FOR STEP " + stepCount + ": ");
+    System.out.println("LOAD FACTOR = " + loadFactorTotal);
+    System.out.println("DISPLACEMENT = " + displ);
     System.out.println("==========================================================");
   }
 
