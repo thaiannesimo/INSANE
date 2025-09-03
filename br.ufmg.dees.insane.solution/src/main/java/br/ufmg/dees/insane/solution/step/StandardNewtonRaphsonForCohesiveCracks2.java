@@ -72,6 +72,10 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
   
   @Override
   public void execute() throws Exception {
+    sD = (SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0);
+    cohesivePropagationWasStarted = this.sD.getCohesivePropagationWasStarted();
+    
+    convResult = false;
     elasticConvResult = false;
     cohesiveConvResult = false;
     isCohesiveIteration = false;
@@ -132,14 +136,12 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-      if (cohesiveConvResult && elasticConvResult) {
+      if (convResult) {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         currentIteration = 1;
         return;
-      } else {
-        currentIteration++;
-      }
+      } 
     }
   }
   
@@ -170,6 +172,7 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
     if (isCohesiveIteration) {
       assembler.setXu(x);
     } else {
+      assembler.setXu(x);
       ((GFemAssembler) assembler).setAdditionalXu(x);
     }
     r.add(p.scale2(lambda));
@@ -206,10 +209,27 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
         elasticConvResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
       }
     }
-    this.currentError = conv.getError();
-    if (elasticConvResult == true) {
-      isCohesiveIteration = true;
+    if (cohesivePropagationWasStarted) {
+      if (elasticConvResult) {
+        isCohesiveIteration = true;
+        if (cohesiveConvResult) {
+          convResult = true;
+        } else {
+          convResult = false;
+          currentIteration++;
+        }
+      } else {
+        convResult = false;
+        currentIteration++;
+      }
+    } else {
+      if (elasticConvResult) {
+        convResult = true;
+      } else {
+        convResult = false;
+      }
     }
+    this.currentError = conv.getError();
   }
   
   /*@Override

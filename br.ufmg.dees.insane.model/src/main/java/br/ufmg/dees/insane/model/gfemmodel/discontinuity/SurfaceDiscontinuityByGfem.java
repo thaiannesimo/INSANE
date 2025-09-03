@@ -7767,8 +7767,8 @@ public class SurfaceDiscontinuityByGfem {
         if (firstCohesivePropagationIsOver) {
           result = true;
         } else {
-          //result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
-          result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
+          result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
+          //result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
           if (this.cohesivePropagationWasStarted && result == false) {
             firstCohesivePropagationIsOver = true;
           } 
