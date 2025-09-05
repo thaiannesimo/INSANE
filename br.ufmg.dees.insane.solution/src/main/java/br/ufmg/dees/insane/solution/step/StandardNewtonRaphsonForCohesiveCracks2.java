@@ -55,6 +55,14 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
   protected boolean elasticConvResult;
   protected boolean cohesiveConvResult;
   protected boolean isCohesiveIteration;
+  protected IVector q_init;
+  protected IVector p_init;
+  protected IVector dx_init;
+  protected IVector x_init;
+  protected IVector r_init;
+  protected boolean reset;
+  protected int firstCohesiveIteration;
+  protected double initialLFTotal;
   
   private static final long serialVersionUID = 1L;
 
@@ -79,12 +87,16 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
     elasticConvResult = false;
     cohesiveConvResult = false;
     isCohesiveIteration = false;
+    reset = false;
+    firstCohesiveIteration = 0;
     
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
+    dx_init = new IVector(x.getSize());
+    x_init = new IVector(x.getSize());
     
     f_coh = new IVector(x.getSize());
     K_coh = new IMatrix(x.getSize(), x.getSize());
@@ -92,9 +104,12 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
     r = new IVector(getProportionalLoad());
     r.scale(initialLoadFactor);
     r.add(getConstantLoad());
+    r_init = new IVector(r.getSize()); 
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
+    q_init = new IVector(r.getSize());
+    p_init = new IVector(r.getSize());
 
     solverAdapter.setAssembler(assembler);
     solverAdapter.setSolverType(this.solverType);
@@ -118,7 +133,7 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
       
       is.setIterationCounter(currentIteration);
       double lf;
-      if (currentIteration == 1) {
+      if (currentIteration == 1 || currentIteration == firstCohesiveIteration) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
           lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
         } else {
@@ -155,6 +170,14 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
         e.printStackTrace();
       }
       cuu.add(K_coh);
+    }
+    if (currentIteration == 1) {
+      p_init.set(p);
+      q_init.set(q);
+      dx_init.set(dx);
+      x_init.set(x);
+      r_init.set(r);
+      initialLFTotal = loadFactorTotal;
     }
     sel.setSystem(cuu, p);
     sel.solveEquations();
@@ -212,6 +235,18 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
     if (cohesivePropagationWasStarted) {
       if (elasticConvResult) {
         isCohesiveIteration = true;
+        ///////////////////////////////
+        if (!reset) {
+          p.set(p_init);
+          q.set(q_init);
+          dx.set(dx_init);
+          x.set(x_init);
+          r.set(r_init);
+          loadFactorTotal = initialLFTotal;
+          reset = true;
+          firstCohesiveIteration = currentIteration + 1;
+        }
+        ///////////////////////////////
         if (cohesiveConvResult) {
           convResult = true;
         } else {
