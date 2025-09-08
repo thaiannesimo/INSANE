@@ -41,7 +41,7 @@ public class XmlEVRProcessesbyFileGeo {
 		//String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\testAlgoritmo.db";
 
 		// caminho dos arquivos a serem executados
-		String path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\002\\New folder";
+		String path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\003";
 		
 		ArrayList<String> filesGeo = listFilesWithExtension(path, ".geo");
 		ArrayList<String> filesDb = listFilesWithExtension(path, ".db");
@@ -51,7 +51,7 @@ public class XmlEVRProcessesbyFileGeo {
 			String fileDb =  path + "\\" + filesDb.get(i) + ".db";
 			double itz_t = Math.max((double) SQLiteManager.getValueFromTable(fileDb , "evr_setup", "itz_thickness", 1), 0.000001);
 			double chaf_sp = (double) SQLiteManager.getValueFromTable(fileDb , "evr_setup", "characteristic_spacing", 1);
-			chaf_sp = 4.0;
+			chaf_sp = 6.0;
 
 			/**
 			 * ========================================================================================================
@@ -87,7 +87,7 @@ public class XmlEVRProcessesbyFileGeo {
 			String typeTest = GmeshFileGenerator.SIGMA_X;
 			SetUpXMLFile setup = new SetUpXMLFile();
 	
-			setup.setNumMaxSteps(400);
+			setup.setNumMaxSteps(300);
 			setup.setNumMaxIterations(200);
 	
 			setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");

@@ -57,7 +57,7 @@ public class EVRProcessesbyFileList {
 			if (args.length>0) {
 				path = args[0];
 			} else {
-				path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\002\\";
+				path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\serie_005\\";
 			}
 			
 			String DB_URL = "jdbc:sqlite:" + path +"processing_log.db";
