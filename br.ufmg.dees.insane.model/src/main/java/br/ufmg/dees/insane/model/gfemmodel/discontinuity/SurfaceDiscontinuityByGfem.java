@@ -594,8 +594,8 @@ public class SurfaceDiscontinuityByGfem {
     parZ.add(1);
     parZ.add(2);*/
     this.polyEnrichment.setEnrichmentParameters(parX, parY, parZ);
-    this.signEnrichment = new SignEnrichment3D();
-    //this.signEnrichment = new ShiftedHeaviside3D();
+    //this.signEnrichment = new SignEnrichment3D();
+    this.signEnrichment = new ShiftedHeaviside3D();
     this.signEnrichment.setEnrichmentParameters(parX, parY, parZ);
     this.computeCrackDirectionUsingSiFs = false;
     if (isCohesiveCrack) {
@@ -7995,7 +7995,7 @@ public class SurfaceDiscontinuityByGfem {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.9 * numberOfTipVertices);
+    result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
     //result = averagedSigma1 >= 0.95 * tensileStrength;
     //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);

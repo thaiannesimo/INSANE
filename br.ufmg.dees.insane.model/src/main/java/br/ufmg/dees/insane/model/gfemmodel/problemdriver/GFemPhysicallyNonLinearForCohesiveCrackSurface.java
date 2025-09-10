@@ -522,22 +522,6 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       // ////////////////////////////////////////////////////////////////////////////////////////
     }
     
-    ///////////////////////////////////////////////////////////////////////////////////////////////
-    /*if (!keys.isEmpty()) {
-      StringBuilder sb = sD.getFilePathFromPersistence();
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename = new StringBuilder(sb);
-      completeFilename.append("ITERATION-").append(fmt.format(this.nIteration)); 
-      completeFilename.append("-ELM-").append(e.getLabel());
-      completeFilename.append("-Surface_Displacement_Jumps");
-      completeFilename.append(".vtk");
-      double scale = sD.getDisplacedMeshScaleFactor();
-      sD.writeDisplacementJumpVectorToVtkFile(completeFilename.toString(), scale);
-      this.nIteration++;
-    } */
-    ///////////////////////////////////////////////////////////////////////////////////////////////
-    
     /*double elemCrackArea = internalForce.sum();
     this.crackTotalArea = this.crackTotalArea + elemCrackArea;
     if (elemCrackArea > 0) {

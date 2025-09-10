@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.assembler.GFemAssemblerAdditional;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -22,6 +23,7 @@ public class StandardNewtonRaphsonForCohesiveCracks4 extends StandardNewtonRaphs
   protected double totalArea;
   protected StandardNewtonRaphson elasticStep;
   protected GFemAssembler gFemAssemblerAdditional;
+  protected IterativeStrategyAdapter isAdditional;
 
   private static final long serialVersionUID = 1L;
   
@@ -29,7 +31,10 @@ public class StandardNewtonRaphsonForCohesiveCracks4 extends StandardNewtonRaphs
     super(); 
     totalArea = 0;
     elasticStep = new StandardNewtonRaphson();
-    gFemAssemblerAdditional = new GFemAssemblerAdditional();
+    //gFemAssemblerAdditional = new GFemAssemblerAdditional();
+    gFemAssemblerAdditional = new GFemAssembler();
+    isAdditional = new DisplacementControl();
+    
   }
 
   @Override
@@ -38,8 +43,6 @@ public class StandardNewtonRaphsonForCohesiveCracks4 extends StandardNewtonRaphs
     if (this.currentIteration == 1) {
       updateElasticStep();
     }
-    elasticStep.setProportionalLoad(this.getAssembler().setProportionalLoad());
-    elasticStep.setConstantLoad(this.getAssembler().setConstantLoad());
     elasticStep.execute();
     if (elasticStep.getConvergence()) {
       LoadCombination lcomb = elasticStep.getAssembler().getModel().getLoadCombinationsList().get(0);
@@ -232,6 +235,7 @@ public class StandardNewtonRaphsonForCohesiveCracks4 extends StandardNewtonRaphs
     elasticStep.setTolerance(this.getTolerance());
     elasticStep.setConvType(this.getConvType());
     elasticStep.setIterativeStrategy(this.getIterativeStrategy());
+    elasticStep.getIterativeStrategy().setStep(elasticStep);
     elasticStep.setSolverType(this.getSolverType());
     // Persisting initial conditions
     gFemAssemblerAdditional.setModel(this.getAssembler().getModel());
@@ -243,6 +247,11 @@ public class StandardNewtonRaphsonForCohesiveCracks4 extends StandardNewtonRaphs
     //elasticStep.getAssembler().update();
     elasticStep.setProportionalLoad(this.getAssembler().setProportionalLoad());
     elasticStep.setConstantLoad(this.getAssembler().setConstantLoad());
+    ((DisplacementControl) isAdditional).setNodeControl(((DisplacementControl) is).getNodeControl());
+    ((DisplacementControl) isAdditional).setDirectionControl(((DisplacementControl) is).getDirectionControl());
+    isAdditional.setLoadFactor(is.getLoadFactor());
+    isAdditional.setStep(elasticStep);
+    elasticStep.setIs(isAdditional);
   }
   
 }

@@ -314,6 +314,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath2;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
@@ -1341,14 +1342,36 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             text = xmlElement.getText().trim();
             ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(Double.parseDouble(text));
         }
-
+        
         ((StaticEquilibriumPath) solution).setStep(step);
+        
+        if (solution instanceof StaticEquilibriumPath2 && !(step == null)) {
+          Step step2 = new StandardNewtonRaphsonForCohesiveCracks();
+   
+          // setting the solver adapter
+          if (this.model instanceof GFemModel) {
+            step2.setSolverAdapter(new GfemSolverAdapter());
+          } else if (this.model instanceof BemModel) {
+            step2.setSolverAdapter(new BemSolverAdapter());
+          } else if (this.model instanceof FemModel) {
+            step2.setSolverAdapter(new FemSolverAdapter());
+          }
+          
+          step2.setNumMaxIterations(step.getNumMaxIterations());
+          step2.setTolerance(step.getTolerance());
+          step2.setConvType(step.getConvType());
+          step2.setEquilibriumType(step.getEquilibriumType());
+          step2.setLoadFactorMultiplier(step.getLoadFactorMultiplier());
+          
+          ((StaticEquilibriumPath2) solution).setStep(step);
+          ((StaticEquilibriumPath2) solution).setStep2(step2);
+        }
       }
 
       if (solution instanceof StaticCyclicEquilibriumPath) {
         fillCycleFromFile(ns, solElement);
       }
-
+      
       // end of reading step
 
       // Read "<ToleranceControl ...>"
@@ -1414,7 +1437,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               is = new OrthogonalResidueControl();
             } else if (isClass.equals("WorkControl")) {
               is = new WorkControl();
-      } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
+            } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
               is = new SphericalArcLengthControlWithZeroSIFCondition();
             } else {
               throw new Exception("Invalid IterativeStrategy Class");
@@ -1465,6 +1488,91 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
       } // end of if (!(iterStragListElement==null)){
+      
+      if (solution instanceof StaticEquilibriumPath2) {
+        OMElement iterStragListElement2 = solElement.getFirstChildWithName(new QName(ns, "IterativeStrategyList"));
+        if (!(iterStragListElement2 == null)) {
+          isList = new ArrayList<IterativeStrategy>();
+          // read each IterativeStrategy2
+          Iterator<OMElement> iterStragListIter = iterStragListElement.getChildElements();
+          while (iterStragListIter.hasNext()) {
+            OMElement isNode = iterStragListIter.next();
+
+            if (!(isNode == null) && (isNode.getLocalName().trim().equals("IterativeStrategy"))) {
+              is = null;
+              String isClass = (isNode.getAttributeValue(new QName(null, "class"))).trim();
+              if (isClass.equals("CilindricalArcLengthControl")) {
+                is = new CilindricalArcLengthControl();
+              } else if (isClass.equals("InitialOrthogonalArcLengthControl")) {
+                is = new InitialOrthogonalArcLengthControl();
+              } else if (isClass.equals("UpdateOrthogonalArcLengthControl")) {
+                is = new UpdateOrthogonalArcLengthControl();
+              } else if (isClass.equals("DisplacementControl")) {
+                is = new DisplacementControl();
+              } else if (isClass.equals("MfreeDisplacementControl")) {
+                is = new MfreeDisplacementControl();
+              } else if (isClass.equals("GeneralizedDisplacementControl")) {
+                is = new GeneralizedDisplacementControl();
+              } else if (isClass.equals("MfreeGeneralizedDisplacementControl")) {
+                is = new MfreeGeneralizedDisplacementControl();
+              } else if (isClass.equals("LoadControl")) {
+                is = new LoadControl();
+              } else if (isClass.equals("OrthogonalResidueControl")) {
+                is = new OrthogonalResidueControl();
+              } else if (isClass.equals("WorkControl")) {
+                is = new WorkControl();
+              } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
+                is = new SphericalArcLengthControlWithZeroSIFCondition();
+              } else {
+                throw new Exception("Invalid IterativeStrategy Class");
+              }
+
+              // Read "<LoadFactor ...>"
+              xmlElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactor"));
+              if (!(xmlElement == null)) {
+                // TODO
+              }
+
+              // Read "<NodeControl ...>"
+              xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControl"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((DisplacementControl) is).setNodeControl(text);
+              }
+
+              // Read "<DirectionControl ...>"
+              xmlElement = isNode.getFirstChildWithName(new QName(ns, "DirectionControl"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                try {
+                  ((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
+                } catch (NumberFormatException e) {
+                  text = text.toLowerCase();
+                  if (text.equals("x")) {
+                    ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
+                  } else if (text.equals("y")) {
+                    ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Y);
+                  } else if (text.equals("z")) {
+                    ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Z);
+                  } else {
+                    throw new Exception("Invalid Direction Control");
+                  }
+                }
+              }
+              String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
+              is.setLoadFactor(Double.parseDouble(isLoadFactor));
+              isList.add(is);
+            } // end of if
+          } // end of while (iterStragListIter.hasNext())
+
+          isVector = new IterativeStrategy[isList.size()];
+          for (int i = 0; i < isList.size(); i++) {
+            isVector[i] = isList.get(i);
+          }
+
+          ((StaticEquilibriumPath2) solution).setIterativeStrategy2(isVector);
+        }
+      }
 
       // Read "<ReturnMappingAlgorithm ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));

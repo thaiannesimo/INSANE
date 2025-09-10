@@ -49,17 +49,6 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   
   protected IVector f_coh;
   protected IMatrix K_coh;
-  protected IMatrix K_ext;
-  protected IVector f_ext;
-  protected IVector r_ext;
-  protected IVector q_ext;
-  protected IVector initialX_ext;
-  protected IVector x_ext;
-  protected IVector dx_ext;
-  protected IVector dxp_ext;
-  protected IVector dxq_ext;
-  protected double lambda_ext;
-  protected double loadFactorTotal_ext;
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
   protected double totalArea;
@@ -68,8 +57,6 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   
   public StandardNewtonRaphsonForCohesiveCracks() {
     super(); 
-    lambda_ext = 0;
-    loadFactorTotal_ext = 0;
     totalArea = 0;
   }
 
@@ -81,33 +68,18 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
     
-    x_ext = ((GFemAssembler) assembler).getAdditionalXu();
-    initialX_ext = x_ext;
-    dx_ext = new IVector(x.getSize());
-    dxp_ext = new IVector(x.getSize());
-    dxq_ext = new IVector(x.getSize());
-    
     sD = (SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0);
     cohesivePropagationWasStarted = this.sD.getCohesivePropagationWasStarted();
     
     f_coh = new IVector(x.getSize());
     K_coh = new IMatrix(x.getSize(), x.getSize());
-    K_ext = new IMatrix(x.getSize(), x.getSize());
 
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
     r.add(getConstantLoad());
-    
-    r_ext = new IVector(getProportionalLoad());
-    //r_ext.scale(loadFactorTotal_ext);
-    r_ext.scale(loadFactorTotal);
-    r_ext.add(getConstantLoad());
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
-    
-    f_ext = new IVector(x.getSize());
-    q_ext = new IVector(x.getSize());
 
     solverAdapter.setAssembler(assembler);
     solverAdapter.setSolverType(this.solverType);
@@ -116,6 +88,10 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     stepCount++;
 
     for (int j = 0; j < numMaxIterations; j++) {
+      
+      /*if (currentIteration == 1) {
+        printInitialVariables();
+      }*/
       
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
@@ -130,29 +106,22 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
-      this.K_ext = assembler.getIncrementalCuu();
 
-      // this.getXPXQ();
       this.getXpAndXq();
       
       is.setIterationCounter(currentIteration);
       double lf = 0;
-      double lf_ext = 0;
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
           lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
         } else {
           lf = is.getPredictor();
-          lf_ext = is.getPredictor();
         }
       } else {
         lf = is.getCorrector();
-        lf_ext = is.getCorrector();
-        //this.setExternalLambda();
       }
       
       this.assignStepState(lf);
-      //this.assignStepState2(lf, lf_ext);
       
       //compute Q
       this.residue();
@@ -166,10 +135,10 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        this.initialX_ext = this.x_ext;
         //this.testIntegrationOverSurface();
         //this.computeMatrixConditionNumber();
         currentIteration = 1;
+        //printFinalVariables();
         this.printCohesiveResults();
         return;
       }
@@ -197,14 +166,6 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();
-    
-    sel.setSystem(K_ext, p);
-    sel.solveEquations();
-    dxp_ext = sel.getXVector();
-
-    sel.setBVector(q_ext);
-    sel.solveEquations();
-    dxq_ext = sel.getXVector();
   }
   
   @Override
@@ -213,46 +174,19 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     dx.add(dxp.scale2(lambda), dxq);
     x.add(dx);
     assembler.setXu(x);
+    ((GFemAssembler) assembler).setAdditionalXu(x);
     r.add(p.scale2(lambda));
-    
-    if (currentIteration == 1) {
-      dx_ext.add(dxp_ext.scale2(lambda), dxq_ext);
-      x_ext.add(dx_ext);
-      ((GFemAssembler) assembler).setAdditionalXu(x_ext);
-      r_ext.add(p.scale2(lambda));
-    }
-    
     loadFactorTotal += lambda;
   }
-  
-  /*protected void assignStepState2(double lambda, double lambda_ext) {
-    solverAdapter.assignAndUpdateSolverVariables(lambda);
-    dx.add(dxp.scale2(lambda), dxq);
-    x.add(dx);
-    assembler.setXu(x);
-    r.add(p.scale2(lambda));
-    
-    dx_ext.add(dxp_ext.scale2(lambda_ext), dxq_ext);
-    x_ext.add(dx_ext);
-    ((GFemAssembler) assembler).setAdditionalXu(x_ext);
-    r_ext.add(p.scale2(lambda_ext));
-    
-    loadFactorTotal += lambda;
-    loadFactorTotal_ext += lambda_ext;
-  }*/
   
   @Override
   public void residue() throws Exception {
     this.f = assembler.getFp();
-    this.f_ext = assembler.getFp();
     if (this.cohesivePropagationWasStarted) {
       f_coh = assembler.getCohesiveFp();
       this.f.add(f_coh);
     }
     q.sub(r, this.f);
-    if (currentIteration == 1) {
-      q_ext.sub(r_ext, this.f_ext);
-    }
   }
   
   @Override
@@ -268,25 +202,14 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     this.currentError = conv.getError();
   }
   
-  /*protected void setExternalLambda() {
-    double lmbd = 0;
-    if (this.is instanceof DisplacementControl) {
-      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
-      double control = ((DisplacementControl) this.is).getLoadFactorControl();
-      lmbd = (-this.dxq_ext.getElement(eqCtrl - 1) / this.dxp_ext.getElement(eqCtrl - 1));
-      lmbd = lmbd * control;
-    }
-    this.lambda_ext = lmbd;
-  } */
-  
-  private void testIntegrationOverSurface() {
+  protected void testIntegrationOverSurface() {
     double area = ((GFemAssembler) assembler).getIntegralOverSurface();
     System.out.println("=====================================================");
     System.out.println("CRACK SURFACE AREA FOR STEP " + stepCount + ": " + area);
     System.out.println("=====================================================");
   }
   
-  private void computeMatrixConditionNumber() {
+  protected void computeMatrixConditionNumber() {
     double conditionNumber = cuu.getMatrixScaledConditionNumberJeigen();
     DecimalFormat fmt = new DecimalFormat();
     fmt.applyPattern("0.0000E00");
@@ -305,6 +228,28 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     System.out.println("COHESIVE LOAD-DISPLACEMENT RESPONSE FOR STEP " + stepCount + ": ");
     System.out.println("LOAD FACTOR = " + loadFactorTotal);
     System.out.println("DISPLACEMENT = " + displ);
+    System.out.println("==========================================================");
+  }
+  
+  protected void printInitialVariables() {
+    System.out.println("==========================================================");
+    System.out.println("Initial Vector p: " + p.norm());
+    System.out.println("Initial Vector q: " + q.norm());
+    System.out.println("Initial Vector x: " + x.norm());
+    System.out.println("Initial Vector dx: " + dx.norm());
+    System.out.println("Initial Vector r: " + r.norm());
+    System.out.println("Initial Load Factor: " + loadFactorTotal);
+    System.out.println("==========================================================");
+  }
+  
+  protected void printFinalVariables() {
+    System.out.println("==========================================================");
+    System.out.println("Final Vector p: " + p.norm());
+    System.out.println("Final Vector q: " + q.norm());
+    System.out.println("Final Vector x: " + x.norm());
+    System.out.println("Final Vector dx: " + dx.norm());
+    System.out.println("Final Vector r: " + r.norm());
+    System.out.println("Final Load Factor: " + loadFactorTotal);
     System.out.println("==========================================================");
   }
 
