@@ -40,7 +40,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver() {
     super();
     PhaseFieldStaggeredConstitutiveModel.historicSolver = false;
-    pfMaxBound = 1.0;
+    pfMaxBound = 0.999999;
   }  
   
   @Override

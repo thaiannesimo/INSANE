@@ -12,7 +12,7 @@ import javax.swing.JFileChooser;
 public class RunXmlToCsv {
 
   public static void main(String[] args) {
-    args = new String[] {}; // Inserir aqui caminho do arquivo xml para análise
+    args = new String[] {"D:\\UFMG\\Modelling\\Article\\Heterogeneous\\L-Panel\\RVE\\RVE8_SingleScale.xml"}; // Inserir aqui caminho do arquivo xml para análise
     final long startTimeAnalysis = System.currentTimeMillis();
 
     PersistenceAsXml persistance = new PersistenceAsCsv();

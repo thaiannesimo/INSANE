@@ -25,11 +25,15 @@ public class MultiscaleTestePersistence {
   protected static OMElement elementRoot;
  
   private static String[] MICROSCALE_PATHS = new String[] { 
-      "C:\\temp\\RVEBharali_esp1Pf.xml",
-      "C:\\temp\\RVEBharali_esp2Pf.xml", 
+      "C:\\temp\\RVE4.xml"
       };
-  private static String MACROSCALE_PATH = "C:\\temp\\MacroBCSBharaliIsotropicoPf.xml";
+  private static String MACROSCALE_PATH = "C:\\temp\\Macro-LPanel.xml";
 
+//  private static String[] MICROSCALE_PATHS = new String[] { 
+//      "C:\\temp\\Validação\\Micro.xml"
+//      };
+//  private static String MACROSCALE_PATH = "C:\\temp\\Validação\\Macro.xml";
+  
   public static void main(String[] args) throws Exception {
     SetPaths(args);
     final long startTimeAnalysis = System.currentTimeMillis();
@@ -114,10 +118,14 @@ public class MultiscaleTestePersistence {
     
     for (Element e : dm.getModel().getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
-        String degenerationLabel = dg.getLabel();
-        String modelLabel = ((MultiscaleDegeneration)dg).getModelLabel();
-        System.out.println("Lendo micromodelo " + degenerationLabel);
-        setMicroscaleModelsAndSolutionsInPair(degenerationLabel, modelLabel, dm, modelPath, modelMap, solutionMap);
+        if(dg instanceof MultiscaleDegeneration) {
+          String degenerationLabel = dg.getLabel();
+          String modelLabel = ((MultiscaleDegeneration)dg).getModelLabel();
+          System.out.println("Lendo micromodelo " + degenerationLabel);
+          setMicroscaleModelsAndSolutionsInPair(degenerationLabel, modelLabel, dm, modelPath, modelMap, solutionMap);
+        } else {
+          System.out.println(dg.getLabel() + "do tipo " + dg.getClass().getName());
+        }
       }
     }
     System.out.println("Micromodelos lidos");

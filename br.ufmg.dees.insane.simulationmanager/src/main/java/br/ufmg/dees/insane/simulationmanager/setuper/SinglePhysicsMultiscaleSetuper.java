@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiv
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MultiscaleDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -775,26 +776,28 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
     for (Element element : macroModel.getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
-        String key = dg.getLabel();
-        Model model = microModels.get(key);
-        model.setLabel(key);
-        dataManager.setMicroscaleModel(key, model);
+        if(dg instanceof MultiscaleDegeneration) {
+          String key = dg.getLabel();
+          Model model = microModels.get(key);
+          model.setLabel(key);
+          dataManager.setMicroscaleModel(key, model);
 
-        ArrayList<Node> bn = getBoundaryNodes(model);
+          ArrayList<Node> bn = getBoundaryNodes(model);
 
-        // Colocando restrição ao deslocamento da borda do evr
-        for (Node node : bn) {
-          BooleanPointValues bpv = new BooleanPointValues();
-          bpv.addPointValue(true);
-          bpv.addPointValue(true);
-          bpv.addPointValue(this.fixPhaseFieldOnBoundary);
-          node.setNodeValues(Node.RESTRAINTS, bpv);
+          // Colocando restrição ao deslocamento da borda do evr
+          for (Node node : bn) {
+            BooleanPointValues bpv = new BooleanPointValues();
+            bpv.addPointValue(true);
+            bpv.addPointValue(true);
+            bpv.addPointValue(this.fixPhaseFieldOnBoundary);
+            node.setNodeValues(Node.RESTRAINTS, bpv);
+          }
+
+          dataManager.setBoundaryNodes(key, bn);
+
+          IPoint3d center = getModelCenter(model);
+          dataManager.setModelCenter(key, center);
         }
-
-        dataManager.setBoundaryNodes(key, bn);
-
-        IPoint3d center = getModelCenter(model);
-        dataManager.setModelCenter(key, center);
       }
     }
 
@@ -813,9 +816,11 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
     for (Element element : macroModel.getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
-        String key = dg.getLabel();
-        Solution solution = microSolutions.get(key);
-        sm.addSolution(key, solution);
+        if(dg instanceof MultiscaleDegeneration) {
+          String key = dg.getLabel();
+          Solution solution = microSolutions.get(key);
+          sm.addSolution(key, solution);
+        }
       }
     }
   }
@@ -957,7 +962,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
       ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
       while (iterator.hasNext()) {
-        Degeneration dg = iterator.next();
+        Degeneration dg = iterator.next();      
         double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
         IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);

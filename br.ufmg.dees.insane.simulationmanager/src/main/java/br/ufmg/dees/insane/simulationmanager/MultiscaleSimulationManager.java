@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiv
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MultiscaleDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -79,6 +80,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   public void setUpMicro() {
     for (Element element : dataManager.getModel().getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
+        
+        if(!(dg instanceof MultiscaleDegeneration)) {
+          continue;
+        }
+        
         String key = dg.getLabel();
         Model model = dataManager.getModel(key);
         this.setuper.setUpAssembler(model, this.getSolution(key));
@@ -489,6 +495,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       runMicroscaleModels("PhaseField");
       setModelsForHomogenization();
       upscalePhaseField();
+    } else if (o instanceof StaticEquilibriumPath && arg == "WriteModel") {
+      generateMacroModelOutput();
+      generateMicroModelOutput();
     }
   }
 
@@ -503,6 +512,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     for (Element e : model.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
 
+        if(!(dg instanceof MultiscaleDegeneration)) {
+          continue;
+        }
+        
+        
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         try {
           microModel.update();
@@ -520,6 +534,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     Model macro = this.getDataManager().getModel();
     for (Element e : macro.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+        
+        if(!(dg instanceof MultiscaleDegeneration)) {
+          continue;
+        }
+        
         Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
         for (Node node : micro.getNodesList()) {
           DoublePointValues dpv = (DoublePointValues) node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
@@ -533,6 +552,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     Model macro = this.getDataManager().getModel();
     for (Element e : macro.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+
+        if(!(dg instanceof MultiscaleDegeneration)) {
+          continue;
+        }
+        
         Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
         for (Node node : micro.getNodesList()) {
           DoublePointValues dpv = (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE);
@@ -553,6 +577,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     Model macro = this.getDataManager().getModel();
     for (Element e : macro.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+
+        if(!(dg instanceof MultiscaleDegeneration)) {
+          continue;
+        }
+        
         Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
         SinglePhysicsMultiscaleSetuper stp = (SinglePhysicsMultiscaleSetuper) this.setuper;
         stp.setModelForHomogenization(micro);

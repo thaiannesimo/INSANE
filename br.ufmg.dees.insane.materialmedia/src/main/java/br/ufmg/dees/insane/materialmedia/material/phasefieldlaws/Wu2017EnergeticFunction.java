@@ -37,14 +37,40 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
   
   @Override
   public double getFunctionValue(double fi) {
-    return 1.0 / (1.0 + (a1 * fi * (1 + a2 * fi + a2 * a3 * Math.pow(fi, 2.0))) / Math.pow(1.0 - fi, p));
+    double test = Math.abs(1 - fi);
+    if(test <= EnergeticDegradationFunction.ZERO) {
+      return EnergeticDegradationFunction.ZERO;
+    }
+    
+    double ans = 1.0 / (1.0 + (a1 * fi * (1 + a2 * fi + a2 * a3 * Math.pow(fi, 2.0))) / Math.pow(1.0 - fi, p));
+    
+    if(ans > 1) {
+      return 1.0;
+    }
+    
+    if(ans < 0) {
+      return EnergeticDegradationFunction.ZERO;
+    }
+    
+    return ans + EnergeticDegradationFunction.ZERO;
   }
 
   @Override
   public double getFirstDerivative(double fi) {
-    return -a1 * Math.pow(1.0 - fi, p - 1.0) 
+    double test = Math.abs(1 - fi);
+    if(test <= EnergeticDegradationFunction.ZERO) {
+      return EnergeticDegradationFunction.ZERO;
+    }
+    
+    double ans = -a1 * Math.pow(1.0 - fi, p - 1.0) 
         * (a2 * a3 * (p - 3.0) * Math.pow(fi, 3.0) + a2 * Math.pow(fi, 2.0) * (3.0 * a3 + p - 2.0) + fi * (2.0 * a2 + p - 1.0) + 1.0)
         / Math.pow(a1 * fi * (a2 * fi * (a3 * fi + 1.0) + 1.0) + Math.pow(1.0 - fi, p), 2.0);
+    
+    if(ans > 0) {
+      return -1 * EnergeticDegradationFunction.ZERO;
+    }
+    
+    return ans + EnergeticDegradationFunction.ZERO;
   }
 
   @Override

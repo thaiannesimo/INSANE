@@ -191,6 +191,13 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.notifyObservers("PhaseFieldResidue");
   }
   
+  protected void writeModel() {
+    //RVE analysis for multiscale models
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers("WriteModel");
+  }
+  
   /**
    * This method converges the phase-field variables.
    * @throws Exception
@@ -308,7 +315,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.currentError = conv.getError();
     
     if(Double.isNaN(this.currentError)) {
-      System.out.println("Error returned as NaN");
+      System.out.println("Dp - Error returned as NaN");
+      System.out.println("dx = " + dx.toString());
+      System.out.println("x = " + x.toString());
+      System.out.println("q = " + q.toString());
+      System.out.println("r = " + r.toString());
+      System.out.println("cuu = " + cuu.toString());
+      System.out.println("model = " + this.assembler.getModel().getLabel());
+      writeModel();
       System.exit(-1);
     }
     
@@ -328,7 +342,12 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     convResultFi = conv.checkConvergence(dxFi, xFi);
     
     if(Double.isNaN(conv.getError())) {
-      System.out.println("Error returned as NaN");
+      System.out.println("Pf - Error returned as NaN");
+      System.out.println("dxFi = " + dxFi.toString());
+      System.out.println("xFi = " + xFi.toString());
+//      System.out.println("cuuFi = " + cuuFi.toString());
+      System.out.println("model = " + this.assembler.getModel().getLabel());
+      writeModel();
       System.exit(-1);
     }
     

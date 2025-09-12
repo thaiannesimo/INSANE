@@ -44,6 +44,8 @@ public class StgPfWu2018ConstModel extends StgPfIsotropicConstModel {
 
     IMatrix cs = this.mountCs(am, mat, cv);
     IVector s = cs.mul(e);
+    
+    cv.put(PhaseFieldStaggeredConstitutiveModel.STRESS, s);
     return s;
   }
 

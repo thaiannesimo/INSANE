@@ -38,6 +38,8 @@ public class Convergence {
   private double tolerance;
   private boolean conv;
   private double error;
+  private double norm1;
+  private double norm2;
 
   /**
    * Creates a new Convergence.
@@ -81,12 +83,12 @@ public class Convergence {
     double aux1 = v1.dot(v1);
     double aux2 = v2.dot(v2);
 
-    aux1 = Math.sqrt(aux1);
-    aux2 = Math.sqrt(aux2);
+    this.norm1 = Math.sqrt(aux1);
+    this.norm2 = Math.sqrt(aux2);
+    
+    this.error = this.norm1 / this.norm2;
 
-    this.error = aux1 / aux2;
-
-    return (aux1 < (aux2 * tolerance));
+    return (this.norm1 < (this.norm2 * tolerance));
   }
 
 }

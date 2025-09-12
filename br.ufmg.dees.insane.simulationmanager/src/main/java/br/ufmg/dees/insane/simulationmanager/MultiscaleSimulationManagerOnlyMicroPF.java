@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MultiscaleDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -39,6 +40,11 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
     Model macroModel = dm.getModel();
     for (Element e : macroModel.getElementsList()) {
       for (Degeneration dg : e.getDegenerations()) {
+
+        if(!(dg instanceof MultiscaleDegeneration)) {
+          continue;
+        }
+               
         IVector def = e.getPointInternalVariables(dg);
 
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
@@ -197,6 +203,11 @@ public class MultiscaleSimulationManagerOnlyMicroPF extends MultiscaleSimulation
       Model macroModel = dm.getModel();
       for (Element e : macroModel.getElementsList()) {
         for (Degeneration dg : e.getDegenerations()) {
+          
+          if(!(dg instanceof MultiscaleDegeneration)) {
+            continue;
+          }
+          
           String key = dg.getLabel();
           Model microModel = dm.getMicroscaleModel(key);
 

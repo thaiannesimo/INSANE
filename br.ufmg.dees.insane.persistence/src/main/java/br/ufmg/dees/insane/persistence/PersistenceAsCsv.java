@@ -166,7 +166,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   }
 
   public void fillFileFromModelOutputData(SolutionOutputMessage message) {
-    if(message.isMicroscaleModel()) {
+    if (message.isMicroscaleModel()) {
       this.csvBaseFileName = message.getCurrentModel().getLabel();
     }
     this.fillCsvNodesListFromOutputData();
@@ -961,7 +961,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
         if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
           StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
           String additionalDofLabel = spv1.getStringPointValue(0);
-          fileWriter.append(additionalDofLabel + this.COMMA_DELIMITER);
+          fileWriter.append(additionalDofLabel + this.COMMA_DELIMITER);      
         }
 
         spv = this.getModel().getGlobalAnalysisModel().getDualInternalVariablesLabels();
@@ -1056,9 +1056,14 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
             // Phase Field
             if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-              double addIntVariable = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
-              fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
-              fileWriter.append(this.COMMA_DELIMITER);
+              try {
+                double addIntVariable = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+                fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+                fileWriter.append(this.COMMA_DELIMITER);
+              } catch(Exception e) {
+                fileWriter.append(String.valueOf(fmt.format(0)));
+                fileWriter.append(this.COMMA_DELIMITER);
+              }
             }
 
             // Appending the dual internal variables
