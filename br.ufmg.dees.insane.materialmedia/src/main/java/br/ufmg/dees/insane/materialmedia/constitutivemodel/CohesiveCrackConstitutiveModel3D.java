@@ -378,15 +378,18 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = Math.log(dkappa1 / dinit);
+    
+    // dinit is constant
+    if (dinit != 0 && dkappa1 == 0) {
+      dkappa1 = dinit;
+    }
+    
+    double hs = Math.log(dkappa1 / dinit); 
     double t11 = -(Math.pow(ft, 2.0) / gf) * Math.exp(-(ft / gf) * kappa);
     double t22 = dinit * Math.exp(hs * kappa);
     double u_s = e.getElement(1);
-    double t21 = -1.0 * hs * dinit * Math.exp(hs * kappa) * u_s;
-    if (dinit == 0 || dkappa1 == 0) {
-      t21 = 0.0;
-      t22 = 0.0;
-    }
+    double t21 = hs * dinit * Math.exp(hs * kappa) * u_s;
+
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     t.setElement(1, 0, t21);
@@ -403,12 +406,16 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = -1.0 * Math.log(dkappa1 / dinit);
+    
+    // dinit is constant
+    if (dinit != 0 && dkappa1 == 0) {
+      dkappa1 = dinit;
+    }
+    
+    double hs = Math.log(dkappa1 / dinit);
     double t11 = (ft / kappa) * Math.exp(-ft / (gf * kappa));
     double t22 = dinit * Math.exp(hs * kappa);
-    if (dinit == 0 || dkappa1 == 0) {
-      t22 = 0.0;
-    }
+
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     return t;
@@ -440,7 +447,13 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = -1.0 * Math.log(dkappa1 / dinit);
+    
+    // dinit is constant
+    if (dinit != 0 && dkappa1 == 0) {
+      dkappa1 = dinit;
+    }
+    
+    double hs = Math.log(dkappa1 / dinit);
     double t11 = 0.0;
     double t22 = 0.0;
     double u_n = e.getElement(0);
@@ -457,10 +470,6 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     
     t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
     t22 = dinit * Math.exp(hs * this.getKapa(cv)) * u_s;
-    
-    if (dinit == 0 || dkappa1 == 0) {
-      t22 = dinit;
-    }
 
     /*DecimalFormat exp = new DecimalFormat("0.00E00");
     String result = "";

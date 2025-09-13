@@ -95,12 +95,20 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
   public static final String KAPA_INCREASE_RATE_LIST = "KAPA_INCREASE_RATE_LIST";
   
   public static final String KAPA_INCREASE_RATE = "KAPA_INCREASE_RATE";
+  
+  protected double Fkt;
+  protected double GFf;
 
   /**
    * The constructor of this class..
    */
   public CohesiveCrackConstitutiveModelBilinear() {
     super();
+    Fkt = 1.0 / 3.0;
+    //Fkt = 0.25;
+    GFf = 4.0 / 3.0;
+    //GFf = 2.5;
+    //GFf = 2.0;
   }
 
   @Override
@@ -146,15 +154,17 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
     t.setZero();
     
     double GF = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-    double Gf = GF / 2.0;
+    double Gf = GF / GFf;
     double Ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-    double Fk = 0.25 * Ft;
+    double Fk = Fkt * Ft;
     
     double wi = 1.0e-9;
     
     double wf = (2.0 * Gf) / Ft;
-    double wk = wf - ((Fk / Ft) * (wf - wi));
-    double wc = (2.0 * (GF - Gf) / Fk) + wf;
+    //double wk = wf - ((Fk / Ft) * (wf - wi));
+    double wk = wf - ((Fkt) * (wf - wi));
+    //double wc = (2.0 * (GF - Gf) / Fk) + wf;
+    double wc = (2.0 / (Fkt * Ft)) * (GF - ((1.0 - Fkt) * Gf));
     
     
     double wn = this.getKapa(cv);
@@ -239,15 +249,17 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
     t.zero();
     
     double GF = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-    double Gf = GF / 2.0;
+    double Gf = GF / GFf;
     double Ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-    double Fk = 0.25 * Ft;
+    double Fk = Fkt * Ft;
     
     double wi = 1.0e-9;
     
     double wf = (2.0 * Gf) / Ft;
-    double wk = wf - ((Fk / Ft) * (wf - wi));
-    double wc = (2.0 * (GF - Gf) / Fk) + wf;
+    //double wk = wf - ((Fk / Ft) * (wf - wi));
+    double wk = wf - ((Fkt) * (wf - wi));
+    //double wc = (2.0 * (GF - Gf) / Fk) + wf;
+    double wc = (2.0 / (Fkt * Ft)) * (GF - ((1.0 - Fkt) * Gf));
    
     double providedKapa = e.getElement(0);
     double previousKapa = this.getPreviousKapa(cv);
