@@ -651,8 +651,8 @@ public class SurfaceDiscontinuityByGfem {
     this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
@@ -4556,6 +4556,7 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception the exception
    */
   public void update() throws Exception {
+    int lastElasticStep = 1;
     double currentCrackFrontAdvance = this.standardCrackFrontAdvance;
     if (this.prescribedCrackFrontAdvance > 0) {
       currentCrackFrontAdvance = this.prescribedCrackFrontAdvance;
@@ -4568,14 +4569,16 @@ public class SurfaceDiscontinuityByGfem {
       buildInitialCohesiveCrack(initialCrack, 0); */
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
       this.currentCrackLength = currentCrackFrontAdvance;
-    } 
+    } else {
+      this.setMeshDisplacedPoints();
+    }
     /*if (this.computeCrackDirectionUsingSiFs == false) {
       if (this.currentCrackLength >= 0.33 * this.totalCrackLength) {
         this.computeCrackDirectionUsingSiFs = true;
       }
     } */
-    if (this.nStep != 0) {
-      this.setMeshDisplacedPoints();
+    if (this.nStep >= lastElasticStep) {
+      //this.setMeshDisplacedPoints();
       int countLoopPropagation = 0;
       boolean propagation = true;
       while (propagation) {

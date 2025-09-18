@@ -384,7 +384,11 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = -1.0;
+    // dinit is constant
+    if (dinit != 0 && dkappa1 == 0) {
+      dkappa1 = dinit;
+    }
+    double hs = 0;
     if (dinit != 0) {
       hs = -1.0 * Math.log(dkappa1 / dinit);
     } 
@@ -413,7 +417,11 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = -1.0;
+    // dinit is constant
+    if (dinit != 0 && dkappa1 == 0) {
+      dkappa1 = dinit;
+    }
+    double hs = 0;
     if (dinit != 0) {
       hs = -1.0 * Math.log(dkappa1 / dinit);
     }
@@ -453,7 +461,11 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     double ft = ((ConcreteCohesiveCrack)mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = -1.0;
+    // dinit is constant
+    if (dinit != 0 && dkappa1 == 0) {
+      dkappa1 = dinit;
+    }
+    double hs = 0;
     if (dinit != 0) {
       hs = -1.0 * Math.log(dkappa1 / dinit);
     }

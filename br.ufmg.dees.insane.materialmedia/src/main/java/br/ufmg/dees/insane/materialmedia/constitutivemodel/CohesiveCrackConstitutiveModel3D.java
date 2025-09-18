@@ -383,13 +383,15 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     if (dinit != 0 && dkappa1 == 0) {
       dkappa1 = dinit;
     }
-    
-    double hs = Math.log(dkappa1 / dinit); 
+    double hs = 0;
+    if (dinit != 0) {
+      hs = Math.log(dkappa1 / dinit);
+    } 
     double t11 = -(Math.pow(ft, 2.0) / gf) * Math.exp(-(ft / gf) * kappa);
     double t22 = dinit * Math.exp(hs * kappa);
     double u_s = e.getElement(1);
     double t21 = hs * dinit * Math.exp(hs * kappa) * u_s;
-
+    
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     t.setElement(1, 0, t21);
@@ -411,11 +413,13 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     if (dinit != 0 && dkappa1 == 0) {
       dkappa1 = dinit;
     }
-    
-    double hs = Math.log(dkappa1 / dinit);
+    double hs = 0;
+    if (dinit != 0) {
+      hs = Math.log(dkappa1 / dinit);
+    }
     double t11 = (ft / kappa) * Math.exp(-ft / (gf * kappa));
     double t22 = dinit * Math.exp(hs * kappa);
-
+    
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     return t;
@@ -452,8 +456,10 @@ public class CohesiveCrackConstitutiveModel3D extends CohesiveCrackConstModel {
     if (dinit != 0 && dkappa1 == 0) {
       dkappa1 = dinit;
     }
-    
-    double hs = Math.log(dkappa1 / dinit);
+    double hs = 0;
+    if (dinit != 0) {
+      hs = Math.log(dkappa1 / dinit);
+    }
     double t11 = 0.0;
     double t22 = 0.0;
     double u_n = e.getElement(0);

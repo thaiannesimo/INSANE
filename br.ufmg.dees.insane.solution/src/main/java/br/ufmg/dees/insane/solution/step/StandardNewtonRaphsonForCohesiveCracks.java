@@ -52,7 +52,6 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
   protected double totalArea;
-
   private static final long serialVersionUID = 1L;
   
   public StandardNewtonRaphsonForCohesiveCracks() {
@@ -118,7 +117,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
           lf = is.getPredictor();
         }
       } else {
-        lf = is.getCorrector();
+        lf = is.getCorrector(); 
       }
       
       this.assignStepState(lf);
