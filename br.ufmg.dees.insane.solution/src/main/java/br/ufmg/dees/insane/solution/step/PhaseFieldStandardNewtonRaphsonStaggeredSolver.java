@@ -46,7 +46,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   protected IMatrix cuuFi;
   private boolean convResultDisp;
   protected boolean convResultFi;
-  private boolean bothConvergence;
+  protected boolean bothConvergence;
   private double globalTolerance;
   
   

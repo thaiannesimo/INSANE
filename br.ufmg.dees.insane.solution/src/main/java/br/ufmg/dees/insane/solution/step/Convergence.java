@@ -83,10 +83,9 @@ public class Convergence {
 
     aux1 = Math.sqrt(aux1);
     aux2 = Math.sqrt(aux2);
-
-    this.error = aux1 / aux2;
-
-    return (aux1 < (aux2 * tolerance));
+    this.error= aux1==0?0:aux1 / aux2;
+    
+    return (aux1 <= (aux2 * tolerance));
   }
 
 }

@@ -71,6 +71,7 @@ public class MLPredictorEngine<I, O> implements Closeable {
     // Load pipeline using joblib
     interpreter.exec("import joblib");
     interpreter.exec(this.pipelineVariableName + " = joblib.load('" + pipelinePath.replace("\\", "/") + "')");
+    interpreter.exec(this.pipelineVariableName +".first_prediction = True");
   }
 
   /**
@@ -136,5 +137,11 @@ public class MLPredictorEngine<I, O> implements Closeable {
     } catch (IOException e) {
       throw new RuntimeException("Failed to execute Python import dependencies from: " + depPath, e);
     }
+  }
+
+  public void update() {
+    // TODO Auto-generated method stub
+    interpreter.exec(pipelineVariableName + ".update_history_values()");
+    
   }
 }
