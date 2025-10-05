@@ -505,6 +505,10 @@ public class SurfaceDiscontinuityByGfem {
    * True if the problem is controled by cohesive crack length (cohesive crack opening) or false if it isn't.
    */
   private boolean isCohesiveCrackLengthControl;
+  
+  private int numberOfStepPropagation;
+  
+  private IVector averagedAdvanceVector;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -651,8 +655,8 @@ public class SurfaceDiscontinuityByGfem {
     this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
@@ -683,6 +687,8 @@ public class SurfaceDiscontinuityByGfem {
       ((StableEnrichmentType) this.branchEnrichment).setK(0.1);
     }
     this.isCohesiveCrackLengthControl = isCohesiveCrackLengthControl; 
+    this.numberOfStepPropagation = 0;
+    this.averagedAdvanceVector = new IVector(3);
   }
   
   /**
@@ -4556,6 +4562,7 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception the exception
    */
   public void update() throws Exception {
+    this.numberOfStepPropagation = 0;
     int lastElasticStep = 1;
     double currentCrackFrontAdvance = this.standardCrackFrontAdvance;
     if (this.prescribedCrackFrontAdvance > 0) {
@@ -4573,9 +4580,13 @@ public class SurfaceDiscontinuityByGfem {
       this.setMeshDisplacedPoints();
     }
     /*if (this.computeCrackDirectionUsingSiFs == false) {
-      if (this.currentCrackLength >= 0.33 * this.totalCrackLength) {
+      if (this.currentCrackLength >= 0.2 * this.totalCrackLength) {
         this.computeCrackDirectionUsingSiFs = true;
       }
+    } 
+    if (this.computeCrackDirectionUsingSiFs == true) {
+      // Computation of SIFs
+      computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
     } */
     if (this.nStep >= lastElasticStep) {
       //this.setMeshDisplacedPoints();
@@ -4586,6 +4597,7 @@ public class SurfaceDiscontinuityByGfem {
         // verifies the propagation criteria
         // if propagation is false, exit this loop
         if ((!this.crackCompletelySplitTheSolid && verifiesPropagationCriterion(ft, currentCrackFrontAdvance, propagation)) /*|| this.crackAlmostSplitTheSolid*/) {
+          this.numberOfStepPropagation ++;
           /*if (this.crackAlmostSplitTheSolid && this.crackMustCompletelySplitTheSolid) {
             this.crackCompletelySplitTheSolid = true;
             propagation = false;
@@ -4602,15 +4614,14 @@ public class SurfaceDiscontinuityByGfem {
           System.out.println("Total crack length = " + this.totalCrackLength);
           
           if (this.computeCrackDirectionUsingSiFs == false) {
-            if (this.currentCrackLength >= 0.2 * this.totalCrackLength) {
+            if (this.currentCrackLength >= 0.15 * this.totalCrackLength) {
               this.computeCrackDirectionUsingSiFs = true;
             }
           }
-          
           if (this.computeCrackDirectionUsingSiFs == true) {
             // Computation of SIFs
             computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
-          }
+          } 
           
           this.setThereWasCrackPropagation(true); 
           countLoopPropagation++;
@@ -4625,7 +4636,7 @@ public class SurfaceDiscontinuityByGfem {
           while (currentTipVerticesIt.hasNext()) {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
-            if (this.computeCrackDirectionUsingSiFs == true) {
+            if (this.computeCrackDirectionUsingSiFs == true && numberOfStepPropagation == 1) {
               // Computation of SIFs
               //computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
               double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
@@ -4712,26 +4723,37 @@ public class SurfaceDiscontinuityByGfem {
           do {
             List<Point_3> previousSurfaceTipPoints = new ArrayList<Point_3>();
             previousSurfaceTipPoints.addAll(this.surfaceTipPointsAll);
-            if (this.computeCrackDirectionUsingSiFs == true) {
-              femModel1D.solve(currentCrackFrontAdvance);
-              computeAdvanceVectors(currentCrackFrontAdvance);
-              System.out.println("=== The crack direction is being computed WITH SIFs in loop " + loopCounter + " ===");
-            } else {
-              int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(ft, currentCrackFrontAdvance);
-              //int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors2(ft, currentCrackFrontAdvance);
-              if (numberOfDegenerations == 0) {
-                numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(currentCrackFrontAdvance);
+            if (numberOfStepPropagation == 1) {
+              if (this.computeCrackDirectionUsingSiFs == true) {
+                femModel1D.solve(currentCrackFrontAdvance);
+                computeAdvanceVectors(currentCrackFrontAdvance);
+                System.out.println("=== The crack direction is being computed WITH SIFs in loop " + loopCounter + " ===");
+              } else {
+                int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(ft, currentCrackFrontAdvance);
+                //int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors2(ft, currentCrackFrontAdvance);
                 if (numberOfDegenerations == 0) {
-                  System.out.println("============================================================================================");
-                  System.out.println("There is no degenerations ahead of crack tip: The crack has split the solid almost entirely");
-                  System.out.println("============================================================================================");
-                  this.crackAlmostSplitTheSolid = true;
-                  IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
-                  computeAdvanceVectorsByProvidedCrackDirection(providedCrackDirectionVector, currentCrackFrontAdvance);
+                  numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(currentCrackFrontAdvance);
+                  if (numberOfDegenerations == 0) {
+                    System.out.println("============================================================================================");
+                    System.out.println("There is no degenerations ahead of crack tip: The crack has split the solid almost entirely");
+                    System.out.println("============================================================================================");
+                    this.crackAlmostSplitTheSolid = true;
+                    IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
+                    computeAdvanceVectorsByProvidedCrackDirection(providedCrackDirectionVector, currentCrackFrontAdvance);
+                  }
                 }
+                System.out.println("=== The crack direction is being computed WITHOUT SIFs in loop " + loopCounter + " ===");
               }
-              System.out.println("=== The crack direction is being computed WITHOUT SIFs in loop " + loopCounter + " ===");
+            } else {
+              if (this.applyAveragedAdvanceVector) {
+                // applies the previous advance vectors to the crack tip vertices
+                computeAdvanceVectorsByProvidedCrackDirection(this.averagedAdvanceVector, 1.0);
+              } else {
+                // To maintain accuracy in calculating the crack direction, the crack can only advance once at each step.
+                propagation = false;
+              }
             }
+            
             updateCrackFrontPosition(femModel1D.getNodes());
             
             if (this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) {
@@ -4893,9 +4915,6 @@ public class SurfaceDiscontinuityByGfem {
               propagation = false;
             } 
           }
-          
-          // To maintain accuracy in calculating the crack direction, the crack can only advance once at each step.
-          propagation = false;
           
           System.out.println();
           System.out.println("Step: " + nStep + "  - crack propagation: " + countLoopPropagation);
@@ -7487,7 +7506,7 @@ public class SurfaceDiscontinuityByGfem {
     }
     
     if (applyAveragedAdvanceVector) {
-      averageAdvanceVectorForAllTipVertices();
+      this.averagedAdvanceVector = averageAdvanceVectorForAllTipVertices();
     }
     currentTipVertices = this.getSurfaceTip().listIterator();
     boolean stop = false;
@@ -9442,7 +9461,7 @@ public class SurfaceDiscontinuityByGfem {
     } 
     
     if (applyAveragedAdvanceVector) {
-      averageAdvanceVectorForAllTipVertices();
+      this.averagedAdvanceVector = averageAdvanceVectorForAllTipVertices();
     }
     
     //System.out.println("Reference Vertex from previous crack tip: " + this.surfaceGeometry.getReferenceVertexFromPreviousTip().getLabel());
@@ -9616,7 +9635,7 @@ public class SurfaceDiscontinuityByGfem {
     }
     
     if (applyAveragedAdvanceVector) {
-      averageAdvanceVectorForAllTipVertices();
+      this.averagedAdvanceVector = averageAdvanceVectorForAllTipVertices();
     }
    
     //System.out.println("Reference Vertex from previous crack tip: " + this.surfaceGeometry.getReferenceVertexFromPreviousTip().getLabel());
@@ -10700,7 +10719,7 @@ public class SurfaceDiscontinuityByGfem {
     return lastCrackTipPoints;
   }
   
-  private void averageAdvanceVectorForAllTipVertices() {
+  private IVector averageAdvanceVectorForAllTipVertices() {
     IVector averagedDjGlobal = new IVector(3);
     IVector averagedNormalVector = new IVector(3);
     averagedDjGlobal.setAllElements(0.0);
@@ -10737,6 +10756,7 @@ public class SurfaceDiscontinuityByGfem {
       System.out.println("The averaged Advance vector was shifted in an attempt to fix the geometry issue");
       System.out.println();
     }
+    return averagedDjGlobal;
   }
 
   public boolean getCohesivePropagationWasStarted() {

@@ -613,6 +613,19 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       System.out.println("PROBLEM!!! ==> w_n < 0 !!!");
     }
     
+    // normal crack opening vector
+    IVector vector_w_n = vector_n_d.scale2(w_n);
+    // sliding crack opening vector
+    IVector vector_w_s = vector_u.add2(vector_w_n.scale2(-1.0)); 
+    // unit vector in the sliding direction
+    double norm_vector_w_s = vector_w_s.norm();
+    // magnitude of the sliding part of the crack opening vector_u
+    IVector vector_s_d = new IVector(vector_w_s);
+    if (norm_vector_w_s > 0) {
+      vector_s_d = vector_w_s.scale2(1.0 / norm_vector_w_s); 
+    }
+    double w_s = vector_s_d.dot(vector_u);
+    
     boolean isWithCrackSliding = false;
     double tolerance = 1.0e-8;
     double vector_u_norm = vector_u.norm();
@@ -620,31 +633,10 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
     if (vector_u_norm > 0) {
       test = 1.0 - (Math.abs(w_n / vector_u.norm()));
     }
-    if (test > tolerance) {
+    if (test > tolerance && w_s > tolerance) {
       isWithCrackSliding = true;
     }
-    if (!isWithCrackSliding) {
-      double delta_t_n_w_n = matrix_C_ns.getElement(0, 0);
-      matrix_C = new IMatrix(3, 3);
-      for (int i = 0; i < 3; i++) {
-        for (int j = 0; j < 3; j++) {
-          matrix_C.setElement(i, j, vector_n_d.getElement(i) * vector_n_d.getElement(j));
-        }
-      }
-      matrix_C.scale(delta_t_n_w_n);
-    } else {
-      // normal crack opening vector
-      IVector vector_w_n = vector_n_d.scale2(w_n);
-      // sliding crack opening vector
-      IVector vector_w_s = vector_u.add2(vector_w_n.scale2(-1.0)); 
-      // unit vector in the sliding direction
-      double norm_vector_w_s = vector_w_s.norm();
-      // magnitude of the sliding part of the crack opening vector_u
-      IVector vector_s_d = new IVector(vector_w_s);
-      if (norm_vector_w_s > 0) {
-        vector_s_d = vector_w_s.scale2(1.0 / norm_vector_w_s); 
-      }
-      double w_s = vector_s_d.dot(vector_u);
+    if (isWithCrackSliding) {
       // vector r_d
       IVector vector_r_d = vector_n_d.cross(vector_s_d);
       
@@ -667,6 +659,15 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       
       // tangent cohesion stiffness matrix in global coordinate system
       matrix_C = ((matrix_Q.mul2(matrix_C_ns)).mul2(matrix_Q_T)).add2(matrix_S);
+    } else {
+      double delta_t_n_w_n = matrix_C_ns.getElement(0, 0);
+      matrix_C = new IMatrix(3, 3);
+      for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+          matrix_C.setElement(i, j, vector_n_d.getElement(i) * vector_n_d.getElement(j));
+        }
+      }
+      matrix_C.scale(delta_t_n_w_n);
     }
     
     return matrix_C;
