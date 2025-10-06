@@ -245,6 +245,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               boolean applyAveragedAdvanceVector = false;
               boolean isSGFEM = false;
               boolean isCohesiveCrackLengthControl = false;
+              double notchLength = 0;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -438,12 +439,20 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 isCohesiveCrackLengthControl = Boolean.parseBoolean(stk.nextToken());
               } // end of Read "<IsCohesiveCrackLengthControl ...>"
+              
+              // Read "<NotchLength ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NotchLength"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                notchLength = Double.parseDouble(stk.nextToken());
+              } // end of Read "<NotchLength ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
                     discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
                     polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, globalCrackFrontNormalVector, 
-                    isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector,
+                    isCohesiveCrack, prescribedCrackFrontAdvance, notchLength, phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector,
                     polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2, applyAveragedAdvanceVector, isSGFEM, isCohesiveCrackLengthControl);
 
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);

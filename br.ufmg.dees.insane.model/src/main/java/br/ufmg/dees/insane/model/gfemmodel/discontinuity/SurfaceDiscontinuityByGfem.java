@@ -509,6 +509,8 @@ public class SurfaceDiscontinuityByGfem {
   private int numberOfStepPropagation;
   
   private IVector averagedAdvanceVector;
+  
+  private double notchLength;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -540,7 +542,7 @@ public class SurfaceDiscontinuityByGfem {
       int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations, boolean treatBlendingElements,
       boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, int polynomialEnrichmentDegree, 
       double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, double[] globalCrackFrontNormalVector,
-      boolean isCohesiveCrack, double prescribedCrackFrontAdvance, 
+      boolean isCohesiveCrack, double prescribedCrackFrontAdvance, double notchLength,
       double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, 
       double[] polynomialEnrichmentRegionVertex2, boolean applyAveragedAdvanceVector, boolean isSGFEM, boolean isCohesiveCrackLengthControl) {
     this.phiCCWAboveFactor = phiCCWAboveFactor;
@@ -689,6 +691,7 @@ public class SurfaceDiscontinuityByGfem {
     this.isCohesiveCrackLengthControl = isCohesiveCrackLengthControl; 
     this.numberOfStepPropagation = 0;
     this.averagedAdvanceVector = new IVector(3);
+    this.notchLength = notchLength;
   }
   
   /**
@@ -4575,7 +4578,7 @@ public class SurfaceDiscontinuityByGfem {
       Polyhedron_3 initialCrack = this.geometryHandler.advancingFrontSurfaceReconstruction(initialCrackPoints);
       buildInitialCohesiveCrack(initialCrack, 0); */
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
-      this.currentCrackLength = currentCrackFrontAdvance;
+      this.currentCrackLength = this.notchLength;
     } else {
       this.setMeshDisplacedPoints();
     }
