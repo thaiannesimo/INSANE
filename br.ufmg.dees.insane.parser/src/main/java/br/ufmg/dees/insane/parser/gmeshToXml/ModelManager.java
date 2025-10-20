@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.parser.gmeshToXml;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -40,7 +41,8 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.StringTokenizer;
-
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class ModelManager {
 	private String geoFilePath;
@@ -48,24 +50,34 @@ public class ModelManager {
 	
 	private GmshModel gmshModel;
 	//private InsaneModel insaneModel;
-  private Model model = new FemModel();
-  private Solution solution;
-  private ArrayList<Degeneration> degenerations;
-  private HashMap<Integer, Integer> nodeLabelInInsane = new HashMap<Integer, Integer>();
-  private ArrayList<Material> materials;
-  private SetUpXMLFile setup;
-
+    private Model model = new FemModel();
+    private Solution solution;
+    private ArrayList<Degeneration> degenerations;
+    private HashMap<Integer, Integer> nodeLabelInInsane = new HashMap<Integer, Integer>();
+    private ArrayList<Material> materials;
+    private SetUpXMLFile setup;
+    private double xmax;
+    private double xmin;
+    private double ymax;
+    private double ymin;
+    private int[] refNodes;
+    
 	public ModelManager(String geoFilePath, SetUpXMLFile setup) {
 		this.geoFilePath = geoFilePath;
 		this.mshFilePath = geoFilePath.replace(".geo", ".msh");
 		//insaneModel = new InsaneModel();
 		this.setup = setup;
+		this.xmax = 0;
+		this.xmin = 0;
+		this.ymax = 0;
+		this.ymin = 0;
+		this.refNodes = new int[4];
 	}
 	
 	public void createMshFile() {
 	    try {
 	    	ProcessBuilder processBuilder = new ProcessBuilder();
-			processBuilder.command("cmd", "/c", "gmsh \"" + geoFilePath + "\" -2");
+			processBuilder.command("cmd", "/c", "gmsh \"" + geoFilePath + "\"");
 			Process process = processBuilder.start();
 			process.waitFor();
 		} catch (IOException | InterruptedException e) {
@@ -165,22 +177,25 @@ public class ModelManager {
 	 */
 	private void fillGmshPoints(BufferedReader br) {
 		try {
-
+			int cont = 0;
 			GmshPoint[] gmshPoints = gmshModel.getPoints();
 			for (int i = 0; i < gmshPoints.length; i++) {
 				String[] split;
 				split = br.readLine().split(" ");
 				int tag = Integer.parseInt(split[0]);
-				double x = Double.parseDouble(split[1]);
-				double y = Double.parseDouble(split[2]);
-				double z = Double.parseDouble(split[3]);
+				double x = round(Double.parseDouble(split[1]), 4);
+				double y = round(Double.parseDouble(split[2]), 4);
+				double z = round(Double.parseDouble(split[3]), 4);
 				PhysicalName[] pn = new PhysicalName[Integer.parseInt(split[4])];
 				for (int j = 0; j < pn.length; j++) {
 					int physicalTag = Integer.parseInt(split[5 + j]);
 					pn[j] = gmshModel.getPhysicalNameByTag(physicalTag);
 				}
 				GmshPoint p = new GmshPoint(tag, x, y, z, pn);
-				gmshPoints[tag - 1] = p;
+				
+				
+				gmshPoints[cont] = p;
+				cont +=1;
 			}
 
 		} catch (IOException e) {
@@ -201,12 +216,12 @@ public class ModelManager {
 			for (int i = 0; i < gmshCurves.length; i++) {
 				String[] split = br.readLine().split(" ");
 				int tag = Integer.parseInt(split[0]);
-				double minX = Double.parseDouble(split[1]);
-				double minY = Double.parseDouble(split[2]);
-				double minZ = Double.parseDouble(split[3]);
-				double maxX = Double.parseDouble(split[4]);
-				double maxY = Double.parseDouble(split[5]);
-				double maxZ = Double.parseDouble(split[6]);
+				double minX = round(Double.parseDouble(split[1]), 4);
+				double minY = round(Double.parseDouble(split[2]), 4);
+				double minZ = round(Double.parseDouble(split[3]), 4);
+				double maxX = round(Double.parseDouble(split[4]), 4);
+				double maxY = round(Double.parseDouble(split[5]), 4);
+				double maxZ = round(Double.parseDouble(split[6]), 4);
 				PhysicalName[] pn = new PhysicalName[Integer.parseInt(split[7])];
 				for (int j = 0; j < pn.length; j++) {
 					int physicalTag = Integer.parseInt(split[8 + j]);
@@ -215,10 +230,12 @@ public class ModelManager {
 				GmshPoint[] p = new GmshPoint[Integer.parseInt(split[8 + pn.length])];
 				for (int j = 0; j < p.length; j++) {
 					int pointTag = Math.abs(Integer.parseInt(split[9 + pn.length + j]));
-					p[j] = gmshModel.getPoint(pointTag - 1);
+					//p[j] = gmshModel.getPoint(pointTag - 1);
+					p[j] = gmshModel.getPointByTag(pointTag);
 				}
 				GmshCurve c = new GmshCurve(tag, minX, minY, minZ, maxX, maxY, maxZ, p, pn);
-				gmshCurves[tag - 1] = c;
+				//gmshCurves[tag - 1] = c;
+				gmshCurves[i] = c;
 			}
 
 		} catch (IOException e) {
@@ -238,12 +255,12 @@ public class ModelManager {
 			for (int i = 0; i < gmshSurfs.length; i++) {
 				String[] split = br.readLine().split(" ");
 				int tag = Integer.parseInt(split[0]);
-				double minX = Double.parseDouble(split[1]);
-				double minY = Double.parseDouble(split[2]);
-				double minZ = Double.parseDouble(split[3]);
-				double maxX = Double.parseDouble(split[4]);
-				double maxY = Double.parseDouble(split[5]);
-				double maxZ = Double.parseDouble(split[6]);
+				double minX = round(Double.parseDouble(split[1]), 4);
+				double minY = round(Double.parseDouble(split[2]), 4);
+				double minZ = round(Double.parseDouble(split[3]), 4);
+				double maxX = round(Double.parseDouble(split[4]), 4);
+				double maxY = round(Double.parseDouble(split[5]), 4);
+				double maxZ = round(Double.parseDouble(split[6]), 4);
 				PhysicalName[] pn = new PhysicalName[Integer.parseInt(split[7])];
 				for (int j = 0; j < pn.length; j++) {
 					int physicalTag = Integer.parseInt(split[8 + j]);
@@ -252,10 +269,11 @@ public class ModelManager {
 				GmshCurve[] c = new GmshCurve[Integer.parseInt(split[8 + pn.length])];
 				for (int j = 0; j < c.length; j++) {
 					int curveTag = Math.abs(Integer.parseInt(split[9 + pn.length + j]));
-					c[j] = gmshModel.getCurve(curveTag - 1);
+					//c[j] = gmshModel.getCurve(curveTag - 1);
+					c[j] = gmshModel.getCurveByTag(curveTag);
 				}
 				GmshSurface s = new GmshSurface(tag, minX, minY, minZ, maxX, maxY, maxZ, pn, c);
-				gmshSurfs[tag - 1] = s;
+				gmshSurfs[i] = s;
 			}
 
 		} catch (IOException e) {
@@ -292,15 +310,29 @@ public class ModelManager {
 					nodeTags[j] = Integer.parseInt(br.readLine());
 				}
 				for (int j = 0; j < numNodesInBlock; j++) {
+
 					split = br.readLine().split(" ");
-					double x = Double.parseDouble(split[0]);
-					double y = Double.parseDouble(split[1]);
-					double z = Double.parseDouble(split[2]);
+
+					double x = round(Double.parseDouble(split[0]), 4);
+					double y = round(Double.parseDouble(split[1]), 4);
+					double z = round(Double.parseDouble(split[2]), 4);
 					GmshNode node = new GmshNode(entity, nodeTags[j], x, y, z);
 					entity.setNode(j, node);
 					gmshModel.setNode(nodeTags[j] - 1, node);
+					if (i==0) {
+						xmax = x;
+						xmin = x;
+						ymax = y;
+						ymin = y;
+					} else {
+						xmax = Math.max(xmax, x);
+						xmin = Math.min(xmin, x);
+						ymax = Math.max(ymax, y);
+						ymin = Math.min(ymin, y);
+					} 
 				}
 			}
+			updateRefNodes();
 
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -355,15 +387,56 @@ public class ModelManager {
 			e.printStackTrace();
 		}
 	}
+	
+	private void updateRefNodes() {
 
+		try {
+			GmshNode[] gmshNodes = gmshModel.getNodes();
+			//
+			IPoint3d point1 = new IPoint3d();
+			point1.setX(xmin);
+			point1.setY(ymin);
+			IPoint3d point2 = new IPoint3d();
+			point2.setX(xmax);
+			point2.setY(ymin);
+			IPoint3d point3 = new IPoint3d();
+			point3.setX(xmax);
+			point3.setY(ymax);
+			IPoint3d point4 = new IPoint3d();
+			point4.setX(xmin);
+			point4.setY(ymax);
+			
+			int nodeLabel = 1;
+			for (int i = 0; i < gmshNodes.length; i++) {
+				GmshNode gmshNode = gmshNodes[i];
+				IPoint3d coord = new IPoint3d();
+				coord.setX(gmshNode.getX());
+				coord.setY(gmshNode.getY());
+				coord.setZ(gmshNode.getZ());
+
+				if (ComputationalGeometry.isPointOnStraightLine(coord, point2, point3)) {
+					double ymed = round((ymin + ymax) / 2, 4);
+					if (coord.getY() == ymed) {
+						refNodes[0] = nodeLabel;
+					}
+				}
+
+				nodeLabel += 1;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
 	private void fillInsaneNodeList() {
 		try {
 
 			GmshNode[] gmshNodes = gmshModel.getNodes();
+			//
 			int nodeLabel = 1;
 			for (int i = 0; i < gmshNodes.length; i++) {
 				
-			  GmshNode gmshNode = gmshNodes[i];
+			    GmshNode gmshNode = gmshNodes[i];
 				model.add(getInsaneNode(nodeLabel, gmshNode));
 				fillNodesMap(nodeLabel, gmshNode.getTag());
 				nodeLabel += 1;
@@ -382,7 +455,7 @@ public class ModelManager {
 	
 	private Node getInsaneNode(int label, GmshNode gmshNode) throws Exception {
 	  
-	  Node node = new Node();  
+	Node node = new Node();  
     node.setLabel(Integer.toString(label));
     
     IPoint3d coord = new IPoint3d();
@@ -391,9 +464,10 @@ public class ModelManager {
     coord.setZ(gmshNode.getZ());
     node.setPoint(coord);
            
-    // Restrições Nodais
-    String text = getNodeRestraints(gmshNode);
+    // Restriï¿½ï¿½es Nodais
     
+    //String text = getNodeRestraints(gmshNode);
+    String text = this.setup.get_retraints(coord, xmax, xmin, ymax, ymin);
     BooleanPointValues bpv = new BooleanPointValues();
     StringTokenizer stk = new StringTokenizer(text, " ");
     
@@ -408,7 +482,8 @@ public class ModelManager {
     
     node.setNodeValues(Node.RESTRAINTS, bpv);
     
-    text = getNodeMasterDofs(gmshNode);
+    //text = getNodeMasterDofs(gmshNode);
+    text = this.setup.get_MasterDofs(coord, refNodes, xmax, xmin, ymax, ymin);
     
     if (!(text == null)) {
 
@@ -437,7 +512,11 @@ public class ModelManager {
     return node;
 	  
 	}
-	
+
+	private String getNodeRestraints(IPoint3d coord) throws Exception {
+		
+		return this.setup.get_retraints(coord, xmax, xmin, ymax, ymin);
+	}
 	 private String getNodeRestraints(GmshNode gmshNode) throws Exception {
 	   
 	    PhysicalName[] pnList = gmshNode.getEntity().getPhysicalNames();
@@ -513,11 +592,8 @@ public class ModelManager {
 
 	private Element getInsaneElement(String label, GmshElement gmshElm) throws Exception {
 	  
-	  ConstitutiveModel cm;
 	  Element el = Element.createInstance("ParametricElement.Triangular");
 	  Shape shp;
-	  
-	  String anlModel =setup.getAnalysisModel();
 	  String shapeId = "T3";
 	  
     if (model.getShape(shapeId) == null) {
@@ -527,25 +603,96 @@ public class ModelManager {
     
     el.setLabel(label);
     el.setShape(model.getShape(shapeId));
-    el.setMyProblemDriver(model.getProblemDriver());
-    el.setAnalysisModel(model.getGlobalAnalysisModel());
-    
-    cm = model.getConstitutiveModel(setup.getConstitutiveModel());
-    
-    if (cm != null) {
-      el.setConstitutiveModel(cm);
-    } else {
-      cm = ConstitutiveModel.createInstance(setup.getConstitutiveModel(), anlModel);
-      model.add(cm);
-      el.setConstitutiveModel(cm);
-    }
-    
+    // el.setMyProblemDriver(model.getProblemDriver());
+    setProblemDriver(el, gmshElm);
+    setAnalysisModel(el, gmshElm);
+    setConstitutiveModel(el, gmshElm);
     setElementIntegrationOrder(el, gmshElm);
     setElementIncidence(el, gmshElm);
     setElementDegeneration(el, gmshElm);
     
 	  return el;
 	}
+	
+	
+	private void setProblemDriver(Element el, GmshElement gmshElement) throws Exception {
+		
+	    String degeneration = "";
+	    AnalysisModel am;
+	    PhysicalName[] pnList = gmshElement.getEntity().getPhysicalNames();
+	    boolean find = false;
+	    for(int i = 0; i < pnList.length; i++) {
+	      degeneration = pnList[i].getName();
+	      if(degeneration.startsWith(Dictionary.DEGENERATION) && !find) {
+	        find = true;
+	        int initialIndex = degeneration.indexOf(":");
+	        degeneration = degeneration.substring(initialIndex + 1).trim();
+	        el.setMyProblemDriver(ProblemDriver.createInstance(setup.getproblemDriver(degeneration)));
+	      } else if (degeneration.startsWith(Dictionary.DEGENERATION) && find) {
+	        throw new Exception();
+	      }
+	    }
+		
+	};
+	
+	
+	private void setAnalysisModel(Element el, GmshElement gmshElement) throws Exception {
+		
+	    String degeneration = "";
+	    AnalysisModel am;
+	    PhysicalName[] pnList = gmshElement.getEntity().getPhysicalNames();
+	    boolean find = false;
+	    for(int i = 0; i < pnList.length; i++) {
+	      degeneration = pnList[i].getName();
+	      if(degeneration.startsWith(Dictionary.DEGENERATION) && !find) {
+	        find = true;
+	        int initialIndex = degeneration.indexOf(":");
+	        degeneration = degeneration.substring(initialIndex + 1).trim();
+	        
+	        am = model.getAnalysisModel(setup.getAnalysisModel(degeneration));
+	        
+	        if (am != null) {
+	          el.setAnalysisModel(am);
+	        } else {
+	          am = AnalysisModel.createInstance(setup.getAnalysisModel(degeneration));
+	          model.add(am);
+	          el.setAnalysisModel(am);
+	        }
+	      } else if (degeneration.startsWith(Dictionary.DEGENERATION) && find) {
+	        throw new Exception();
+	      }
+	    }
+		
+	};
+	
+	private void setConstitutiveModel(Element el, GmshElement gmshElement) throws Exception {
+	    String degeneration = "";
+	    ConstitutiveModel cm;
+	    PhysicalName[] pnList = gmshElement.getEntity().getPhysicalNames();
+	    boolean find = false;
+	    for(int i = 0; i < pnList.length; i++) {
+	      degeneration = pnList[i].getName();
+	      if(degeneration.startsWith(Dictionary.DEGENERATION) && !find) {
+	        find = true;
+	        int initialIndex = degeneration.indexOf(":");
+	        degeneration = degeneration.substring(initialIndex + 1).trim();
+	        String anlModel = setup.getAnalysisModel(degeneration);
+	        
+	        cm = model.getConstitutiveModel(setup.getConstitutiveModel(degeneration));
+	        
+	        if (cm != null) {
+	          el.setConstitutiveModel(cm);
+	        } else {
+	          cm = ConstitutiveModel.createInstance(setup.getConstitutiveModel(degeneration), anlModel);
+	          model.add(cm);
+	          el.setConstitutiveModel(cm);
+	        }
+	      } else if (degeneration.startsWith(Dictionary.DEGENERATION) && find) {
+	        throw new Exception();
+	      }
+	    }
+		
+	};
 	
 	
 	private void setElementIntegrationOrder(Element el, GmshElement gmshElement) {
@@ -604,7 +751,8 @@ public class ModelManager {
     ScalarFunction scalarFunction;
     LoadCase loadCas;
 
-		for (int i = 0; i < pointList.length; i++) {
+	/*	
+    for (int i = 0; i < pointList.length; i++) {
 		  
 			GmshPoint point = pointList[i];
 			PhysicalName[] pn = point.getPhysicalNames();
@@ -636,6 +784,24 @@ public class ModelManager {
 				}
 			}
 		}
+		*/
+		
+
+	    int insaneNodeLabel = this.getInsaneNodeLabel(this.refNodes[0]);
+		load = new FemLoading();
+		load.setLabel("Loanding1");
+		node = model.getNode(Integer.toString(insaneNodeLabel));
+		String loadG = "1.0 0.0";
+        StringTokenizer stk = new StringTokenizer(loadG, " ");
+        DoublePointValues dpv = new DoublePointValues();
+        int cont = stk.countTokens();
+        for (int k = 0; k < cont; k++) {
+          dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+        }
+					
+					load.setNodalValues(node, dpv);
+					model.add(load);
+		
 		
 		scalarFunction = new ConstantFunction();
 		scalarFunction.setLabel("Function-1.0");
@@ -658,10 +824,10 @@ public class ModelManager {
 	  GmshPoint[] pointList = gmshModel.getPoints();
     Step step;
     IterativeStrategy is;
-    int insaneNodeLabel=1;
-    double loadFactor=1;
+    int insaneNodeLabel=refNodes[0];
+    double loadFactor=0.00001;
     int directionControl=1;
-    // Encontrando o nó de controle
+    // Encontrando o nï¿½ de controle
     for (int i = 0; i < pointList.length; i++) {
       
       GmshPoint point = pointList[i];
@@ -696,7 +862,7 @@ public class ModelManager {
      
      solution = SolutionFactory.createInstance(setup.getSolution());
     
-    // Configurando número de passos
+    // Configurando nï¿½mero de passos
     ((EquilibriumPath) solution).setNumMaxSteps(setup.getNumMaxSteps());
     
     // Configurando o tipo de solver
@@ -784,5 +950,16 @@ public class ModelManager {
     return solution;
   }
     
- 
+  /**
+   * Rounds a double value to a specified number of decimal places using HALF_UP rounding mode.
+   *
+   * @param value         The original double value to be rounded.
+   * @param decimalPlaces The number of decimal places to round to.
+   * @return The rounded double value.
+   */
+  public static double round(double value, int decimalPlaces) {
+      BigDecimal bd = new BigDecimal(Double.toString(value));
+      bd = bd.setScale(decimalPlaces, RoundingMode.HALF_UP);
+      return bd.doubleValue();
+  }
 }

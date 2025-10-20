@@ -35,30 +35,38 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_d\\granulometric_curve_d.db";
+    String url = "jdbc:sqlite:C:\\temp\\testAlgoritmo.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_d";
+    String path = "C:\\temp";
     
     /**
      * ========================================================================================================
      * Tests setup - User
      * ========================================================================================================
-     */
+    */
+    
     HashMap<String, Double> mortarMaterial = new HashMap<>();
     
+    // Mortar Material
     mortarMaterial.put("ft", 3.48);
     mortarMaterial.put("elasticity", 21876.0);
     mortarMaterial.put("poisson", 0.18);
     mortarMaterial.put("gf", 0.018);
     
+    // Aggregate Material
     HashMap<String, Double> aggregateMaterial = new HashMap<>();
     aggregateMaterial.put("ft", 16.0);
     aggregateMaterial.put("elasticity", 100000.0);
     aggregateMaterial.put("poisson", 0.2);
     aggregateMaterial.put("gf", 0.13);
     
-   
+    // Interfacial Transition Zone (ITZ) Material
+    HashMap<String, Double> itzMaterial = new HashMap<>();
+    itzMaterial.put("ft", 2.00);
+    itzMaterial.put("elasticity", 17500.8);
+    itzMaterial.put("poisson", 0.2);
+    itzMaterial.put("gf", 0.0118);
     
     // MEF model setup
     String typeTest = GmeshFileGenerator.SIGMA_X;
@@ -71,6 +79,8 @@ public class SuccessiveEVRProcesses {
     setup.setGlobalAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
     setup.setAgregateDegLabel("Aggregate");
     setup.setMatrixDegLabel("Matrix");
+    setup.setItzDegLabel("ITZ");
+    
     setup.setSolution("PhaseFieldStaticEquilibriumPath");
     setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
     setup.setAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
@@ -79,16 +89,17 @@ public class SuccessiveEVRProcesses {
     setup.setNodeLoad(1.0);
     
     // Setup of the granulometric curve of the aggregates 
-    double distributionFactor = 0.2;
+    double distributionFactor = .2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.30};
-    double[] evrSizeFactorList = {2.0};
-    int numberTestPerFraction = 5;
+    double[] particleFractions = {0.207};
+    double[] evrSizeFactorList = {2.5};
+    int numberTestPerFraction = 15;
     
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] classCgList = {"NBRdI"};
+    
+    String[] classCgList = {"NBRbI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
@@ -116,10 +127,14 @@ public class SuccessiveEVRProcesses {
             double maxAggregateSize = sieves.get(0);
             double specimenSize = round(maxAggregateSize*sizeFator, 4);
     
-            RVE rve = new RVE(specimenSize, evrSizeFactor, sieves, passingPercentage, particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+            RVE rve = new RVE(specimenSize, evrSizeFactor,false, sieves, passingPercentage,
+            		particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+            
             double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
+            
             aggregateMaterial.put("l0", l0_matrix);
             mortarMaterial.put("l0", l0_matrix);
+            itzMaterial.put("l0",rve.getItzThickness()/4);
             
             // Setup Materials
             ArrayList<Material> materials = new ArrayList<Material>();
@@ -167,11 +182,33 @@ public class SuccessiveEVRProcesses {
             
             setup.setMaterials(materials);
             
+            // Material setup for Interfacial Transition Zone (ITZ) ====================================================================================================================
+            // Setup Energetic Degradation Function
+            
+            HashMap<String, Double> itzParametersEDF = new HashMap<>();
+            itzParametersEDF.put(Concrete.F_T, itzMaterial.get("ft"));
+            PhaseFieldMaterial itz = new PhaseFieldMaterial(itzMaterial.get("elasticity"), itzMaterial.get("poisson") ,
+                itzMaterial.get("l0"), itzMaterial.get("gf"));
+            
+            
+            GeometricCrackFunction itzGCF = new WuXiCrackFunction();
+            EnergeticDegradationFunction itzEDF = new Wu2017LinearEnergeticFunction();
+            
+            itzGCF.setGeoCrackFuncValues(parametersGCF);
+            itzEDF.setEnergDegFuncValues(itzParametersEDF);        
+            itz.setLabel(setup.getItzDegLabel());
+            itz.setGeometricCrackFunction(itzGCF);
+            itz.setEnergeticDegradationFunction(itzEDF);
+            materials.add(itz);
+            
+            setup.setMaterials(materials);
+            
             // Degeneration setup ===========================================================================================================================
             
             ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
             PhaseFieldPrescribedDegeneration dg_particle = new PhaseFieldPrescribedDegeneration();
             PhaseFieldPrescribedDegeneration dg_matrix = new PhaseFieldPrescribedDegeneration();
+            PhaseFieldPrescribedDegeneration dg_itz = new PhaseFieldPrescribedDegeneration();
             
             // Aggregations
             dg_particle.setOriginalLabel(setup.getAgregateDegLabel());
@@ -182,6 +219,11 @@ public class SuccessiveEVRProcesses {
             dg_matrix.setOriginalLabel(setup.getMatrixDegLabel());
             dg_matrix.setMaterial(matrix);
             degenerations.add(dg_matrix);
+            
+            // Interfacial Transition Zone (ITZ)
+            dg_itz.setOriginalLabel(setup.getItzDegLabel());
+            dg_itz.setMaterial(itz);
+            degenerations.add(dg_itz);
           
             setup.setDegenerations(degenerations);
                    
@@ -191,22 +233,24 @@ public class SuccessiveEVRProcesses {
             SQLiteManager.fillDistributionAggregatesTable(url, rve.getSampleParticleList(), "sample");
             SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList(), "evr");
             SQLiteManager.fillSpacingDistributionTable(url, rve.getSpCurve(), "sample");
-            SQLiteManager.fillSpacingDistributionTable(url, rve.getSpEVR(), "evr");
+            SQLiteManager.fillSpacingDistributionTable(url,               rve.getSpEVR(), "evr");
             SQLiteManager.insertEVRExperiment(url, specimenSize, rve.getEvr_size(), rve.getEvr_xcg(),rve.getEvr_yxg(),typeTest, mortarMaterial,
                 aggregateMaterial, particleFraction, rve.getParticleFraction());
     
             //Mesh Setup ====================================================================================================================================
+            rve.setItzThickness(rve.getMaxAggregateSizeEVR()*0.2);
             String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
             String file = path +  name;
             String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
-            GmeshFileGenerator.generateGmeshFile(rve, setup, path_geo, typeTest);
-            ModelManager manager = new ModelManager(path_geo, setup);
+            GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
+            generateGmeshFile.generateGmeshFile();
+           //ModelManager manager = new ModelManager(path_geo, setup);
             
-            manager.setInsaneMaterialList(materials);
-            manager.setInsaneDegenerationList(degenerations);    
-            generateFEMModel(manager);
-            persistEVRModel(manager, file);
-            runAsCsv(path, name);
+            //manager.setInsaneMaterialList(materials);
+            //manager.setInsaneDegenerationList(degenerations);    
+            //generateFEMModel(manager);
+            //persistEVRModel(manager, file);
+            //runAsCsv(path, name);
           }    
         }
       }
@@ -215,7 +259,7 @@ public class SuccessiveEVRProcesses {
   };
     
     
-  public static void runAsCsv(String parentPath, String name) {
+public static void runAsCsv(String parentPath, String name) {
     
     String path = parentPath + name;
     
@@ -351,7 +395,7 @@ public class SuccessiveEVRProcesses {
         passingPercentage.add(0.05);
         break;
     case "NBRdI":
-  	  passingPercentage.add(1.00);
+  	  	passingPercentage.add(1.00);
         passingPercentage.add(0.95);
         passingPercentage.add(0.25);    
         passingPercentage.add(0.13); 
