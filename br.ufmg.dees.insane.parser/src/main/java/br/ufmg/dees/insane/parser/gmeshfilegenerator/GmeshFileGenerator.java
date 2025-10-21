@@ -113,7 +113,10 @@ public class GmeshFileGenerator {
 			String[] id = this.idAggregates.stream().map(String::valueOf).toArray(String[]::new);
 			insertPhysicalGroupSurface(id, fileWriter, tagDegAgregate);
 			id = this.itz.stream().map(String::valueOf).toArray(String[]::new);
-			insertPhysicalGroupSurface(id, fileWriter, tagDegItz);
+			if (this.rve.isItz()) {
+			  insertPhysicalGroupSurface(id, fileWriter, tagDegItz);
+      } 
+			
 			id = new String[] { String.valueOf(contSurf) };
 			insertPhysicalGroupSurface(id, fileWriter, tagDegMatrix);
 
@@ -572,7 +575,8 @@ public class GmeshFileGenerator {
 
 			FileWriter fileWriter = this.fileWriter;
 			ArrayList<Particle> particles = this.rve.getEvrITZParticles();
-
+			
+			
 			String text = "///////////////////////////////////////////////////////////////////////////\n";
 			text += "//Inserting Mesh Reference \n";
 			text += "///////////////////////////////////////////////////////////////////////////\n";
@@ -588,8 +592,14 @@ public class GmeshFileGenerator {
 				double radius = round(particle.getCharacteristicDimension() - rve.getItzThickness(), 4);
 			
 				text += "//+ \n";
-				text += "Circle(" + curveControl + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius
-						+ "  + itz_t*0.5, 0, 2*Pi};\n";
+				if (this.rve.isItz()) {
+	        text += "Circle(" + curveControl + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius
+	            + "  + itz_t*0.5, 0, 2*Pi};\n";
+        } else {
+          text += "Circle(" + curveControl + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius
+              + "  + 0.5, 0, 2*Pi};\n";
+        }
+
 				text += "Curve Loop(" + curveLoopControl + ") = {" + curveControl + "};\n";
 			}
 			fileWriter.append(text);

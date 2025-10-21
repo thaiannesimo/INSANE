@@ -27,7 +27,7 @@ public class MeshEVRProcesses {
 	// tag
     String tag = "NBR_b_eve_sf2.5_pf030";
     // caminho dos arquivos a serem executados
-    String path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\amostra";
+    String path = "C:\\Users\\Saulo\\OneDrive\\UFMG\\DOC\\scientific_initiation_students\\adalberto\\experiments_mef\\evr_study";
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
     String url = "jdbc:sqlite:" + path;
     
@@ -46,22 +46,22 @@ public class MeshEVRProcesses {
     
     // Setup of the granulometric curve of the aggregates 
     double distributionFactor = .2;
-    boolean itz = true;
+    boolean itz = false;
     Random rand = new Random(); 
     
     double[] particleFractions = {0.30};
     boolean evrSF = true;
     double evrSize = 65.0;
     double[] evrSizeFactorList = {2.5};
-    double[] transitionZoneFactor = {0, 0.025, 0.05, 0.1, 0.15};
+    double[] transitionZoneFactor = {0};
     
-    int numberTestPerFraction = 15;
+    int numberTestPerFraction = 2;
     
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
     
     String[] classCgList = {"NBRbI"};
-    int cont = 1;
+    int cont = 28;
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
@@ -103,22 +103,26 @@ public class MeshEVRProcesses {
  
             //Mesh Setup ====================================================================================================================================
             for (Double tzf :transitionZoneFactor) {
-            if (tzf==0) {
-            	 rve.setItz(false);
-			}else {
-				rve.setItz(true);
-			}
-            rve.updateTZF(tzf);
-             
-            // Persisting RVE information ==================================================================================================================
-            String name = generateEvrFileName(cont, class_cg, evrSizeFactor, particleFraction, tzf);
-            String urlTotal = url + "\\" + name + ".db";
-            SQLiteManager.createEvrDB(urlTotal); 
-            SQLiteManager.percistEver(urlTotal, rve, class_cg);
-            String path_geo = path +"\\"+ name + ".geo";
-            GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
-            generateGmeshFile.generateGmeshFile();
+              if (tzf==0) {
+              	 rve.setItz(false);
+              }else {
+                rve.setItz(true);
+              }
+              
+              rve.updateTZF(tzf);
+              // Apagar 
+              rve.setParticleMeshSize(1.5);
+              
+              // Persisting RVE information ==================================================================================================================
+              String name = generateEvrFileName(cont, class_cg, evrSizeFactor, particleFraction, tzf);
+              String urlTotal = url + "\\" + name + ".db";
+              SQLiteManager.createEvrDB(urlTotal); 
+              SQLiteManager.percistEver(urlTotal, rve, class_cg);
+              String path_geo = path +"\\"+ name + ".geo";
+              GmeshFileGenerator generateGmeshFile = new GmeshFileGenerator(rve, setup, path_geo);
+              generateGmeshFile.generateGmeshFile();
             }
+            
             cont += 1;
           }    
         }

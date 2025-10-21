@@ -41,7 +41,7 @@ public class XmlEVRProcessesbyFileGeo {
 		//String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_paper_itz\\testAlgoritmo.db";
 
 		// caminho dos arquivos a serem executados
-		String path = "D:\\UFMG\\Doc\\experiments\\ITZ\\2025_08_23\\003";
+		String path = "C:\\Users\\Saulo\\OneDrive\\UFMG\\DOC\\scientific_initiation_students\\adalberto\\experiments_mef\\evr_study";
 		
 		ArrayList<String> filesGeo = listFilesWithExtension(path, ".geo");
 		ArrayList<String> filesDb = listFilesWithExtension(path, ".db");
@@ -51,7 +51,7 @@ public class XmlEVRProcessesbyFileGeo {
 			String fileDb =  path + "\\" + filesDb.get(i) + ".db";
 			double itz_t = Math.max((double) SQLiteManager.getValueFromTable(fileDb , "evr_setup", "itz_thickness", 1), 0.000001);
 			double chaf_sp = (double) SQLiteManager.getValueFromTable(fileDb , "evr_setup", "characteristic_spacing", 1);
-			chaf_sp = 6.0;
+			chaf_sp = 5.0;
 
 			/**
 			 * ========================================================================================================
