@@ -8020,12 +8020,16 @@ public class SurfaceDiscontinuityByGfem {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
-    //result = averagedSigma1 >= 0.95 * tensileStrength;
-    //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
-    //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
-    //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
-    
+    if (this.cohesivePropagationWasStarted) {
+      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
+      //result = averagedSigma1 >= 0.95 * tensileStrength;
+      //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
+      //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
+      //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
+    } else {
+      result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
+    }
+
     if (integrationPointsListIsEmpty && this.crackMustCompletelySplitTheSolid) {
       result = true;
     }
