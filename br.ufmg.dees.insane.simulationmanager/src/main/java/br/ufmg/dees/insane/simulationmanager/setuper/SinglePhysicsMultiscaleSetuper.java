@@ -44,6 +44,8 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   private boolean useFluctuation;
   private boolean useSelectiveHomogenization;
   private boolean fixPhaseFieldOnBoundary;
+  private double pfLimit;
+  private double shaoLimit;
 
   @Override
   protected void applyStateVarBoundaryCondition(Model model, StateVariableBoundaryConditionCombination svbcc, double time) {
@@ -1003,5 +1005,21 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
   public void setFixPhaseFieldOnBoundary(boolean fixPhaseFieldOnBoundary) {
     this.fixPhaseFieldOnBoundary = fixPhaseFieldOnBoundary;
+  }
+  
+  public double getPfLimit() {
+    return pfLimit;
+  }
+
+  public void setPfLimit(double pfLimit) {
+    this.pfLimit = pfLimit;
+  }
+
+  public double getShaoLimit() {
+    return shaoLimit;
+  }
+
+  public void setShaoLimit(double shaoLimit) {
+    this.shaoLimit = shaoLimit;
   }
 }
