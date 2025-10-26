@@ -851,6 +851,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (sh != null) {
                   boolean useSh = sh.getText().equalsIgnoreCase("true");
                   stp.setUseSelectiveHomogenization(useSh);
+                  
+                  String pfLim = sh.getAttributeValue(new QName(null, "PfLimit"));
+                  if(pfLim != null) {
+                    stp.setPfLimit(Double.parseDouble(pfLim));
+                  } else {
+                    stp.setPfLimit(0.2);
+                  }
+                  
+                  String shaoLim = sh.getAttributeValue(new QName(null, "ShaoLimit"));
+                  if(shaoLim != null) {
+                    stp.setShaoLimit(Double.parseDouble(shaoLim));
+                  } else {
+                    stp.setShaoLimit(0.3);
+                  }
                 } else {
                   stp.setUseFluctuation(false);
                 }
