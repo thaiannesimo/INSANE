@@ -914,7 +914,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
       dg.getRepresentation().getConstitutiveVariables().put(PhaseFieldStaggeredConstitutiveModel.AVERAGE_SHAO, average);
 
       // if(yp > 0 || shao > 0.3 * average || phi > 0.2) {
-      if (shao > 0.3 * average || phi > 0.2) {
+      if (shao > this.shaoLimit * average || phi > this.pfLimit) {
         return true;
       }
     }
