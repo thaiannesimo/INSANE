@@ -511,6 +511,8 @@ public class SurfaceDiscontinuityByGfem {
   private IVector averagedAdvanceVector;
   
   private double notchLength;
+  
+  private double rateOfHybridCriterionForCrackDirection;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -544,7 +546,8 @@ public class SurfaceDiscontinuityByGfem {
       double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, double[] globalCrackFrontNormalVector,
       boolean isCohesiveCrack, double prescribedCrackFrontAdvance, double notchLength,
       double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, 
-      double[] polynomialEnrichmentRegionVertex2, boolean applyAveragedAdvanceVector, boolean isSGFEM, boolean isCohesiveCrackLengthControl) {
+      double[] polynomialEnrichmentRegionVertex2, boolean applyAveragedAdvanceVector, boolean isSGFEM, boolean isCohesiveCrackLengthControl, 
+      double rateOfHybridCriterionForCrackDirection) {
     this.phiCCWAboveFactor = phiCCWAboveFactor;
     this.label = label;
     this.solid = solid;
@@ -670,6 +673,7 @@ public class SurfaceDiscontinuityByGfem {
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
       this.globalDisplacementJumpSignalHasBeenChanged = false;
+      this.rateOfHybridCriterionForCrackDirection = rateOfHybridCriterionForCrackDirection;
     }
     this.setThereWasCrackPropagation(false);
     this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
@@ -4617,7 +4621,8 @@ public class SurfaceDiscontinuityByGfem {
           System.out.println("Total crack length = " + this.totalCrackLength);
           
           if (this.computeCrackDirectionUsingSiFs == false) {
-            if (this.currentCrackLength >= 0.15 * this.totalCrackLength) {
+            //if (this.currentCrackLength >= 0.05 * this.totalCrackLength || this.cohesivePropagationWasStarted) {
+            if (this.currentCrackLength >= this.rateOfHybridCriterionForCrackDirection * this.totalCrackLength) {  
               this.computeCrackDirectionUsingSiFs = true;
             }
           }
@@ -7941,12 +7946,14 @@ public class SurfaceDiscontinuityByGfem {
     double tensileStrength = ft;
     int numberOfTipVertices = 0;
     int numberOfTipVerticesThatReachedPropagationCriteria = 0;
+    int numberOfCentralTipVerticesThatReachedPropagationCriteria = 0;
     double sigma1 = 0;
     double sumSigma1 = 0;
     double weight = 0;
     double sumOfWeights = 0;
     Point_3 dgPoint = null;
     boolean integrationPointsListIsEmpty = false;
+    List<Vertex> centralVerticesList = this.getCentralVertices(this.getSurfaceTip());
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
@@ -8008,6 +8015,15 @@ public class SurfaceDiscontinuityByGfem {
         numberOfTipVertices++;
         if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
           numberOfTipVerticesThatReachedPropagationCriteria++;
+          if (!centralVerticesList.isEmpty()) {
+            ListIterator<Vertex> centralVertices = centralVerticesList.listIterator();
+            while (centralVertices.hasNext()) {
+              Vertex centralVertex = centralVertices.next();
+              if (currentTipVertex.equals(centralVertex)) {
+                numberOfCentralTipVerticesThatReachedPropagationCriteria++;
+              }
+            }
+          }
         } 
       }
     }
@@ -8021,13 +8037,20 @@ public class SurfaceDiscontinuityByGfem {
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
     if (this.cohesivePropagationWasStarted) {
-      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
+      // L-shaped panel and SEN beam
+      result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      // SEN beam
+      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.95 * tensileStrength;
       //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
     } else {
-      result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
+      // L-shaped panel
+      //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
+      // SEN beam
+      result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
     }
 
     if (integrationPointsListIsEmpty && this.crackMustCompletelySplitTheSolid) {
@@ -8591,6 +8614,45 @@ public class SurfaceDiscontinuityByGfem {
       if (centroid.distance(tipVertex.getCoords()) > maxDist) {
         result = tipVertex;
         maxDist = centroid.distance(tipVertex.getCoords());
+      }
+    }
+    return result;
+  }
+  
+  /**
+   * Returns the vertex located closer to the centroid of the points belonging to the surface tip.
+   * @param providedCrackTipVertices the provided crack tip vertices
+   * @return the vertex located at the center of the aligned path formed by the surface tip vertices.
+   */
+  private Vertex getReferenceVertexCloserToSurfaceTipCentroid(List<Vertex> providedCrackTipVertices) {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    ListIterator<Vertex> tipVertices = providedCrackTipVertices.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      x = x + tipVertex.getCoords().getX();
+      y = y + tipVertex.getCoords().getY();
+      z = z + tipVertex.getCoords().getZ();
+    }
+    double xm = x / ((double) providedCrackTipVertices.size());
+    double ym = y / ((double) providedCrackTipVertices.size());
+    double zm = z / ((double) providedCrackTipVertices.size());
+    double maxDist = Double.MAX_VALUE;
+    IPoint3d centroid = new IPoint3d(xm, ym, zm);
+    Vertex result = null;
+    if (providedCrackTipVertices.size() <= 2) {
+      result = new Vertex();
+      result.setCoords(centroid);
+      result.setConormalVector(globalCrackFrontConormalVector);
+    } else {
+      tipVertices = providedCrackTipVertices.listIterator();
+      while (tipVertices.hasNext()) {
+        Vertex tipVertex = tipVertices.next();
+        if (centroid.distance(tipVertex.getCoords()) < maxDist) {
+          result = tipVertex;
+          maxDist = centroid.distance(tipVertex.getCoords());
+        }
       }
     }
     return result;
@@ -10780,6 +10842,26 @@ public class SurfaceDiscontinuityByGfem {
   
   public void adjustCrackPropagationDirection() {
     
+  }
+  
+  /**
+   * Return the list of vertices located near the centroid of surface crack tip and far from boundaries of the cut solid
+   * @param providedCrackTipVertices the provided crack tip vertices
+   * @return The list of vertices located near the centroid of surface crack tip and far from boundaries of the cut solid.
+   */
+  public List<Vertex> getCentralVertices(List<Vertex> providedCrackTipVertices) {
+    List<Vertex> centralVertices = new ArrayList<Vertex>();
+    List<Vertex> cracktipVertices = new ArrayList<Vertex>();
+    cracktipVertices.addAll(providedCrackTipVertices);
+    int number = cracktipVertices.size();
+    Vertex centralVertex1 = this.getReferenceVertexCloserToSurfaceTipCentroid(cracktipVertices);
+    centralVertices.add(centralVertex1);
+    if (number % 2 == 0) { // even number
+      cracktipVertices.remove(centralVertex1);
+      Vertex centralVertex2 = this.getReferenceVertexCloserToSurfaceTipCentroid(cracktipVertices);
+      centralVertices.add(centralVertex2);
+    }
+    return centralVertices;
   }
   
 }

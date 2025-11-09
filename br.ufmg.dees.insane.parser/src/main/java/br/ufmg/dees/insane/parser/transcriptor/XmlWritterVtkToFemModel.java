@@ -188,11 +188,11 @@ public class XmlWritterVtkToFemModel {
       text.println("        <OffsetSurfaceDiscontinuity>" + Boolean.valueOf(true) + "</OffsetSurfaceDiscontinuity>");
       text.println("        <DisplacedMeshScaleFactor>" + Double.valueOf(1.0) + "</DisplacedMeshScaleFactor>");
       text.println("        <PolynomialEnrichmentDegree>" + Integer.valueOf(0) + "</PolynomialEnrichmentDegree>");
-      text.println("        <PolynomialEnrichmentRegionVertex1>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</PolynomialEnrichmentRegionVertex1>");
-      text.println("        <PolynomialEnrichmentRegionVertex2>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</PolynomialEnrichmentRegionVertex2>");
-      text.println("        <GlobalCrackFrontConormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</GlobalCrackFrontConormalVector>");
-      text.println("        <GlobalCrackFrontNormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontNormalVector>");
-      text.println("        <GlobalCrackFrontTangentVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontTangentVector>");
+      text.println("        <PolynomialEnrichmentRegionVertex1>" + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + " " + Double.valueOf(0.0) +  "</PolynomialEnrichmentRegionVertex1>");
+      text.println("        <PolynomialEnrichmentRegionVertex2>" + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + " " + Double.valueOf(0.0) +  "</PolynomialEnrichmentRegionVertex2>");
+      text.println("        <GlobalCrackFrontConormalVector>" + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + " " + Double.valueOf(0.0) +  "</GlobalCrackFrontConormalVector>");
+      text.println("        <GlobalCrackFrontNormalVector>" + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + "</GlobalCrackFrontNormalVector>");
+      text.println("        <GlobalCrackFrontTangentVector>" + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + "</GlobalCrackFrontTangentVector>");
       text.println("        <PhiCCWAboveFactor>" + Double.valueOf(1.0) + "</PhiCCWAboveFactor>");
       text.println("        <IsCohesiveCrack>" + Boolean.valueOf(false) + "</IsCohesiveCrack>");
       text.println("        <PrescribedCrackFrontAdvance>" + Double.valueOf(0.0) + "</PrescribedCrackFrontAdvance>");
@@ -201,7 +201,8 @@ public class XmlWritterVtkToFemModel {
       text.println("        <ApplyAveragedAdvanceVector>" + Boolean.valueOf(false) + "</ApplyAveragedAdvanceVector>");
       text.println("        <IsSGFEM>" + Boolean.valueOf(false) + "</IsSGFEM>");
       text.println("        <IsCohesiveCrackLengthControl>" + Boolean.valueOf(false) + "</IsCohesiveCrackLengthControl>");
-      text.println("        <NotchLength>" + Double.valueOf(0.0) + "</NotchLength>");
+      text.println("        <NotchLength>" + Double.valueOf(0.00) + "</NotchLength>");
+      text.println("        <RateOfHybridCriterionForCrackDirection>" + Double.valueOf(0.00) + "</RateOfHybridCriterionForCrackDirection>");
       text.println("      </SurfaceDiscontinuity>");
       text.println("    </SurfaceDiscontinuityList>");
     }

@@ -1376,6 +1376,7 @@
 	    <xs:element maxOccurs="1" minOccurs="0" ref="IsSGFEM" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="IsCohesiveCrackLengthControl" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="NotchLength" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="RateOfHybridCriterionForCrackDirection" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1404,6 +1405,7 @@
   <xs:element name="IsSGFEM" type="xs:string" />
   <xs:element name="IsCohesiveCrackLengthControl" type="xs:string" />
   <xs:element name="NotchLength" type="xs:string" />
+  <xs:element name="RateOfHybridCriterionForCrackDirection" type="xs:string" />
   
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

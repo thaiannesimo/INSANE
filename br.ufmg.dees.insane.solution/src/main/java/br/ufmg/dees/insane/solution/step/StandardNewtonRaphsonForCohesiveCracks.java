@@ -135,7 +135,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        this.testIntegrationOverSurface();
+        //this.testIntegrationOverSurface();
         //this.computeMatrixConditionNumber();
         currentIteration = 1;
         //printFinalVariables();
@@ -219,24 +219,11 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   }
   
   protected void printCohesiveResults() {
-    double displ = 0;
-    double displ2 = 0;
-    if (this.is instanceof DisplacementControl) {
-      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
-      displ = this.x.getElement(eqCtrl - 1);
-      // nodeResult = node used for plot result
-      String nodeResult = "203";
-      // x = 1; y = 2; z = 3
-      int directionControl = 2;
-      int eqResult = this.getAssembler().getModel().getNode(nodeResult).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-      displ2 = this.x.getElement(eqResult - 1);
-    }
     System.out.println("==========================================================");
     System.out.println("COHESIVE LOAD-DISPLACEMENT RESPONSE FOR STEP " + stepCount + ": ");
     System.out.println("LOAD FACTOR = " + loadFactorTotal);
-    System.out.println("DISPLACEMENT (CONTROL) = " + displ);
-    System.out.println("DISPLACEMENT (RESULT) = " + displ2);
-    System.out.println("==========================================================");
+    printDisplacementCtrl();
+    printLShapedResults();
   }
   
   protected void printInitialVariables() {
@@ -258,6 +245,53 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     System.out.println("Final Vector dx: " + dx.norm());
     System.out.println("Final Vector r: " + r.norm());
     System.out.println("Final Load Factor: " + loadFactorTotal);
+    System.out.println("==========================================================");
+  }
+  
+  protected void printDisplacementCtrl() {
+    double displCtrl = 0;
+    if (this.is instanceof DisplacementControl) {
+      int eqCtrl = ((DisplacementControl) this.is).getDisplacementControlEquation();
+      displCtrl = this.x.getElement(eqCtrl - 1);
+    }
+    System.out.println("DISPLACEMENT (CONTROL) = " + displCtrl);
+    //System.out.println("==========================================================");
+  }
+  
+  protected void printLShapedResults() {
+    double dy1 = 0;
+    double dy2 = 0;
+    double dx3 = 0;
+    double dx4 = 0;
+    double cmsd = 0;
+    double cmod = 0;
+    if (this.is instanceof DisplacementControl) {
+      // nodeResult = node used for plot result
+      String node1 = "472";
+      String node2 = "373";
+      String node3 = "452";
+      String node4 = "393";
+      // x = 1; y = 2; z = 3
+      int directionControl = 2;
+      int eqResult = this.getAssembler().getModel().getNode(node1).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+      dy1 = this.x.getElement(eqResult - 1);
+      
+      directionControl = 2;
+      eqResult = this.getAssembler().getModel().getNode(node2).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+      dy2 = this.x.getElement(eqResult - 1);
+      
+      directionControl = 1;
+      eqResult = this.getAssembler().getModel().getNode(node3).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+      dx3 = this.x.getElement(eqResult - 1);
+      
+      directionControl = 1;
+      eqResult = this.getAssembler().getModel().getNode(node4).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+      dx4 = this.x.getElement(eqResult - 1);
+    }
+    cmsd = dy2 - dy1;
+    cmod = dx4 - dx3;
+    System.out.println("CMSD = " + cmsd);
+    System.out.println("CMOD = " + cmod);
     System.out.println("==========================================================");
   }
 
