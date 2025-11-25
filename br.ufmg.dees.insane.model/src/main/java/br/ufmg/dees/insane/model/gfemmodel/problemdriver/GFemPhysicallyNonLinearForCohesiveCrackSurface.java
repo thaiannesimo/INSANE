@@ -163,9 +163,9 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
-        boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
+        //boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
         //boolean dgIsTractionFree = (boolean) degeneration.getMeshFreeValues().get("IS_TRACTION_FREE");
-        if (!dgIsTractionFree) {
+        //if (!dgIsTractionFree) {
           double[] naturalCoords = representation.getNaturalcoords().toDouble();
           IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
           Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
@@ -185,6 +185,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           //double r = 0;
           
           IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
+          //IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity3(pLocal, r);
           
           //System.out.println("GLOBAL DISPLACEMENT JUMP = " + globalDisplacementJump.toString());
           
@@ -296,7 +297,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
           stiffnessMatrix.setScale(weight2D * integrationFactor);
           finalStiffnessMatrix.add(stiffnessMatrix);
-        } 
+        //} 
       }
     }
     return (finalStiffnessMatrix);
@@ -401,8 +402,8 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
-        boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
-        if (!dgIsTractionFree) {
+        //boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
+        //if (!dgIsTractionFree) {
           double[] naturalCoords = representation.getNaturalcoords().toDouble();
           IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
           Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
@@ -426,8 +427,9 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           }*/
           
           IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
+          //IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity3(pLocal, r);
           
-          if (globalDisplacementJump.norm() > 5.0) {
+          if (((GFemElement) e).getElm().getLabel().equals("E3")) {
             System.out.println("DISPLACEMENT JUMP ON ELEMENT " + ((GFemElement) e).getElm().getLabel() + " IS: " + globalDisplacementJump.norm());
           }
           
@@ -514,7 +516,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
           f.scale(weight2D * integrationFactor);
           internalForce.add(f);
-        }
+        //}
       }
       // ////////////////////////////////////////////////////////////////////////////////////////
       //System.out.print("\n");

@@ -96,7 +96,13 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
   
   public static final String KAPA_INCREASE_RATE = "KAPA_INCREASE_RATE";
   
+  /**
+   * The rate Fk / Ft, where Fk is the kink stress and Ft is the tensile strength
+   */
   protected double Fkt;
+  /**
+   * The rate GF / Gf, where GF is the total area under the entire cohesive law and Gf is the area under initial tangent of the law
+   */
   protected double GFf;
 
   /**
@@ -260,7 +266,7 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
     double wk = wf - ((Fkt) * (wf - wi));
     //double wc = (2.0 * (GF - Gf) / Fk) + wf;
     double wc = (2.0 / (Fkt * Ft)) * (GF - ((1.0 - Fkt) * Gf));
-   
+    
     double providedKapa = e.getElement(0);
     double previousKapa = this.getPreviousKapa(cv);
 
@@ -268,14 +274,14 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
 
     if (providedKapa >= 0 && function > 0) {
       this.setKapa(providedKapa, cv);
-      if (providedKapa > wc && this.getIsTractionFree(cv) == false) {
+      /*if (providedKapa > wc && this.getIsTractionFree(cv) == false) {
         this.setKapa(wc, cv);
         cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(true));
         //System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
-      } 
+      } */
     } 
     
-    double wn = this.getKapa(cv);
+    double wn = this.getKapa(cv); 
     
     double t1 = 0.0;
     double t2 = 0.0;

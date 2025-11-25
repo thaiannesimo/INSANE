@@ -262,10 +262,10 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     if (function > 0) {
       this.setKapa(providedKapa, cv);
       if (wc > 0) {
-        if (providedKapa > wc && this.getIsTractionFree(cv) == false) {
+        if (providedKapa > wc /*&& this.getIsTractionFree(cv) == false */) {
           this.setKapa(wc, cv);
-          cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(true));
-          System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
+          //cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(true));
+          //System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
         } 
       }  
     } else {

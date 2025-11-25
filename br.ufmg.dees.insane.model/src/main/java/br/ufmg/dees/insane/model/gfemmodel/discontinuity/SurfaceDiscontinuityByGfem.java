@@ -661,14 +661,14 @@ public class SurfaceDiscontinuityByGfem {
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrack2DQuad = new TriangularAreaGaussPoint();
       cohesiveCrack3DQuad = new VolumeGaussPoint();
-      cohesiveCrackIntegrationOrder = 3;
-      //cohesiveCrackIntegrationOrder = 1;
+      //cohesiveCrackIntegrationOrder = 3;
+      cohesiveCrackIntegrationOrder = 1;
       cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
@@ -4577,10 +4577,10 @@ public class SurfaceDiscontinuityByGfem {
     }
     if (this.nStep == 0) {
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
-      /*List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
+      List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
       initialCrackPoints.addAll(this.geometryHandler.cutPointsList);
       Polyhedron_3 initialCrack = this.geometryHandler.advancingFrontSurfaceReconstruction(initialCrackPoints);
-      buildInitialCohesiveCrack(initialCrack, 0); */
+      buildInitialCohesiveCrack(initialCrack, 0); 
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
       this.currentCrackLength = this.notchLength;
     } else {
@@ -8038,19 +8038,22 @@ public class SurfaceDiscontinuityByGfem {
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
     if (this.cohesivePropagationWasStarted) {
       // L-shaped panel and SEN beam
-      result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
-      // SEN beam
+      //result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.95 * tensileStrength;
       //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
-      //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
+      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= 1;
     } else {
       // L-shaped panel
       //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
       // SEN beam
-      result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
+      //result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
+      // others
+      //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
+      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      result = averagedSigma1 >= 0.95 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
     }
 
     if (integrationPointsListIsEmpty && this.crackMustCompletelySplitTheSolid) {
@@ -10108,9 +10111,10 @@ public class SurfaceDiscontinuityByGfem {
       
       StringBuilder triangleFilename = new StringBuilder(sbBaseFileName);
       triangleFilename.append("subtriangles_for_Element-" + element.getLabel());
-      triangleFilename.append("-loop-" + fmt.format(0));
+      triangleFilename.append("-step-" + String.valueOf(fmt.format(nStep)));
+      triangleFilename.append("-loop-" + String.valueOf(fmt.format(0)));
       triangleFilename.append(".vtk");
-      writeSurface3dToVtkFile(this.surfaceAuxiliary, triangleFilename.toString());
+      //writeSurface3dToVtkFile(this.surfaceAuxiliary, triangleFilename.toString());
       
       int k = 1;
       HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
@@ -10120,7 +10124,7 @@ public class SurfaceDiscontinuityByGfem {
         for (int i = 0; i < keys.size(); i++) {
           List<Degeneration> dgsList = crackIntegrationPointsMap.get(keys.get(i));
           k = k + dgsList.size();
-          ListIterator<Degeneration> dgs = dgsList.listIterator();
+          /*ListIterator<Degeneration> dgs = dgsList.listIterator();
           while (dgs.hasNext()) {
             PrescribedDegeneration dg = (PrescribedDegeneration) dgs.next();
             double wc = dg.getMaterial().getMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING);
@@ -10128,7 +10132,7 @@ public class SurfaceDiscontinuityByGfem {
             if (wc > 0 && kappa >= wc) {
               dg.addMeshFreeValue("IS_TRACTION_FREE", true);
             }
-          }
+          } */
         }
       } 
       
@@ -10147,13 +10151,13 @@ public class SurfaceDiscontinuityByGfem {
             representation.setCm(cohesiveCrackConstitutiveModel);
             PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
             cohesiveCrackIntegrationPoint.setRepresentation(representation);
-            cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-Crack_IP-" + k);
+            cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-step-" + String.valueOf(fmt.format(nStep)) + "-Crack_IP-" + String.valueOf(k));
             cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
             cohesiveCrackIntegrationPoint.init();
             // Setting of the triangular facet into the mesh free map of this integration point
             cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
-            Boolean b = false;
-            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
+            //Boolean b = false;
+            //cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
             crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
             
             k++;
@@ -10196,7 +10200,7 @@ public class SurfaceDiscontinuityByGfem {
     ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
-      int k = 1;
+      int k = 0;
       HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
       if (!crackIntegrationPointsMap.isEmpty()) {
         ArrayList<String> keys = new ArrayList<String>();
@@ -10204,7 +10208,7 @@ public class SurfaceDiscontinuityByGfem {
         for (int i = 0; i < keys.size(); i++) {
           List<Degeneration> dgsList = crackIntegrationPointsMap.get(keys.get(i));
           k = k + dgsList.size();
-          ListIterator<Degeneration> dgs = dgsList.listIterator();
+          /*ListIterator<Degeneration> dgs = dgsList.listIterator();
           while (dgs.hasNext()) {
             PrescribedDegeneration dg = (PrescribedDegeneration) dgs.next();
             double wc = dg.getMaterial().getMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING);
@@ -10215,7 +10219,7 @@ public class SurfaceDiscontinuityByGfem {
             } else {
               dg.addMeshFreeValue("IS_TRACTION_FREE", false);
             }
-          }
+          } */
         }
       } 
       this.surfaceAuxiliary.clearAll();
@@ -10228,7 +10232,8 @@ public class SurfaceDiscontinuityByGfem {
       if (!this.surfaceAuxiliary.getMyFacets().isEmpty()) {
         StringBuilder triangleFilename = new StringBuilder(sbBaseFileName);
         triangleFilename.append("subtriangles_for_Element-" + element.getLabel());
-        triangleFilename.append("-loop-" + fmt.format(loop));
+        triangleFilename.append("-step-" + String.valueOf(fmt.format(nStep)));
+        triangleFilename.append("-loop-" + String.valueOf(fmt.format(loop)));
         triangleFilename.append(".vtk");
         writeSurface3dToVtkFile(this.surfaceAuxiliary, triangleFilename.toString());
       }
@@ -10250,6 +10255,7 @@ public class SurfaceDiscontinuityByGfem {
       }
       //double areaRef = this.surfaceGeometry.getMyFacets().get(0).getMyArea();
       double areaRef = totalAreaTrianglesElm / nTrianglesElm;
+      k++;
       triangles = this.surfaceAuxiliary.getMyFacets().listIterator();
       while(triangles.hasNext()) {
         Facet triangle = triangles.next();
@@ -10263,13 +10269,13 @@ public class SurfaceDiscontinuityByGfem {
             representation.setCm(cohesiveCrackConstitutiveModel);
             PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
             cohesiveCrackIntegrationPoint.setRepresentation(representation);
-            cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-Crack_IP-" + k);
+            cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-step-" + String.valueOf(fmt.format(nStep)) + "-Crack_IP-" + String.valueOf(k));
             cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
             cohesiveCrackIntegrationPoint.init();
             // Setting of the triangular facet into the mesh free map of this integration point
             cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
-            Boolean b = false;
-            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
+            //Boolean b = false;
+            //cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
             crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
             k++;
           }
@@ -10296,10 +10302,10 @@ public class SurfaceDiscontinuityByGfem {
       nTriangles += nTrianglesElm;
       totalAreaTriangles += totalAreaTrianglesElm;
     }
-    /*System.out.println("=====================================================");
+    System.out.println("=====================================================");
     System.out.println("NUMBER OF TRIANGLES IN STEP " + nStep + " : " + nTriangles);
     System.out.println("CURRENT AREA FOR INTEGRAL OVER SURFACE = " + totalAreaTriangles);
-    System.out.println("====================================================="); */
+    System.out.println("====================================================="); 
   }
   
   @SuppressWarnings("unchecked")
@@ -10324,13 +10330,21 @@ public class SurfaceDiscontinuityByGfem {
       this.surfaceAuxiliary.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
       this.surfaceAuxiliary.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
       buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary, this.surfaceTip);
+      int k = 0;
+      HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
+      if (!crackIntegrationPointsMap.isEmpty()) {
+        for (ArrayList<Degeneration> value : crackIntegrationPointsMap.values()) {
+          k = k + value.size();
+        }
+      }
       List<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
       
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
       if (!this.surfaceAuxiliary.getMyFacets().isEmpty()) {
         StringBuilder triangleFilename = new StringBuilder(sbBaseFileName);
         triangleFilename.append("subtriangles_for_Element-" + element.getLabel());
-        triangleFilename.append("-loop-" + fmt.format(loop));
+        triangleFilename.append("-step-" + String.valueOf(fmt.format(nStep)));
+        triangleFilename.append("-loop-" + String.valueOf(fmt.format(loop)));
         triangleFilename.append(".vtk");
         writeSurface3dToVtkFile(this.surfaceAuxiliary, triangleFilename.toString());
       }
@@ -10343,7 +10357,7 @@ public class SurfaceDiscontinuityByGfem {
         totalAreaTriangles += areaTriangle;
         nTriangles++;
       }
-      int k = 1;
+      k++;
       triangles = this.surfaceAuxiliary.getMyFacets().listIterator();
       while(triangles.hasNext()) {
         Facet triangle = triangles.next();
@@ -10355,13 +10369,13 @@ public class SurfaceDiscontinuityByGfem {
           representation.setCm(cohesiveCrackConstitutiveModel);
           PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
           cohesiveCrackIntegrationPoint.setRepresentation(representation);
-          cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-Crack_IP-" + k);
+          cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-step-" + String.valueOf(fmt.format(nStep)) + "-Crack_IP-" + String.valueOf(k));
           cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
           cohesiveCrackIntegrationPoint.init();
           // Setting of the triangular facet into the mesh free map of this integration point
           cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
-          Boolean b = true;
-          cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
+          //Boolean b = false;
+          //cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
           crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
           k++;
         }

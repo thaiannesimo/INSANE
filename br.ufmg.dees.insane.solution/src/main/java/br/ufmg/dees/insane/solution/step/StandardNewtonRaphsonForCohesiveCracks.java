@@ -223,7 +223,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     System.out.println("COHESIVE LOAD-DISPLACEMENT RESPONSE FOR STEP " + stepCount + ": ");
     System.out.println("LOAD FACTOR = " + loadFactorTotal);
     printDisplacementCtrl();
-    printLShapedResults();
+    //printSENBeamResults();
   }
   
   protected void printInitialVariables() {
@@ -255,10 +255,10 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       displCtrl = this.x.getElement(eqCtrl - 1);
     }
     System.out.println("DISPLACEMENT (CONTROL) = " + displCtrl);
-    //System.out.println("==========================================================");
+    System.out.println("==========================================================");
   }
   
-  protected void printLShapedResults() {
+  protected void printSENBeamResults() {
     double dy1 = 0;
     double dy2 = 0;
     double dx3 = 0;
@@ -289,7 +289,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       dx4 = this.x.getElement(eqResult - 1);
     }
     cmsd = dy2 - dy1;
-    cmod = dx4 - dx3;
+    cmod = dx3 - dx4;
     System.out.println("CMSD = " + cmsd);
     System.out.println("CMOD = " + cmod);
     System.out.println("==========================================================");

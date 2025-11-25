@@ -80,6 +80,7 @@ public class XmlWritterVtkToFemModel {
     text.println("      <Tolerance>1.0E-5</Tolerance>");
     text.println("      <ConvergenceType>1</ConvergenceType>");
     text.println("      <EquilibriumType>1</EquilibriumType>");
+    text.println("      <LoadFactorMultiplier>1</LoadFactorMultiplier>");
     text.println("    </Step>");
     text.println();
     text.println("    <IterativeStrategyList>");
@@ -197,7 +198,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <IsCohesiveCrack>" + Boolean.valueOf(false) + "</IsCohesiveCrack>");
       text.println("        <PrescribedCrackFrontAdvance>" + Double.valueOf(0.0) + "</PrescribedCrackFrontAdvance>");
       text.println("        <CrackMustCompletelySplitTheSolid>" + Boolean.valueOf(false) + "</CrackMustCompletelySplitTheSolid>");
-      text.println("        <FixedCrackDirectionVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</FixedCrackDirectionVector>");
+      text.println("        <FixedCrackDirectionVector>" + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + " " + Double.valueOf(0.0) + "</FixedCrackDirectionVector>");
       text.println("        <ApplyAveragedAdvanceVector>" + Boolean.valueOf(false) + "</ApplyAveragedAdvanceVector>");
       text.println("        <IsSGFEM>" + Boolean.valueOf(false) + "</IsSGFEM>");
       text.println("        <IsCohesiveCrackLengthControl>" + Boolean.valueOf(false) + "</IsCohesiveCrackLengthControl>");

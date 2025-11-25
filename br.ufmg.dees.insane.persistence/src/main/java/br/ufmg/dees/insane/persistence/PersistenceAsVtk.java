@@ -142,6 +142,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         setPathToSurfaceDiscontinuityByGfem(nStep);
         if (nStep == 0) {
           //fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
+          fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(nStep);
         } else {
           fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
           fillVtkFilesFromDisplacedMesh(nStep);

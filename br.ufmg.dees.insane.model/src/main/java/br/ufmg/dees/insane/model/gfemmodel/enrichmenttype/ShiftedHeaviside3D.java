@@ -573,13 +573,11 @@ public class ShiftedHeaviside3D extends SignEnrichment3D {
     
     int pointIsAbove = 1;
     
-    /*Point_3 xNode = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
+    Point_3 xNode = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
     int nodePointIsAbove = discontinuity.getGeometryHandler().pointAbove(xNode);
     double pointValue = (double) pointIsAbove;
     double nodeValue = (double) nodePointIsAbove;
-    double currentFctValue = pointValue - nodeValue; */
-    
-    double currentFctValue = (double) pointIsAbove;
+    double currentFctValue = pointValue - nodeValue; 
 
     multipliers.add(currentFctValue);
     
@@ -632,13 +630,11 @@ public class ShiftedHeaviside3D extends SignEnrichment3D {
     
     int pointIsAbove = 0;
     
-    /*Point_3 xNode = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
+    Point_3 xNode = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
     int nodePointIsAbove = discontinuity.getGeometryHandler().pointAbove(xNode);
     double pointValue = (double) pointIsAbove;
     double nodeValue = (double) nodePointIsAbove;
-    double currentFctValue = pointValue - nodeValue; */
-    
-    double currentFctValue = (double) pointIsAbove;
+    double currentFctValue = pointValue - nodeValue; 
     
     multipliers.add(currentFctValue);
     
