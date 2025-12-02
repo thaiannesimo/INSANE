@@ -135,7 +135,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        //this.testIntegrationOverSurface();
+        this.testIntegrationOverSurface();
         //this.computeMatrixConditionNumber();
         currentIteration = 1;
         //printFinalVariables();

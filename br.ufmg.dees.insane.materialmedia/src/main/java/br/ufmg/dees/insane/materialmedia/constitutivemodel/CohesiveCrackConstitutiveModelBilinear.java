@@ -167,9 +167,7 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
     double wi = 1.0e-9;
     
     double wf = (2.0 * Gf) / Ft;
-    //double wk = wf - ((Fk / Ft) * (wf - wi));
     double wk = wf - ((Fkt) * (wf - wi));
-    //double wc = (2.0 * (GF - Gf) / Fk) + wf;
     double wc = (2.0 / (Fkt * Ft)) * (GF - ((1.0 - Fkt) * Gf));
     
     
@@ -231,10 +229,7 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
     IMatrix t = new IMatrix(2, 2);
     t.setZero();
     double a = 1.0e8;
-    //double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
-    //double dinit = this.getInitialCrackShearStiffness(cv);
     double t11 = a;
-    //double t22 = dinit;
     double t22 = a;
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
@@ -262,9 +257,7 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
     double wi = 1.0e-9;
     
     double wf = (2.0 * Gf) / Ft;
-    //double wk = wf - ((Fk / Ft) * (wf - wi));
     double wk = wf - ((Fkt) * (wf - wi));
-    //double wc = (2.0 * (GF - Gf) / Fk) + wf;
     double wc = (2.0 / (Fkt * Ft)) * (GF - ((1.0 - Fkt) * Gf));
     
     double providedKapa = e.getElement(0);
@@ -274,11 +267,6 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
 
     if (providedKapa >= 0 && function > 0) {
       this.setKapa(providedKapa, cv);
-      /*if (providedKapa > wc && this.getIsTractionFree(cv) == false) {
-        this.setKapa(wc, cv);
-        cv.put(CohesiveCrackConstModel.IS_TRACTION_FREE, Boolean.valueOf(true));
-        //System.out.println("THE IP IS TRACTION FREE!!! w_c = " + wc + " provided kappa = " + providedKapa);
-      } */
     } 
     
     double wn = this.getKapa(cv); 
@@ -296,22 +284,9 @@ public class CohesiveCrackConstitutiveModelBilinear extends CohesiveCrackConstMo
       t1 = 0.0;
     }
 
-    /*DecimalFormat exp = new DecimalFormat("0.00E00");
-    String result = "";
-    result += " PROV ";
-    result += exp.format(providedKapa);
-    result += " PREV ";
-    result += exp.format(previousKapa);
-    result += " KAPA ";
-    result += exp.format(this.getKapa(cv));
-    System.out.print(result); */
-
     t.setElement(0, t1);
     t.setElement(1, t2);
-    
     this.setLocalCohesiveForces(t, cv);
-    //this.setLoadFunction(e, cv);
-
     return t;
   }
 

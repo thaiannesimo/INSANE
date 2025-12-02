@@ -163,141 +163,77 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
-        //boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
-        //boolean dgIsTractionFree = (boolean) degeneration.getMeshFreeValues().get("IS_TRACTION_FREE");
-        //if (!dgIsTractionFree) {
-          double[] naturalCoords = representation.getNaturalcoords().toDouble();
-          IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
-          Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
-          IVector triangleNormalVector = triangle.getNormalVector();
-          IVector triangleConormalVector = triangle.getConormalVector();
-          IVector triangleTangentVector = triangle.getTangentVector();
-          
-          double iPglobalX = representation.getCartesianCoords().getX();
-          double iPglobalY = representation.getCartesianCoords().getY();
-          double iPglobalZ = representation.getCartesianCoords().getZ();
-          
-          /*if (sD.isCrackCompletelySplitTheSolid()) {
-            System.out.println("CRACK COMPLETELY SPLIT THE SOLID");
-          }*/
-          
-          double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ));  
-          //double r = 0;
-          
-          IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
-          //IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity3(pLocal, r);
-          
-          //System.out.println("GLOBAL DISPLACEMENT JUMP = " + globalDisplacementJump.toString());
-          
-          //////////////////////////////////////////////////////////////////////////////////////////////////
-          String key = "GLOBAL_DISPLACEMENT_JUMP_SIGNAL_HAS_BEEN_CHANGED";
-          boolean elementValuesContainsKey = ((GFemElement) e).elementValuesContainsKey(key);
-          if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
-            globalDisplacementJump.negate();
-            if (!elementValuesContainsKey) {
-              Boolean obj = true;
-              ((GFemElement) e).setElementValues(key, obj);
-            }
-          } else {
-            if (elementValuesContainsKey) {
-              Boolean obj = false;
-              ((GFemElement) e).setElementValues(key, obj);
-            }
-          } 
-          ///////////////////////////////////////////////////////////////////////////////////////////////////
-          
-          IMatrix rotation = new IMatrix(3, 3);
-          rotation.setRow(0, triangleNormalVector);
-          rotation.setRow(2, triangleConormalVector);
-          rotation.setRow(1, triangleTangentVector);
-          
-          IVector localDisplacementJump;
-          CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
-          if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
-            localDisplacementJump = rotation.mul(globalDisplacementJump);
-          } else {
-            localDisplacementJump = this.getNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw(globalDisplacementJump, triangleNormalVector);;
+        double[] naturalCoords = representation.getNaturalcoords().toDouble();
+        IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
+        Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
+        IVector triangleNormalVector = triangle.getNormalVector();
+        IVector triangleConormalVector = triangle.getConormalVector();
+        IVector triangleTangentVector = triangle.getTangentVector();
+        double iPglobalX = representation.getCartesianCoords().getX();
+        double iPglobalY = representation.getCartesianCoords().getY();
+        double iPglobalZ = representation.getCartesianCoords().getZ();
+        double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ));  
+
+        IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
+        //IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity3(pLocal, r);
+
+        //////////////////////////////////////////////////////////////////////////////////////////////////
+        String key = "GLOBAL_DISPLACEMENT_JUMP_SIGNAL_HAS_BEEN_CHANGED";
+        boolean elementValuesContainsKey = ((GFemElement) e).elementValuesContainsKey(key);
+        if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
+          globalDisplacementJump.negate();
+          if (!elementValuesContainsKey) {
+            Boolean obj = true;
+            ((GFemElement) e).setElementValues(key, obj);
           }
-          
-          //System.out.println("LOCAL DISPLACEMENT JUMP = " + localDisplacementJump.toString());
-         
-          IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-          IMatrix cLocal;
-          if (this.useSecantTangentConstitutiveModel) {
-            cLocal = cm.mountCs(e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
-          } else {
-            cLocal = cm.mountC(localDisplacementJump, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
+        } else {
+          if (elementValuesContainsKey) {
+            Boolean obj = false;
+            ((GFemElement) e).setElementValues(key, obj);
           }
-          
-          IMatrix cGlobal = null;
-          if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
-            cGlobal = this.getGlobalTangentConstitutiveMatrixForCohesiveLaw2(rotation, cLocal);
-          } else {
-            cGlobal = this.getGlobalTangentConstitutiveMatrixForCohesiveLaw(globalDisplacementJump, triangleNormalVector, cLocal, degeneration);
-          }
-          ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunctionOnSurfaceDiscontinuityForCohesiveCrack(naturalCoords, e, (Integer) 1);
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunction(naturalCoords, e, (Integer) 1);
-          IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getStandardShapeFunction(naturalCoords, e);
-          
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunctionOnSurfaceDiscontinuity(naturalCoords, e, r);
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunction(naturalCoords, e, 1);
-          
-          /*IMatrix nCrack = new IMatrix(cGlobal.getNumCol(), numberOfDegreesOfFreedom);
-          nCrack.setZero();
-          int countNodes = 0;
-          int countDofs = 0;
-          ListIterator<ElementNode> myNodes = e.getIncidence().listIterator();
-          while (myNodes.hasNext()) {
-            double n = shapeFunction.getElement(countNodes);
-            ElementNode elmNode = myNodes.next();
-            Node node = elmNode.getNode();
-            StringPointValues list = ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS));
-            ArrayList<String> listAux = new ArrayList<String>();
-            listAux.addAll(list.getStringPointValue());
-            ListIterator<String> listIterator = listAux.listIterator();
-            while (listIterator.hasNext()) {
-              String o = listIterator.next();
-              if (o.startsWith("Branch")) {
-                if (o.startsWith("BranchFunction1") && o.contains("Dx")) {
-                  nCrack.setElement(0, countDofs, r * n);
-                }
-                if (o.startsWith("BranchFunction1") && o.contains("Dy")) {
-                  nCrack.setElement(1, countDofs, r * n);
-                }
-                if (o.startsWith("BranchFunction1") && o.contains("Dz")) {
-                  nCrack.setElement(2, countDofs, r * n);
-                }
-              } else if (o.startsWith("Sign")) {
-                if (o.startsWith("SignFunction") && o.contains("Dx-main")) {
-                  nCrack.setElement(0, countDofs, n);
-                }
-                if (o.startsWith("SignFunction") && o.contains("Dy-main")) {
-                  nCrack.setElement(1, countDofs, n);
-                }
-                if (o.startsWith("SignFunction") && o.contains("Dz-main")) {
-                  nCrack.setElement(2, countDofs, n);
-                }
-              }
-              countDofs++;
-            }
-            countNodes++;
-          } */
-          
-          
-          
-          ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          IMatrix nCrack = e.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
-        
-          IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-          IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, cGlobal.getNumCol());
-          k1.mulTransposeLeft(nCrack, cGlobal);
-          stiffnessMatrix.mul(k1, nCrack);
-          double weight2D = degeneration.getRepresentation().getWeight();
-          double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-          stiffnessMatrix.setScale(weight2D * integrationFactor);
-          finalStiffnessMatrix.add(stiffnessMatrix);
-        //} 
+        } 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        IMatrix rotation = new IMatrix(3, 3);
+        rotation.setRow(0, triangleNormalVector);
+        rotation.setRow(2, triangleConormalVector);
+        rotation.setRow(1, triangleTangentVector);
+
+        IVector localDisplacementJump;
+        CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
+        if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
+          localDisplacementJump = rotation.mul(globalDisplacementJump);
+        } else {
+          localDisplacementJump = this.getNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw(globalDisplacementJump, triangleNormalVector);;
+        }
+
+        IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix cLocal;
+        if (this.useSecantTangentConstitutiveModel) {
+          cLocal = cm.mountCs(e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
+        } else {
+          cLocal = cm.mountC(localDisplacementJump, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
+        }
+
+        IMatrix cGlobal = null;
+        if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
+          cGlobal = this.getGlobalTangentConstitutiveMatrixForCohesiveLaw2(rotation, cLocal);
+        } else {
+          cGlobal = this.getGlobalTangentConstitutiveMatrixForCohesiveLaw(globalDisplacementJump, triangleNormalVector, cLocal, degeneration);
+        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getStandardShapeFunction(naturalCoords, e);
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        IMatrix nCrack = e.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
+
+        IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+        IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, cGlobal.getNumCol());
+        k1.mulTransposeLeft(nCrack, cGlobal);
+        stiffnessMatrix.mul(k1, nCrack);
+        double weight2D = degeneration.getRepresentation().getWeight();
+        double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        stiffnessMatrix.setScale(weight2D * integrationFactor);
+        finalStiffnessMatrix.add(stiffnessMatrix); 
       }
     }
     return (finalStiffnessMatrix);
@@ -395,143 +331,65 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
     ListIterator<String> keysIt = keys.listIterator();
     while (keysIt.hasNext()) {
       String key = keysIt.next();
-      // ///////////////////////////////////////////////////////////////////////////////
-      //System.out.print(" " + e.getLabel() + "===> ");
-      // ///////////////////////////////////////////////////////////////////////////////
       ListIterator<Degeneration> gns = ((GFemElement) e).getCracksIntegrationPoints().get(key).listIterator();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         Representation representation = degeneration.getRepresentation();
-        //boolean dgIsTractionFree = ((CohesiveCrackConstModel) representation.getCm()).getIsTractionFree(representation.getConstitutiveVariables());
-        //if (!dgIsTractionFree) {
-          double[] naturalCoords = representation.getNaturalcoords().toDouble();
-          IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
-          Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
-          //IPoint3d centroidOfTriangle = triangle.getMyCentroid();
-          IVector triangleNormalVector = triangle.getNormalVector();
-          IVector triangleConormalVector = triangle.getConormalVector();
-          IVector triangleTangentVector = triangle.getTangentVector();
-          // ////////////////////////////////////////////////////////////////////////////////////////
-          //System.out.print(" " + degeneration.getLabel() + "=" + "  ");
-          // //////////////////////////////////////////////////////////////////////////////////////// 
-          
-          double iPglobalX = representation.getCartesianCoords().getX();
-          double iPglobalY = representation.getCartesianCoords().getY();
-          double iPglobalZ = representation.getCartesianCoords().getZ();
-          
-          double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ)); 
-          //double r = 0;
-          
-          /*if (((GFemElement) e).getElm().getLabel().equals("E117") ) {
-            System.out.println("ELEMENT " + ((GFemElement) e).getElm().getLabel());
-          }*/
-          
-          IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
-          //IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity3(pLocal, r);
-          
-          if (((GFemElement) e).getElm().getLabel().equals("E3")) {
-            System.out.println("DISPLACEMENT JUMP ON ELEMENT " + ((GFemElement) e).getElm().getLabel() + " IS: " + globalDisplacementJump.norm());
-          }
-          
-          /////////////////////////////////////////////////////////////
-          if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
-            globalDisplacementJump.negate();
-            //System.out.println(globalDisplacementJump.toString());
-          } 
-          sD.addDisplacementJumpList(globalDisplacementJump);
-          sD.addIntegrationPointsList(representation.getCartesianCoords()); 
-          ////////////////////////////////////////////////////////////
-          
-          IMatrix rotation = new IMatrix(3, 3);
-          rotation.setRow(0, triangleNormalVector);
-          rotation.setRow(2, triangleConormalVector);
-          rotation.setRow(1, triangleTangentVector);
-          
-          IVector tGlobal = null;
-          CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
-          if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
-            tGlobal = this.getGlobalCohesiveForcesVector2(globalDisplacementJump, rotation, degeneration);
-          } else {
-            tGlobal = this.getGlobalCohesiveForcesVector(globalDisplacementJump, triangleNormalVector, degeneration);
-          }   
-          
-          IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-          //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunctionOnSurfaceDiscontinuityForCohesiveCrack(naturalCoords, e, (Integer) 1);
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunction(naturalCoords, e, (Integer) 1);
-          IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getStandardShapeFunction(naturalCoords, e);
-          
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunctionOnSurfaceDiscontinuity(naturalCoords, e, r);
-          //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunction(naturalCoords, e, 1);
-          
-          /*IVector f = new IVector(numberOfDegreesOfFreedom);
-          f.zero();
-          int countNodes = 0;
-          int countDofs = 0;
-          ListIterator<ElementNode> myNodes = e.getIncidence().listIterator();
-          while (myNodes.hasNext()) {
-            double n = shapeFunction.getElement(countNodes);
-            ElementNode elmNode = myNodes.next();
-            Node node = elmNode.getNode();
-            StringPointValues list = ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS));
-            ArrayList<String> listAux = new ArrayList<String>();
-            listAux.addAll(list.getStringPointValue());
-            ListIterator<String> listIterator = listAux.listIterator();
-            while (listIterator.hasNext()) {
-              String o = listIterator.next();
-              if (o.startsWith("Branch")) {
-                if (o.startsWith("BranchFunction1") && o.contains("Dx")) {
-                  f.setElement(countDofs, r * n * tGlobal.getElement(0));
-                }
-                if (o.startsWith("BranchFunction1") && o.contains("Dy")) {
-                  f.setElement(countDofs, r * n * tGlobal.getElement(1));
-                }
-                if (o.startsWith("BranchFunction1") && o.contains("Dz")) {
-                  f.setElement(countDofs, r * n * tGlobal.getElement(2));
-                }
-              } else if (o.startsWith("Sign")) {
-                if (o.startsWith("SignFunction") && o.contains("Dx-main")) {
-                  f.setElement(countDofs, n * tGlobal.getElement(0));
-                }
-                if (o.startsWith("SignFunction") && o.contains("Dy-main")) {
-                  f.setElement(countDofs, n * tGlobal.getElement(1));
-                }
-                if (o.startsWith("SignFunction") && o.contains("Dz-main")) {
-                  f.setElement(countDofs, n * tGlobal.getElement(2));
-                }
-              }
-              countDofs++;
-            }
-            countNodes++;
-          } */
-          
-          ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          
-          IMatrix nCrack = e.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
-          
-          IVector f = new IVector(numberOfDegreesOfFreedom);
-          nCrack.transpose();
-          f.mul(nCrack, tGlobal); 
-          double weight2D = degeneration.getRepresentation().getWeight();
-          double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-          f.scale(weight2D * integrationFactor);
-          internalForce.add(f);
-        //}
+        double[] naturalCoords = representation.getNaturalcoords().toDouble();
+        IPoint3d pLocal = new IPoint3d(representation.getNaturalcoords().getCsi1(), representation.getNaturalcoords().getCsi2(), representation.getNaturalcoords().getCsi3());
+        Facet triangle = ((Facet) degeneration.getMeshFreeValues().get("DG_TRIANGULAR_FACET"));
+        IVector triangleNormalVector = triangle.getNormalVector();
+        IVector triangleConormalVector = triangle.getConormalVector();
+        IVector triangleTangentVector = triangle.getTangentVector();
+        double iPglobalX = representation.getCartesianCoords().getX();
+        double iPglobalY = representation.getCartesianCoords().getY();
+        double iPglobalZ = representation.getCartesianCoords().getZ();
+        double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ)); 
+
+        IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
+        //IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnSurfaceDiscontinuity3(pLocal, r);
+
+        if (((GFemElement) e).getElm().getLabel().equals("E3")) {
+          System.out.println("DISPLACEMENT JUMP ON ELEMENT " + ((GFemElement) e).getElm().getLabel() + " IS: " + globalDisplacementJump.norm());
+        }
+
+        /////////////////////////////////////////////////////////////
+        if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
+          globalDisplacementJump.negate();
+        } 
+        sD.addDisplacementJumpList(globalDisplacementJump);
+        sD.addIntegrationPointsList(representation.getCartesianCoords()); 
+        ////////////////////////////////////////////////////////////
+
+        IMatrix rotation = new IMatrix(3, 3);
+        rotation.setRow(0, triangleNormalVector);
+        rotation.setRow(2, triangleConormalVector);
+        rotation.setRow(1, triangleTangentVector);
+
+        IVector tGlobal = null;
+        CohesiveCrackConstModel cm = (CohesiveCrackConstModel) representation.getCm();
+        if (cm instanceof CohesiveCrackConstitutiveModel3D_Wells_Sluys) {
+          tGlobal = this.getGlobalCohesiveForcesVector2(globalDisplacementJump, rotation, degeneration);
+        } else {
+          tGlobal = this.getGlobalCohesiveForcesVector(globalDisplacementJump, triangleNormalVector, degeneration);
+        }   
+
+        IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
+        IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getStandardShapeFunction(naturalCoords, e);
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        IMatrix nCrack = e.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
+
+        IVector f = new IVector(numberOfDegreesOfFreedom);
+        nCrack.transpose();
+        f.mul(nCrack, tGlobal); 
+        double weight2D = degeneration.getRepresentation().getWeight();
+        double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        f.scale(weight2D * integrationFactor);
+        internalForce.add(f);
       }
-      // ////////////////////////////////////////////////////////////////////////////////////////
-      //System.out.print("\n");
-      //System.out.println();
-      // ////////////////////////////////////////////////////////////////////////////////////////
     }
-    
-    /*double elemCrackArea = internalForce.sum();
-    this.crackTotalArea = this.crackTotalArea + elemCrackArea;
-    if (elemCrackArea > 0) {
-      System.out.println("************************************************************************************");
-      System.out.println("CRACK SURFACE AREA FOR ELEMENT " + e.getLabel() + " = " + elemCrackArea);
-      System.out.println("CRACK TOTAL AREA " + " = " + this.crackTotalArea);
-      System.out.println("************************************************************************************"); 
-    } */
     return internalForce;
   }
   
@@ -1047,11 +905,9 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
         double[] naturalCoords = representation.getNaturalcoords().toDouble();
         IVector tGlobal = new IVector(3);
         tGlobal.zero();
-        tGlobal.setElement(0, 1.0);  
+        tGlobal.setElement(2, 1.0);  
         IVector shapeFunction = ((EnrichedShape3D) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
-        //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunctionOnSurfaceDiscontinuityForCohesiveCrack(naturalCoords, e, (Integer) 1);
-        //IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getShapeFunction(naturalCoords, e, (Integer) 1);
         IMatrix shapeOnCrack = ((EnrichedShape3D) e.getShape()).getStandardShapeFunction(naturalCoords, e);
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
