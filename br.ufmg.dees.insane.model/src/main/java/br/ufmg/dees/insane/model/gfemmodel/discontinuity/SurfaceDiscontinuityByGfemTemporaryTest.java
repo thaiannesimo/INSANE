@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModel3D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModelBilinear;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
@@ -901,11 +902,11 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
    
     final IPoint3d vCoords1 = new IPoint3d(0.5, 0.5, 0.0);
     final IPoint3d vCoords2 = new IPoint3d(0.0, 0.5, 0.5);
-    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.5, 0.0); 
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.5, 0.0);
     
-    /*final IPoint3d vCoords1 = new IPoint3d(0.5, 0.0, 0.0);
-    final IPoint3d vCoords2 = new IPoint3d(0.0, 0.5, 0.0);
-    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.0, 0.5);*/
+    /*final IPoint3d vCoords1 = new IPoint3d(0.75, 0.25, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(0.0, 0.25, 0.75);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.25, 0.0); */
     
     Vertex vtx1 = new Vertex();
     vtx1.setLabel(0);
@@ -965,9 +966,10 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, 1.0);
     mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, 0.0);
     mat.setMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, 0.0);
-    mat.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, 0.5);
+    mat.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, 0.0);
     AnalysisModel cohesiveCrackAnalysisModel = new PlaneStress();
     ConstitutiveModel cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
+   // ConstitutiveModel cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
     SurfaceDiscontinuityByGfem sD = new SurfaceDiscontinuityByGfem();
     Element element = getTetrahedron();
     
@@ -990,6 +992,11 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     Boolean b = false;
     cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); 
     crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
+    
+    StringBuilder content = new StringBuilder();
+    content.append("CRACK_SURFACE_IPs_OF_ELEMENT-").append("E1").append("-Step-").append("1").append("-loop-").append("1");
+    String crackSurfaceIPsKey = new String(content.toString());
+    ((GFemElement) element).addCohesiveCrackSurfaceIntegrationPoints(crackSurfaceIPsKey, crackIntegrationPoints);
 
     GFemPhysicallyNonLinearForCohesiveCrackSurface pD = new GFemPhysicallyNonLinearForCohesiveCrackSurface();
     Degeneration dg = crackIntegrationPoints.get(0);
@@ -1002,6 +1009,16 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     IVector vector_n_d = triangle.getNormalVector();
     IVector vector = pD.getGlobalCohesiveForcesVector(vector_u, vector_n_d, dg);
     System.out.println("The global cohesive forces vector is " + vector.toString());
+    IVector cohesiveF = null;
+    try {
+      cohesiveF = pD.getCohesiveFforTesting(element, vector_u);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    System.out.println("The final cohesive force vector is " + cohesiveF.toString());
+    System.out.println("The sum of cohesive force vector is " + cohesiveF.sum());
+    System.out.println("The integral area is " + triangle.getMyArea());
   }
   
   private static void testGetMatrixConditionNumberJeigen() {
@@ -1126,9 +1143,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testGetNormalAndSlidingPartOfLocalDisplacementJumpVectorForCohesiveLaw();
     
-    // testGetGlobalCohesiveForcesVector();
+    testGetGlobalCohesiveForcesVector();
     
-    testGetMatrixConditionNumberJeigen();
+    //testGetMatrixConditionNumberJeigen();
   }
 
 }

@@ -2697,7 +2697,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
     return n;
   }
   
-  public IMatrix getStandardShapeFunction(double[] g, Element e) {
+  public IMatrix getStandardShapeFunctionForCohesiveCrack(double[] g, Element e) {
 
     Element elementSon = e;
     boolean treatBlendingElements = false;
@@ -2741,9 +2741,12 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
 
       // 1 - Storing the partition of unity from the current node
       if (problemDimension == 3) {
-        newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-        newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
-        newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
+        //newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+        newShapeFunctionX.add(0.0);
+        //newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
+        newShapeFunctionY.add(0.0);
+        //newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
+        newShapeFunctionZ.add(0.0);
       }
       //
 
@@ -2764,8 +2767,8 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
         // enrichment
         ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichmentForTetrahedron3D) {
-          nodalParcialMultipliers = ((PolynomialEnrichmentForTetrahedron3D)enrichmentArray.get(contEnrich)).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+          nodalParcialMultipliers = ((PolynomialEnrichmentForTetrahedron3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof ShiftedHeaviside3D) {
           if (treatBlendingElements) {
             nodalParcialMultipliers = ((ShiftedHeaviside3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
@@ -2884,6 +2887,199 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
         n.setElement(0, i, newShapeFunctionX.get(i));
         n.setElement(1, i, newShapeFunctionY.get(i));
         n.setElement(2, i, newShapeFunctionZ.get(i));
+      }
+    }
+
+    return n;
+  }
+  
+  public IVector getStandardShapeFunctionAsVector(double[] g, Element e) {
+
+    Element elementSon = e;
+    boolean treatBlendingElements = false;
+    if (e.elementValuesContainsKey("mTreatBlendingElements")) {
+      treatBlendingElements = (boolean) e.getElementValues("mTreatBlendingElements");
+    }
+
+    // verifying if is global-local step 3 analysis - if is step 3, now the
+    // element is global - to verify if the element is in step 3, observe if
+    // there is more than 1 element son
+    if (((GFemElement) elementSon).isStep3()) {
+      GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+      e = elementFather;
+    }
+
+    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+    IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
+    IVector nCgC = e.getCartesianPointCoords(g);
+
+    if (((GFemElement) elementSon).isStep3()) {
+      nCgC = elementSon.getCartesianPointCoords(g);
+      // transform global coordinate in local coordinate from father
+      // element --> to get the partition of unity
+      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+    }
+
+    int problemDimension = cN.getNumCol();
+
+    ArrayList<ElementNode> incidence = e.getIncidence();
+    // ArrayList<ElementNode> incidence = elementSon.getIncidence();
+    ArrayList<Double> newShapeFunctionX = new ArrayList<Double>();
+    ArrayList<Double> newShapeFunctionY = new ArrayList<Double>();
+    ArrayList<Double> newShapeFunctionZ = new ArrayList<Double>();
+    ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();
+
+    // looping nodes and storing multipliers --> multipliers will multiply
+    // the PU
+    int numberOfNodes = incidence.size();
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop number of nodes --> contNode=currentNode
+
+      // 1 - Storing the partition of unity from the current node
+      if (problemDimension == 3) {
+        newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+        newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
+        newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
+      }
+      //
+
+      // 2 - Getting the enrichment associates with the current node
+      enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
+      int numberOfEnrichmentTypes = enrichmentArray.size();
+      //
+
+      // 3 - Create total multipliers --> will joint different partial
+      // multipliers (each type of enrichment offers a partial multiplier)
+      ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
+      //
+
+      // 4 - Looping in different types of enrichment
+      for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { // loop in types of enrichment
+
+        // 4.1 - Get partial multipliers associated with current
+        // enrichment
+        ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
+        if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichmentForTetrahedron3D) {
+          nodalParcialMultipliers = ((PolynomialEnrichmentForTetrahedron3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof ShiftedHeaviside3D) {
+          if (treatBlendingElements) {
+            nodalParcialMultipliers = ((ShiftedHeaviside3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+            incidence.get(contNode), elementSon, contNode);
+          } else {
+            nodalParcialMultipliers = ((ShiftedHeaviside3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon, contNode);
+          }  
+        } else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
+          if (treatBlendingElements) {
+            nodalParcialMultipliers = ((SignEnrichment3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+            incidence.get(contNode), elementSon, contNode);
+          } else {
+            nodalParcialMultipliers = ((SignEnrichment3D)enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon, contNode);
+          }  
+        } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
+          if (treatBlendingElements) {
+            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+            incidence.get(contNode), elementSon);
+          } else {
+            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon);
+          }
+        } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks4) {
+          if (treatBlendingElements) {
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC, 
+            incidence.get(contNode), elementSon);
+          } else {
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon);
+          }
+        } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks) {
+          if (treatBlendingElements) {
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+            incidence.get(contNode), elementSon);
+          } else {
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon);
+          }
+        } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+          nodalParcialMultipliers = null;
+          EnrichmentType originalEnrich = ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich();
+          if (originalEnrich instanceof ShiftedHeaviside3D) {
+            nodalParcialMultipliers = ((ShiftedHeaviside3D) originalEnrich).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon, contNode); 
+          } else if (originalEnrich instanceof SignEnrichment3D) {
+            nodalParcialMultipliers = ((SignEnrichment3D) originalEnrich).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon, contNode); 
+          } else if (originalEnrich instanceof BranchEnrichment3D) {
+            nodalParcialMultipliers = ((BranchEnrichment3D) originalEnrich).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon);
+          } else if (originalEnrich instanceof BranchEnrichment3DforCohesiveCracks4) {
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) originalEnrich).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon);
+          } else if (originalEnrich instanceof BranchEnrichment3DforCohesiveCracks) {
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks) originalEnrich).getStandardEnrichmentMultipliers(nCgC,
+                incidence.get(contNode), elementSon);
+          }
+        } else {
+          // nodalParcialMultipliers =
+          // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
+          // incidence.get(contNode), elementSon);
+
+          // Getting the local enricher from current node
+          ElementNode currentNode = incidence.get(contNode);
+          String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
+
+          if (localEnricher.equalsIgnoreCase("0")) {
+            (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+            nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          } else {
+            // Getting twins from son element (when there are not
+            // twins, the twin will be the own element)
+            ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+            for (int i = 0; i < twinElements.size(); i++) {
+              // Looking for the element that will be the local
+              // enricher
+              if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+                Element elementEnricher = twinElements.get(i);
+                (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+                nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+              }
+            }
+          }
+        }
+
+        // 4.2 - Adding local multipliers in total multipliers
+        if (problemDimension == 3) {
+          nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+          nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
+          nodalTotalMultipliers.add(2, nodalParcialMultipliers.get(2));
+        }
+        //
+        // 5 - Multiplying PU by multipliers
+        if (problemDimension == 3 && nodalTotalMultipliers.size() > 0) {
+          for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+            double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
+            newShapeFunctionX.add(newValue);
+            newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
+            newShapeFunctionY.add(newValue);
+            newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(2).get(countMultiplier);
+            newShapeFunctionZ.add(newValue);
+          }
+        }
+        //
+      }
+      //
+    }
+
+    // Changing from ArrayList to IMatrix
+    IVector n = new IVector(newShapeFunctionX.size());
+
+    if (problemDimension == 3) {
+      for (int i = 0; i < newShapeFunctionX.size(); i++) {
+        n.setElement(i, newShapeFunctionX.get(i));
+        n.setElement(i, newShapeFunctionY.get(i));
+        n.setElement(i, newShapeFunctionZ.get(i));
       }
     }
 

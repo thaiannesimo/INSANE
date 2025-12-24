@@ -2261,7 +2261,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     
-    double b1 = 0.0;
+    double b1 = 1.0;
     double b2 = 0.0;
     double b3 = 0.0;
     double b4 = 0.0;

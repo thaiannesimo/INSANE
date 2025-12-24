@@ -92,6 +92,9 @@ public abstract class ArcLengthControl  extends IterativeStrategyAdapter impleme
     }
 
     lambda = this.arcLength / Math.sqrt(xp.dot(xp));
+    
+    stepIncX = new IVector(n);
+    stepIncX.zero();
 
     double sign = 1.0;
     if (signControl instanceof StepIncrementSignControl) {
@@ -110,8 +113,8 @@ public abstract class ArcLengthControl  extends IterativeStrategyAdapter impleme
     incX.add(incX, incXinicial);
     q++;
 
-    stepIncX = new IVector(n);
-    stepIncX.zero();
+    //stepIncX = new IVector(n);
+    //stepIncX.zero();
 
     return lambda;
   }

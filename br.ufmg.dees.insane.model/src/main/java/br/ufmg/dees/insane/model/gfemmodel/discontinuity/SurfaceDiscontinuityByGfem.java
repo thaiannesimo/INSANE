@@ -661,8 +661,8 @@ public class SurfaceDiscontinuityByGfem {
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModelBilinear();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrack2DQuad = new TriangularAreaGaussPoint();
@@ -4577,10 +4577,10 @@ public class SurfaceDiscontinuityByGfem {
     }
     if (this.nStep == 0) {
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
-      List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
+      /*List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
       initialCrackPoints.addAll(this.geometryHandler.cutPointsList);
       Polyhedron_3 initialCrack = this.geometryHandler.advancingFrontSurfaceReconstruction(initialCrackPoints);
-      buildInitialCohesiveCrack(initialCrack, 0); 
+      buildInitialCohesiveCrack(initialCrack, 0); */
       //////////////////////////////////////////////////////////////////////////////////////////////////////////
       this.currentCrackLength = this.notchLength;
     } else {
@@ -8019,22 +8019,22 @@ public class SurfaceDiscontinuityByGfem {
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
     if (this.cohesivePropagationWasStarted) {
       // L-shaped panel and SEN beam
-      //result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.95 * tensileStrength;
       //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
-      result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= 1;
+      //result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= 1;
     } else {
       // L-shaped panel
       //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
       // SEN beam
-      //result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
+      result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
       // others
       //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
-      result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
+      //result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
     }
 
     if (integrationPointsListIsEmpty && this.crackMustCompletelySplitTheSolid) {
@@ -10414,9 +10414,8 @@ public class SurfaceDiscontinuityByGfem {
     
     double gpWeight = areaQuad.getWeight(nPoints - 1, gpIndex);
     
-    double area = triangle.getMyArea();
-    double jac = area;
-    double newWeight = 2 * jac * gpWeight;
+    double jac = triangle.getMyArea();
+    double newWeight = jac * gpWeight;
     representation.setWeight(newWeight);
   }
   

@@ -2049,7 +2049,7 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     
-    double b1 = 0.0;
+    double b1 = 1.0;
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);

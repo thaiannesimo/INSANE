@@ -445,8 +445,41 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
-    // TODO Auto-generated method stub
-    return null;
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
+    // the nodal dofs have the same multiplier)
+
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    
+    double multResult = 0;
+
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+          * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+      multResult = multResult * mult;
+    }
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+      multipliers.add(multResult);
+    }
+  
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+
+    return generalMul;
   }
 
 }
