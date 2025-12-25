@@ -1638,7 +1638,7 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      double multResult = 0.0;
+      double multResult = 1.0;
       
       for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
         double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
@@ -1665,7 +1665,7 @@ public class SignEnrichment3D extends EnrichmentType {
     // TODO Auto-generated method stub
     ArrayList<Double> multipliers = new ArrayList<Double>();
     
-    double currentFctValue = 0.0;
+    double currentFctValue = 1.0;
 
     multipliers.add(currentFctValue);
     

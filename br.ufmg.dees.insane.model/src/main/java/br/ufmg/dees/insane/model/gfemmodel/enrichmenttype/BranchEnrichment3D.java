@@ -2251,11 +2251,23 @@ public class BranchEnrichment3D extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getStandardEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    
+    if (Math.abs(phi) > Math.PI) {
+      System.out.println("PAY ATTENTION!!!   " + "r = " + r + "   phi = " + phi + " AT POINT: " + analysisPoint.getX() + "  " + analysisPoint.getY() + "  " + analysisPoint.getZ());
+    }
    
-    double b1 = 1.0;
-    double b2 = 0.0;
-    double b3 = 0.0;
-    double b4 = 0.0;
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);

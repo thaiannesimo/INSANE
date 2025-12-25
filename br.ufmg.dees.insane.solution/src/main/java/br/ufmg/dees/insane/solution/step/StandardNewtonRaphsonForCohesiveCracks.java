@@ -223,7 +223,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     System.out.println("COHESIVE LOAD-DISPLACEMENT RESPONSE FOR STEP " + stepCount + ": ");
     System.out.println("LOAD FACTOR = " + loadFactorTotal);
     printDisplacementCtrl();
-    printSENBeamResults();
+    //printSENBeamResults();
   }
   
   protected void printInitialVariables() {
