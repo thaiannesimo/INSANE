@@ -7490,7 +7490,8 @@ public class SurfaceDiscontinuityByGfem {
       } 
       IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
       if (!providedCrackDirectionVector.isZero(1.0e-8)) {
-        crackDirectionVector = providedCrackDirectionVector;
+        crackDirectionVector.set(providedCrackDirectionVector);
+        crackDirectionVector.scale(prescribedAdvance);
       }
       currentTipVertex.setAdvanceVectorDj(crackDirectionVector);
       this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
@@ -8019,13 +8020,13 @@ public class SurfaceDiscontinuityByGfem {
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
     if (this.cohesivePropagationWasStarted) {
       // L-shaped panel and SEN beam
-      //result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.95 * tensileStrength;
       //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
-      result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= 1;
+      //result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= 1;
     } else {
       // L-shaped panel
       //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
@@ -8033,8 +8034,8 @@ public class SurfaceDiscontinuityByGfem {
       //result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
       // others
       //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
-      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
-      result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
+      result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      //result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
     }
 
     if (integrationPointsListIsEmpty && this.crackMustCompletelySplitTheSolid) {
@@ -9509,6 +9510,7 @@ public class SurfaceDiscontinuityByGfem {
           djGlobal.scale(currentCrackFrontAdvance);
           vertex.setAdvanceVectorDj(djGlobal);
           this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(vertex);
+          
         }
       }
     } 
