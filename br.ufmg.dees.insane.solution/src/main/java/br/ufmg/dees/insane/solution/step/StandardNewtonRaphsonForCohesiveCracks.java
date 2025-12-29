@@ -43,6 +43,7 @@ import java.text.DecimalFormat;
  * For cohesive cracks, the stress intensity factor at the crack front should vanish, which implies that the crack closes smoothly.
  * @author Kelson Wolff
  * @since November 2020
+ * @version December 2025
  * @see https://doi.org/10.1002/nme.849
  *
  */
@@ -50,6 +51,17 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
   
   protected IVector f_coh;
   protected IMatrix K_coh;
+  
+  protected IVector x_free;
+  protected IVector dx_free;
+  protected IVector dxp_free;
+  protected IVector dxq_free;
+  protected IMatrix K_free;
+  protected IVector p_free;
+  protected IVector q_free;
+  protected IVector r_free;
+  protected IVector f_free;
+  
   protected SurfaceDiscontinuityByGfem sD;
   protected boolean cohesivePropagationWasStarted;
   protected double totalArea;
@@ -68,6 +80,13 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
     
+    ////////////////////////////////////// - start
+    x_free = ((GFemAssembler) assembler).getAdditionalXu();
+    dx_free = new IVector(x.getSize());
+    dxp_free = new IVector(x.getSize());
+    dxq_free = new IVector(x.getSize());
+    //////////////////////////////////////- end
+    
     sD = (SurfaceDiscontinuityByGfem)((GFemModel) assembler.getModel()).getDiscontinuities2().get(0);
     cohesivePropagationWasStarted = this.sD.getCohesivePropagationWasStarted();
     
@@ -80,6 +99,16 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
+    
+    //////////////////////////////////////- start
+    p_free = new IVector(p.getSize());
+    f_free = new IVector(r.getSize());
+    q_free = new IVector(r.getSize());
+    r_free = new IVector(getProportionalLoad());
+    r_free.scale(loadFactorTotal);
+    r_free.add(getConstantLoad());
+    K_free = new IMatrix(x.getSize(), x.getSize());
+    //////////////////////////////////////- end
 
     solverAdapter.setAssembler(assembler);
     solverAdapter.setSolverType(this.solverType);
@@ -88,10 +117,6 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     stepCount++;
 
     for (int j = 0; j < numMaxIterations; j++) {
-      
-      /*if (currentIteration == 1) {
-        printInitialVariables();
-      }*/
       
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
@@ -106,6 +131,8 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
+      
+      K_free.set(cuu);
 
       this.getXpAndXq();
       
@@ -166,6 +193,15 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();
+    
+    p_free = p;
+    sel.setSystem(K_free, p_free);
+    sel.solveEquations();
+    dxp_free = sel.getXVector();
+    
+    sel.setBVector(q_free);
+    sel.solveEquations();
+    dxq_free = sel.getXVector();
   }
   
   @Override
@@ -174,9 +210,14 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     dx.add(dxp.scale2(lambda), dxq);
     x.add(dx);
     assembler.setXu(x);
-    ((GFemAssembler) assembler).setAdditionalXu(x);
+    //((GFemAssembler) assembler).setAdditionalXu(x);
     r.add(p.scale2(lambda));
     loadFactorTotal += lambda;
+    
+    dx_free.add(dxp_free.scale2(lambda), dxq_free);
+    x_free.add(dx_free);
+    ((GFemAssembler) assembler).setAdditionalXu(x_free);
+    r_free.add(p_free.scale2(lambda));
   }
   
   @Override
@@ -187,6 +228,9 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       this.f.add(f_coh);
     }
     q.sub(r, this.f);
+    
+    this.f_free = assembler.getFp();
+    q_free.sub(r_free, f_free);
   }
   
   @Override
@@ -292,6 +336,13 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     cmod = dx3 - dx4;
     System.out.println("CMSD = " + cmsd);
     System.out.println("CMOD = " + cmod);
+    System.out.println("==========================================================");
+  }
+  
+  protected void printX() {
+    System.out.println("==========================================================");
+    System.out.println("Vector x (x_coh + x_free): " + x.norm());
+    System.out.println("Vector x_free: " + x_free.norm());
     System.out.println("==========================================================");
   }
 

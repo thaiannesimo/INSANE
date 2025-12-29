@@ -10391,10 +10391,10 @@ public class SurfaceDiscontinuityByGfem {
     double csi3 = newLocalIP.getZ();
     double csi4 = 1.0 - csi1 - csi2 - csi3;
     INaturalCoords nc = new INaturalCoords();
-    nc.setCsi1(csi3);
-    nc.setCsi2(csi4);
-    nc.setCsi3(csi1);
-    nc.setCsi4(csi2);
+    nc.setCsi1(csi1);
+    nc.setCsi2(csi2);
+    nc.setCsi3(csi3);
+    nc.setCsi4(csi4);
     representation.setNaturalcoords(nc);
     
     ////////////////////////////////////////////TEST - BEGIN
