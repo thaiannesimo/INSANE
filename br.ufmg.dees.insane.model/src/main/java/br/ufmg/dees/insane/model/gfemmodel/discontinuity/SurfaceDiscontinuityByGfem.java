@@ -2082,8 +2082,8 @@ public class SurfaceDiscontinuityByGfem {
       
       if (this.treatBlendingElements) {
         getShapeFunctionBranchEnrichedNodeBlended(mPointsR.get(currentPointId), mPointsPhi.get(currentPointId), helper, currentShapeFct, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointsR, mPointsPhi);
-        //getShapeFunctionBranchEnrichedNodeShifted(mPointsR.get(currentPointId), mPointsPhi.get(currentPointId), helper, currentShapeFct, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointsR, mPointsPhi);
-        //getShapeFunctionBranchEnrichedNodeBlendedShifted(mPointsR.get(currentPointId), mPointsPhi.get(currentPointId), helper, currentShapeFct, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointsR, mPointsPhi, currentShapeFctOriginal);
+        getShapeFunctionBranchEnrichedNodeShifted(mPointsR.get(currentPointId), mPointsPhi.get(currentPointId), helper, currentShapeFct, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointsR, mPointsPhi);
+        getShapeFunctionBranchEnrichedNodeBlendedShifted(mPointsR.get(currentPointId), mPointsPhi.get(currentPointId), helper, currentShapeFct, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointsR, mPointsPhi, currentShapeFctOriginal);
       } else {
         getShapeFunctionBranchEnrichedNode(mPointsR.get(currentPointId), mPointsPhi.get(currentPointId), helper, currentShapeFct, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointsR, mPointsPhi);
       }
@@ -3511,9 +3511,11 @@ public class SurfaceDiscontinuityByGfem {
     
     List<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
     List<Node> nodesToBeEnrichedWithBranchFunction = new ArrayList<Node>();
+    List<Node> nodesToBeEnrichedWithBlendBranchFunction = new ArrayList<Node>();
     
     Vector<Integer> signEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_signEnrichedObjectPoints();
     Vector<Integer> branchEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_branchEnrichedObjectPoints();
+    Vector<Integer> blendBranchEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_blendBranchEnrichedObjectPoints();
     
     nodesFromGfemModel = model.getNodesList().listIterator();
     while (nodesFromGfemModel.hasNext()) {
@@ -3534,6 +3536,16 @@ public class SurfaceDiscontinuityByGfem {
           nodesToBeEnrichedWithBranchFunction.add(nodeFromGfemModel);
         }
       }
+      if (this.treatBlendingElements) {
+        ListIterator<Integer> blendBranchIterator = blendBranchEnrichedNodesIdsFromGeometry.listIterator();
+        while (blendBranchIterator.hasNext()) {
+          int blendBranchEnrichedNodeId = blendBranchIterator.next() + 1;
+          if (nodeFromGfemModel.getLabel().equals(Integer.toString(blendBranchEnrichedNodeId)) && !this.blendBranchFunctionEnrichedNodes.contains(nodeFromGfemModel)) {
+            this.blendBranchFunctionEnrichedNodes.add(nodeFromGfemModel);
+            nodesToBeEnrichedWithBlendBranchFunction.add(nodeFromGfemModel);
+          }
+        }
+      }
     }
     
       
@@ -3543,28 +3555,66 @@ public class SurfaceDiscontinuityByGfem {
     if (this.polynomialEnrichmentDegree > 1) {
       // Quadratic enrichment
       if (this.polynomialEnrichmentDegree == 2) {
-        //nAdditionalPolyDofs = 3; //this.polyEnrichment.getNumberOfParameters();
-        //nAdditionalSignDofs = 3; //this.signEnrichment.getNumberOfParameters();
         nAdditionalPolyDofs = this.polyEnrichment.getNumberOfParameters();
         nAdditionalSignDofs = this.signEnrichment.getNumberOfParameters();
       }
     }
     
-    // find the nodes enriched by both branch and sign enrichment functions, then, remove branch enrichment and keep only the poly and sign enrichment
+    // find the nodes enriched by both, branch and sign enrichment functions, then, remove branch enrichment and keep only the poly and sign enrichment
     List<Node> twiceEnrichedNodes = new ArrayList<Node>();
-    ListIterator<Node> branchFunctionNodesIterator = this.branchEnrichedNodes.listIterator();
-    while (branchFunctionNodesIterator.hasNext()) {
-      Node branchFunctionNode = branchFunctionNodesIterator.next();
-      if (nodesToBeEnrichedWithSignFunction.contains(branchFunctionNode)) {
-        twiceEnrichedNodes.add(branchFunctionNode);
+    if (this.treatBlendingElements) {
+      ListIterator<Node> allNodesIterator = this.getModel().getNodesList().listIterator();
+      while (allNodesIterator.hasNext()) {
+        Node node = allNodesIterator.next();
+        if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+          ArrayList<EnrichmentType> enrichmentTypeList = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+          ListIterator<EnrichmentType> iterator = enrichmentTypeList.listIterator();
+          while (iterator.hasNext()) {
+            EnrichmentType enrichmentType2 = null;
+            EnrichmentType enrichmentType = iterator.next();
+            if (enrichmentType instanceof BranchEnrichment3D || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks4
+                || enrichmentType instanceof StableEnrichmentType) {
+              enrichmentType2 = enrichmentType;
+              if (enrichmentType2 instanceof StableEnrichmentType) {
+                enrichmentType2 = ((StableEnrichmentType) enrichmentType2).getEnrich();
+              }
+            }
+            if (enrichmentType2 != null) {
+              if (enrichmentType2 instanceof BranchEnrichment3D || enrichmentType2 instanceof BranchEnrichment3DforCohesiveCracks || enrichmentType2 instanceof BranchEnrichment3DforCohesiveCracks4) {
+                twiceEnrichedNodes.add(node);
+              }
+            }
+          }
+        }
       }
-    }
-    
-    ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
-    while (twiceEnrichedNodesIterator.hasNext()) {
-      Node twiceFunctionNode = twiceEnrichedNodesIterator.next();
-      if (this.branchEnrichedNodes.contains(twiceFunctionNode)) {
-        this.branchEnrichedNodes.remove(twiceFunctionNode);
+      ListIterator<Node> nodesToBeEnrichedWithBlendBranchFunctionIterator = nodesToBeEnrichedWithBlendBranchFunction.listIterator();
+      while (nodesToBeEnrichedWithBlendBranchFunctionIterator.hasNext()) {
+        Node nodeToBeEnrichedWithBlendBranch = nodesToBeEnrichedWithBlendBranchFunctionIterator.next();
+        if (twiceEnrichedNodes.contains(nodeToBeEnrichedWithBlendBranch)) {
+          twiceEnrichedNodes.remove(nodeToBeEnrichedWithBlendBranch);
+        }
+      }
+      ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
+      while (twiceEnrichedNodesIterator.hasNext()) {
+        Node twiceFunctionNode = twiceEnrichedNodesIterator.next();
+        if (this.blendBranchFunctionEnrichedNodes.contains(twiceFunctionNode)) {
+          this.blendBranchFunctionEnrichedNodes.remove(twiceFunctionNode);
+        }
+      }
+    } else {
+      ListIterator<Node> branchFunctionNodesIterator = this.branchEnrichedNodes.listIterator();
+      while (branchFunctionNodesIterator.hasNext()) {
+        Node branchFunctionNode = branchFunctionNodesIterator.next();
+        if (nodesToBeEnrichedWithSignFunction.contains(branchFunctionNode)) {
+          twiceEnrichedNodes.add(branchFunctionNode);
+        }
+      }
+      ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
+      while (twiceEnrichedNodesIterator.hasNext()) {
+        Node twiceFunctionNode = twiceEnrichedNodesIterator.next();
+        if (this.branchEnrichedNodes.contains(twiceFunctionNode)) {
+          this.branchEnrichedNodes.remove(twiceFunctionNode);
+        }
       }
     }
     
@@ -3600,7 +3650,7 @@ public class SurfaceDiscontinuityByGfem {
     } */
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     
-    twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
+    ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
     while (twiceEnrichedNodesIterator.hasNext()) {
       Node twiceEnrichedNode = twiceEnrichedNodesIterator.next();
       int numberOfPositionsToBeRemoved = 0;
@@ -4214,6 +4264,10 @@ public class SurfaceDiscontinuityByGfem {
     
     /////////////////////////////////////////////BRANCH ENRICHMENT////////////////////////////////////////////////////
     
+    if (this.treatBlendingElements) {
+      nodesToBeEnrichedWithBranchFunction = nodesToBeEnrichedWithBlendBranchFunction;
+    }
+    
     for (int i = 0; i < nodesToBeEnrichedWithBranchFunction.size(); i++) {
       // Assigns enrichment.
       if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
@@ -4609,7 +4663,6 @@ public class SurfaceDiscontinuityByGfem {
           System.out.println("Total crack length = " + this.totalCrackLength);
           
           if (this.computeCrackDirectionUsingSiFs == false) {
-            //if (this.currentCrackLength >= 0.05 * this.totalCrackLength || this.cohesivePropagationWasStarted) {
             if (this.currentCrackLength >= this.rateOfHybridCriterionForCrackDirection * this.totalCrackLength) {  
               this.computeCrackDirectionUsingSiFs = true;
             }
@@ -4632,7 +4685,7 @@ public class SurfaceDiscontinuityByGfem {
           while (currentTipVerticesIt.hasNext()) {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
-            if (this.computeCrackDirectionUsingSiFs == true && numberOfStepPropagation == 1) {
+            if (this.computeCrackDirectionUsingSiFs == true && numberOfStepPropagation >= 1) {
               // Computation of SIFs
               //computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
               double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
@@ -4719,7 +4772,7 @@ public class SurfaceDiscontinuityByGfem {
           do {
             List<Point_3> previousSurfaceTipPoints = new ArrayList<Point_3>();
             previousSurfaceTipPoints.addAll(this.surfaceTipPointsAll);
-            if (numberOfStepPropagation == 1) {
+            if (numberOfStepPropagation >= 1) {
               if (this.computeCrackDirectionUsingSiFs == true) {
                 femModel1D.solve(currentCrackFrontAdvance);
                 computeAdvanceVectors(currentCrackFrontAdvance);
@@ -8020,8 +8073,8 @@ public class SurfaceDiscontinuityByGfem {
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
     if (this.cohesivePropagationWasStarted) {
       // L-shaped panel and SEN beam
-      result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
-      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      //result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
+      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.95 * tensileStrength;
       //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
@@ -10244,10 +10297,12 @@ public class SurfaceDiscontinuityByGfem {
       nTriangles += nTrianglesElm;
       totalAreaTriangles += totalAreaTrianglesElm;
     }
+    /*
     System.out.println("=====================================================");
     System.out.println("NUMBER OF TRIANGLES IN STEP " + nStep + " : " + nTriangles);
     System.out.println("CURRENT AREA FOR INTEGRAL OVER SURFACE = " + totalAreaTriangles);
     System.out.println("====================================================="); 
+    */
   }
   
   @SuppressWarnings("unchecked")
@@ -10334,11 +10389,12 @@ public class SurfaceDiscontinuityByGfem {
         element.getElementValues().put("CRACK_TIP_POINTS", crackTipPoints);
       }  
     }
-    
+    /*
     System.out.println("=====================================================");
     System.out.println("NUMBER OF TRIANGLES IN INITIAL NOTCH = " + nTriangles);
     System.out.println("INITIAL AREA FOR INTEGRAL OVER SURFACE = " + totalAreaTriangles);
     System.out.println("====================================================="); 
+    */
   }
   
   public void set2dIntegrationPointIn3dDomain(Facet triangle, Element e, int gpIndex, Representation representation, IntegrationPoint areaQuad, IntegrationPoint volQuad, int nPoints, Shape feInterpol) {
@@ -10396,26 +10452,7 @@ public class SurfaceDiscontinuityByGfem {
     nc.setCsi3(csi3);
     nc.setCsi4(csi4);
     representation.setNaturalcoords(nc);
-    
-    ////////////////////////////////////////////TEST - BEGIN
-    // verification of local coords
-    /*xAux = 0;
-    yAux = 0;
-    zAux = 0;
-    IVector nElm = e.getShape().getShapeFunction(newLocalIP.getCoords(), nodesCoords);
-    for (int k = 0; k < 4; k++) {
-      double xCrackCoord = nodesCoords.getElement(k, 0);
-      double yCrackCoord = nodesCoords.getElement(k, 1);
-      double zCrackCoord = nodesCoords.getElement(k, 2);
-      xAux += nElm.getElement(k) * xCrackCoord;
-      yAux += nElm.getElement(k) * yCrackCoord;
-      zAux += nElm.getElement(k) * zCrackCoord;
-    }
-    representation.setCartesianCoords(new IPoint3d(xAux, yAux, zAux)); */
-    ////////////////////////////////////////////TEST - END - TEST OK!!!
-    
     double gpWeight = areaQuad.getWeight(nPoints - 1, gpIndex);
-    
     double jac = triangle.getMyArea();
     double newWeight = jac * gpWeight;
     representation.setWeight(newWeight);

@@ -822,7 +822,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
       StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-      completeFilename.append("STEP-").append(fmt.format(nStep)); 
+      completeFilename.append("STEP-").append(fmt.format(nStep - 1)); 
       completeFilename.append("-GXFEM_Visualization");
       completeFilename.append(".vtk"); 
       vtkUnstructuredGrid myGridTopoDebug = new vtkUnstructuredGrid();

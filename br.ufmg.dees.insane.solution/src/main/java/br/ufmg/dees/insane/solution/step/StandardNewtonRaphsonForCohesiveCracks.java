@@ -162,11 +162,12 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        this.testIntegrationOverSurface();
+        //this.testIntegrationOverSurface();
         //this.computeMatrixConditionNumber();
         currentIteration = 1;
         //printFinalVariables();
         this.printCohesiveResults();
+        this.printX();
         return;
       }
     }
@@ -194,7 +195,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     sel.solveEquations();
     dxq = sel.getXVector();
     
-    p_free = p;
+    p_free.set(p); 
     sel.setSystem(K_free, p_free);
     sel.solveEquations();
     dxp_free = sel.getXVector();
@@ -309,29 +310,29 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     double dx4 = 0;
     double cmsd = 0;
     double cmod = 0;
-    if (this.is instanceof DisplacementControl) {
-      // nodeResult = node used for plot result
-      String node1 = "472";
-      String node2 = "373";
-      String node3 = "452";
-      String node4 = "393";
-      // x = 1; y = 2; z = 3
-      int directionControl = 2;
-      int eqResult = this.getAssembler().getModel().getNode(node1).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-      dy1 = this.x.getElement(eqResult - 1);
-      
-      directionControl = 2;
-      eqResult = this.getAssembler().getModel().getNode(node2).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-      dy2 = this.x.getElement(eqResult - 1);
-      
-      directionControl = 1;
-      eqResult = this.getAssembler().getModel().getNode(node3).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-      dx3 = this.x.getElement(eqResult - 1);
-      
-      directionControl = 1;
-      eqResult = this.getAssembler().getModel().getNode(node4).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-      dx4 = this.x.getElement(eqResult - 1);
-    }
+
+    // nodeResult = node used for plot result
+    String node1 = "472";
+    String node2 = "373";
+    String node3 = "452";
+    String node4 = "393";
+    // x = 1; y = 2; z = 3
+    int directionControl = 2;
+    int eqResult = this.getAssembler().getModel().getNode(node1).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    dy1 = this.x.getElement(eqResult - 1);
+
+    directionControl = 2;
+    eqResult = this.getAssembler().getModel().getNode(node2).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    dy2 = this.x.getElement(eqResult - 1);
+
+    directionControl = 1;
+    eqResult = this.getAssembler().getModel().getNode(node3).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    dx3 = this.x.getElement(eqResult - 1);
+
+    directionControl = 1;
+    eqResult = this.getAssembler().getModel().getNode(node4).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    dx4 = this.x.getElement(eqResult - 1);
+    
     cmsd = dy2 - dy1;
     cmod = dx3 - dx4;
     System.out.println("CMSD = " + cmsd);

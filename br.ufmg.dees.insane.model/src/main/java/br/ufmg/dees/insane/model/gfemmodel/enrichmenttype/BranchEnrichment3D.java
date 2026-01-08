@@ -1536,8 +1536,8 @@ public class BranchEnrichment3D extends EnrichmentType {
    * @return the y derived enrichment multipliers shifted and blended
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement, double[] lIp) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords, double[] lIp, 
+      ElementNode currentNode, Element localElement) {
     
     IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
     for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
@@ -1774,8 +1774,8 @@ public class BranchEnrichment3D extends EnrichmentType {
    * @return the z derived enrichment multipliers shifted and blended
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement, double[] lIp) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords, double[] lIp,
+      ElementNode currentNode, Element localElement) {
     
     IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
     for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
@@ -2157,12 +2157,12 @@ public class BranchEnrichment3D extends EnrichmentType {
   @SuppressWarnings("unchecked")
   private double getYDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
     IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
-    IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(1);
+    IVector currentDerivedShapeYi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(1);
     Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
     double rampFunction = 0;
     for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
       int id = mBranchEnrichedVertexIds.get(i);
-      rampFunction += currentDerivedShapeXi.getElement(id);
+      rampFunction += currentDerivedShapeYi.getElement(id);
     }
     return rampFunction;
   }
@@ -2170,12 +2170,12 @@ public class BranchEnrichment3D extends EnrichmentType {
   @SuppressWarnings("unchecked")
   private double getZDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
     IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
-    IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(2);
+    IVector currentDerivedShapeZi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(2);
     Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
     double rampFunction = 0;
     for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
       int id = mBranchEnrichedVertexIds.get(i);
-      rampFunction += currentDerivedShapeXi.getElement(id);
+      rampFunction += currentDerivedShapeZi.getElement(id);
     }
     return rampFunction;
   }
@@ -2264,10 +2264,10 @@ public class BranchEnrichment3D extends EnrichmentType {
       System.out.println("PAY ATTENTION!!!   " + "r = " + r + "   phi = " + phi + " AT POINT: " + analysisPoint.getX() + "  " + analysisPoint.getY() + "  " + analysisPoint.getZ());
     }
    
-    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
-    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
-    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
-    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    double b1 = Math.sqrt(r);
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);

@@ -2274,10 +2274,10 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
       System.out.println("PAY ATTENTION!!!   " + "r = " + r + "   phi = " + phi + " AT POINT: " + analysisPoint.getX() + "  " + analysisPoint.getY() + "  " + analysisPoint.getZ());
     }
     
-    double b1 = r * Math.sin(phi / 2);
-    double b2 = r * Math.cos(phi / 2);
-    double b3 = r * Math.sin(phi) * Math.sin(phi / 2);
-    double b4 = r * Math.sin(phi) * Math.cos(phi / 2);
+    double b1 = r;
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);

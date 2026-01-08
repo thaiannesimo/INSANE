@@ -1181,7 +1181,20 @@ public class ShiftedBranchEnrichment3DforCohesiveCracks4 extends BranchEnrichmen
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     
-    double b1 = 0.0;
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    
+    if (Math.abs(phi) > Math.PI) {
+      System.out.println("PAY ATTENTION!!!   " + "r = " + r + "   phi = " + phi + " AT POINT: " + analysisPoint.getX() + "  " + analysisPoint.getY() + "  " + analysisPoint.getZ());
+    }
+    
+    double b1 = r;
     double b2 = 0.0;
     double b3 = 0.0;
     double b4 = 0.0;

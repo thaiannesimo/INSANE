@@ -1375,8 +1375,8 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
    * @return the y derived enrichment multipliers shifted and blended
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement, double[] lIp) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords , double[] lIp,
+      ElementNode currentNode, Element localElement) {
     
     IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
     for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
@@ -1595,8 +1595,8 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
    * @return the z derived enrichment multipliers shifted and blended
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement, double[] lIp) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords, double[] lIp,
+      ElementNode currentNode, Element localElement) {
     
     IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
     for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
@@ -2057,7 +2057,7 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
     double r = (double) rAndPhi.get("r");
     double phi = (double) rAndPhi.get("phi");
     
-    double b1 = r * Math.sin(phi / 2);
+    double b1 = r;
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);
