@@ -3511,6 +3511,7 @@ public class SurfaceDiscontinuityByGfem {
     
     List<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
     List<Node> nodesToBeEnrichedWithBranchFunction = new ArrayList<Node>();
+    List<Node> newNodesToBeEnrichedWithBranchFunction = new ArrayList<Node>();
     List<Node> nodesToBeEnrichedWithBlendBranchFunction = new ArrayList<Node>();
     
     Vector<Integer> signEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_signEnrichedObjectPoints();
@@ -3531,24 +3532,32 @@ public class SurfaceDiscontinuityByGfem {
       ListIterator<Integer> branchIterator = branchEnrichedNodesIdsFromGeometry.listIterator();
       while (branchIterator.hasNext()) {
         int branchEnrichedNodeId = branchIterator.next() + 1;
-        if (nodeFromGfemModel.getLabel().equals(Integer.toString(branchEnrichedNodeId)) && !this.branchEnrichedNodes.contains(nodeFromGfemModel)) {
-          this.branchEnrichedNodes.add(nodeFromGfemModel);
+        if (nodeFromGfemModel.getLabel().equals(Integer.toString(branchEnrichedNodeId))) {
           nodesToBeEnrichedWithBranchFunction.add(nodeFromGfemModel);
+          if (!this.branchEnrichedNodes.contains(nodeFromGfemModel)) {
+            this.branchEnrichedNodes.add(nodeFromGfemModel);
+            newNodesToBeEnrichedWithBranchFunction.add(nodeFromGfemModel);
+          }
         }
       }
       if (this.treatBlendingElements) {
         ListIterator<Integer> blendBranchIterator = blendBranchEnrichedNodesIdsFromGeometry.listIterator();
         while (blendBranchIterator.hasNext()) {
           int blendBranchEnrichedNodeId = blendBranchIterator.next() + 1;
-          if (nodeFromGfemModel.getLabel().equals(Integer.toString(blendBranchEnrichedNodeId)) && !this.blendBranchFunctionEnrichedNodes.contains(nodeFromGfemModel)) {
-            this.blendBranchFunctionEnrichedNodes.add(nodeFromGfemModel);
+          if (nodeFromGfemModel.getLabel().equals(Integer.toString(blendBranchEnrichedNodeId))) {
             nodesToBeEnrichedWithBlendBranchFunction.add(nodeFromGfemModel);
-          }
+            if (!this.blendBranchFunctionEnrichedNodes.contains(nodeFromGfemModel)) {
+              this.blendBranchFunctionEnrichedNodes.add(nodeFromGfemModel);
+            }
+            if (!this.branchEnrichedNodes.contains(nodeFromGfemModel)) {
+              this.branchEnrichedNodes.add(nodeFromGfemModel);
+              newNodesToBeEnrichedWithBranchFunction.add(nodeFromGfemModel);
+            }
+          } 
         }
       }
     }
-    
-      
+     
     ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
     int nAdditionalPolyDofs = 0;
     int nAdditionalSignDofs = 0;
@@ -3560,103 +3569,41 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     
-    // find the nodes enriched by both, branch and sign enrichment functions, then, remove branch enrichment and keep only the poly and sign enrichment
-    List<Node> twiceEnrichedNodes = new ArrayList<Node>();
-    if (this.treatBlendingElements) {
-      ListIterator<Node> allNodesIterator = this.getModel().getNodesList().listIterator();
-      while (allNodesIterator.hasNext()) {
-        Node node = allNodesIterator.next();
-        if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-          ArrayList<EnrichmentType> enrichmentTypeList = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
-          ListIterator<EnrichmentType> iterator = enrichmentTypeList.listIterator();
-          while (iterator.hasNext()) {
-            EnrichmentType enrichmentType2 = null;
-            EnrichmentType enrichmentType = iterator.next();
-            if (enrichmentType instanceof BranchEnrichment3D || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks4
-                || enrichmentType instanceof StableEnrichmentType) {
-              enrichmentType2 = enrichmentType;
-              if (enrichmentType2 instanceof StableEnrichmentType) {
-                enrichmentType2 = ((StableEnrichmentType) enrichmentType2).getEnrich();
-              }
-            }
-            if (enrichmentType2 != null) {
-              if (enrichmentType2 instanceof BranchEnrichment3D || enrichmentType2 instanceof BranchEnrichment3DforCohesiveCracks || enrichmentType2 instanceof BranchEnrichment3DforCohesiveCracks4) {
-                twiceEnrichedNodes.add(node);
-              }
-            }
-          }
+    // Unenriching branch function nodes
+    List<Node> nodesToBeUnenrichedWithBranchFunction = new ArrayList<Node>();
+    ListIterator<Node> branchFunctionNodesIterator = this.branchEnrichedNodes.listIterator();
+    while (branchFunctionNodesIterator.hasNext()) {
+      Node branchFunctionNode = branchFunctionNodesIterator.next();
+      if (this.treatBlendingElements) {
+        if (!nodesToBeEnrichedWithBranchFunction.contains(branchFunctionNode) && !nodesToBeEnrichedWithBlendBranchFunction.contains(branchFunctionNode)) {
+          nodesToBeUnenrichedWithBranchFunction.add(branchFunctionNode);
         }
-      }
-      ListIterator<Node> nodesToBeEnrichedWithBlendBranchFunctionIterator = nodesToBeEnrichedWithBlendBranchFunction.listIterator();
-      while (nodesToBeEnrichedWithBlendBranchFunctionIterator.hasNext()) {
-        Node nodeToBeEnrichedWithBlendBranch = nodesToBeEnrichedWithBlendBranchFunctionIterator.next();
-        if (twiceEnrichedNodes.contains(nodeToBeEnrichedWithBlendBranch)) {
-          twiceEnrichedNodes.remove(nodeToBeEnrichedWithBlendBranch);
-        }
-      }
-      ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
-      while (twiceEnrichedNodesIterator.hasNext()) {
-        Node twiceFunctionNode = twiceEnrichedNodesIterator.next();
-        if (this.blendBranchFunctionEnrichedNodes.contains(twiceFunctionNode)) {
-          this.blendBranchFunctionEnrichedNodes.remove(twiceFunctionNode);
-        }
-      }
-    } else {
-      ListIterator<Node> branchFunctionNodesIterator = this.branchEnrichedNodes.listIterator();
-      while (branchFunctionNodesIterator.hasNext()) {
-        Node branchFunctionNode = branchFunctionNodesIterator.next();
+      } else {
         if (nodesToBeEnrichedWithSignFunction.contains(branchFunctionNode)) {
-          twiceEnrichedNodes.add(branchFunctionNode);
+          nodesToBeUnenrichedWithBranchFunction.add(branchFunctionNode);
         }
       }
-      ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
-      while (twiceEnrichedNodesIterator.hasNext()) {
-        Node twiceFunctionNode = twiceEnrichedNodesIterator.next();
-        if (this.branchEnrichedNodes.contains(twiceFunctionNode)) {
-          this.branchEnrichedNodes.remove(twiceFunctionNode);
+    }
+    ListIterator<Node> nodesToBeUnenrichedWithBranchFunctionIterator = nodesToBeUnenrichedWithBranchFunction.listIterator();
+    while (nodesToBeUnenrichedWithBranchFunctionIterator.hasNext()) {
+      Node nodeToBeUnenrichedWithBranchFunction = nodesToBeUnenrichedWithBranchFunctionIterator.next();
+      if (this.branchEnrichedNodes.contains(nodeToBeUnenrichedWithBranchFunction)) {
+        this.branchEnrichedNodes.remove(nodeToBeUnenrichedWithBranchFunction);
+      }
+      if (this.treatBlendingElements) {
+        if (this.blendBranchFunctionEnrichedNodes.contains(nodeToBeUnenrichedWithBranchFunction)) {
+          this.blendBranchFunctionEnrichedNodes.remove(nodeToBeUnenrichedWithBranchFunction);
         }
       }
     }
     
-    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // applies the information from the branch enriched nodes to that ones that will be enriched with sign function
-    /*List<Node> twiceEnrichedNodesToBeTreated = new ArrayList<Node>();
-    ListIterator<Element> splittedElms = this.elemDiscontinuity.listIterator();
-    while (splittedElms.hasNext()) {
-      Element splittedElm = splittedElms.next();
-      ListIterator<ElementNode> nodesFromSplittedElm = splittedElm.getIncidence().listIterator();
-      while (nodesFromSplittedElm.hasNext()) {
-        Node nodeFromSplittedElm = nodesFromSplittedElm.next().getNode();
-        if (twiceEnrichedNodes.contains(nodeFromSplittedElm) && !twiceEnrichedNodesToBeTreated.contains(nodeFromSplittedElm)) {
-          twiceEnrichedNodesToBeTreated.add(nodeFromSplittedElm);
-        }
-      }
-    }
-    List<Node> twiceEnrichedNodesAlreadyTreated = new ArrayList<Node>();
-    splittedElms = this.elemDiscontinuity.listIterator();
-    while (splittedElms.hasNext()) {
-      Element splittedElm = splittedElms.next();
-      ListIterator<ElementNode> nodesFromSplittedElm = splittedElm.getIncidence().listIterator();
-      while (nodesFromSplittedElm.hasNext()) {
-        Node nodeFromSplittedElm = nodesFromSplittedElm.next().getNode();
-        if (twiceEnrichedNodesToBeTreated.contains(nodeFromSplittedElm) && !twiceEnrichedNodesAlreadyTreated.contains(nodeFromSplittedElm)) {
-          Point_3 point = new Point_3(nodeFromSplittedElm.getPoint().getX(), nodeFromSplittedElm.getPoint().getY(), nodeFromSplittedElm.getPoint().getZ());
-          int pointIsAbove = this.getGeometryHandler().pointAbove(point);
-          IVector branchDisplacement = ((GFemElement) splittedElm).getBranchEnrichmentDisplacementJumpOnNode(nodeFromSplittedElm, pointIsAbove);
-          nodeFromSplittedElm.setNodeValues("BRANCH_DISPLACEMENT_IVECTOR", branchDisplacement);
-          twiceEnrichedNodesAlreadyTreated.add(nodeFromSplittedElm);
-        }
-      }
-    } */
-    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
-    ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
-    while (twiceEnrichedNodesIterator.hasNext()) {
-      Node twiceEnrichedNode = twiceEnrichedNodesIterator.next();
+    nodesToBeUnenrichedWithBranchFunctionIterator = nodesToBeUnenrichedWithBranchFunction.listIterator();
+    while (nodesToBeUnenrichedWithBranchFunctionIterator.hasNext()) {
+      Node nodeToBeUnenrichedWithBranchFunction = nodesToBeUnenrichedWithBranchFunctionIterator.next();
       int numberOfPositionsToBeRemoved = 0;
       
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-        ArrayList<EnrichmentType> enrichmentTypeList = (ArrayList<EnrichmentType>) twiceEnrichedNode.getNodeValues().get(Node.ENRICHMENT_TYPE);
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ArrayList<EnrichmentType> enrichmentTypeList = (ArrayList<EnrichmentType>) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.ENRICHMENT_TYPE);
         ArrayList<EnrichmentType> enrichmentTypeListAux = new ArrayList<EnrichmentType>();
         enrichmentTypeListAux.addAll(enrichmentTypeList);
         ListIterator<EnrichmentType> iterator = enrichmentTypeListAux.listIterator();
@@ -3676,10 +3623,10 @@ public class SurfaceDiscontinuityByGfem {
             }
           }
         }
-        twiceEnrichedNode.getNodeValues().put(Node.ENRICHMENT_TYPE, enrichmentTypeList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().put(Node.ENRICHMENT_TYPE, enrichmentTypeList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.DOF_LABELS)) {
-        StringPointValues list = ((StringPointValues) twiceEnrichedNode.getNodeValues().get(Node.DOF_LABELS));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.DOF_LABELS)) {
+        StringPointValues list = ((StringPointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.DOF_LABELS));
         ArrayList<String> listAux = new ArrayList<String>();
         listAux.addAll(list.getStringPointValue());
         ListIterator<String> listIterator = listAux.listIterator();
@@ -3689,133 +3636,133 @@ public class SurfaceDiscontinuityByGfem {
             list.getStringPointValue().remove(o);
           }
         }
-        twiceEnrichedNode.getNodeValues().put(Node.DOF_LABELS, list);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().put(Node.DOF_LABELS, list);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.RESTRAINTS)) {
-        BooleanPointValues list = ((BooleanPointValues) twiceEnrichedNode.getNodeValues().get(Node.RESTRAINTS));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        BooleanPointValues list = ((BooleanPointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.RESTRAINTS));
         BooleanPointValues trimList = new BooleanPointValues();
         int finalPosition = list.getBooleanPointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getBooleanPointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.RESTRAINTS, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.RESTRAINTS, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.COEFFICIENTS_A));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.COEFFICIENTS_A));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.COEFFICIENTS_A, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.COEFFICIENTS_A, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.COEFFICIENTS_B));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.COEFFICIENTS_B));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.COEFFICIENTS_B, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.COEFFICIENTS_B, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.COEFFICIENTS_C));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.COEFFICIENTS_C));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.COEFFICIENTS_C, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.COEFFICIENTS_C, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.PRE_STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.PRE_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.PRE_STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.PRE_STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(ElementNode.ELEMENT_PRE_STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(ElementNode.ELEMENT_PRE_STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.PRE_DERIVED_STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.PRE_DERIVED_STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.ADDITIONAL_STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.ADDITIONAL_STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.DERIVED_STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.DERIVED_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.DERIVED_STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.DERIVED_STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.SECOND_DERIVED_STATE_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.SECOND_DERIVED_STATE_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.UNKNOWN_DUAL_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.UNKNOWN_DUAL_VARIABLE, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.EQUATIONS)) {
-        IntPointValues list = ((IntPointValues) twiceEnrichedNode.getNodeValues().get(Node.EQUATIONS));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.EQUATIONS)) {
+        IntPointValues list = ((IntPointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.EQUATIONS));
         IntPointValues trimList = new IntPointValues();
         int finalPosition = list.getIntPointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getIntPointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.EQUATIONS, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.EQUATIONS, trimList);
       }
-      if (twiceEnrichedNode.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.DUAL_VARIABLE));
+      if (nodeToBeUnenrichedWithBranchFunction.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) nodeToBeUnenrichedWithBranchFunction.getNodeValues().get(Node.DUAL_VARIABLE));
         DoublePointValues trimList = new DoublePointValues();
         int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
         for (int i = 0; i < finalPosition; i++) {
           trimList.addPointValue(list.getDoublePointValue().get(i));
         }
-        twiceEnrichedNode.getNodeValues().replace(Node.DUAL_VARIABLE, trimList);
+        nodeToBeUnenrichedWithBranchFunction.getNodeValues().replace(Node.DUAL_VARIABLE, trimList);
       }
     }
     
@@ -4233,67 +4180,34 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     
-    /*for (int i = 0; i < nodesToBeEnrichedWithSignFunction.size(); i++) {
-      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey("BRANCH_DISPLACEMENT_IVECTOR")) {
-        IVector branchDisplacement = (IVector) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get("BRANCH_DISPLACEMENT_IVECTOR");
-        DoublePointValues stateVariables = ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE));
-        int countDofs = 0;
-        StringPointValues list = ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS));
-        ArrayList<String> listAux = new ArrayList<String>();
-        listAux.addAll(list.getStringPointValue());
-        ListIterator<String> listIterator = listAux.listIterator();
-        while (listIterator.hasNext()) {
-          String o = listIterator.next();
-          if (o.startsWith("SignFunction") && o.contains("Dx-main")) {
-            stateVariables.setPointValueAsDouble(countDofs, branchDisplacement.getElement(0));
-          }
-          if (o.startsWith("SignFunction") && o.contains("Dy-main")) {
-            stateVariables.setPointValueAsDouble(countDofs, branchDisplacement.getElement(1));
-          }
-          if (o.startsWith("SignFunction") && o.contains("Dz-main")) {
-            stateVariables.setPointValueAsDouble(countDofs, branchDisplacement.getElement(2));
-          }
-          countDofs++;
-        }
-        //stateVariables.setPointValueAsDouble(0, stateVariables.getDoublePointValue(0) + branchDisplacement.getElement(0));
-        //stateVariables.setPointValueAsDouble(1, stateVariables.getDoublePointValue(1) + branchDisplacement.getElement(1));
-        //stateVariables.setPointValueAsDouble(2, stateVariables.getDoublePointValue(2) + branchDisplacement.getElement(2));
-        nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.STATE_VARIABLE, stateVariables); 
-      }
-    } */
-    
     /////////////////////////////////////////////BRANCH ENRICHMENT////////////////////////////////////////////////////
     
-    if (this.treatBlendingElements) {
-      nodesToBeEnrichedWithBranchFunction = nodesToBeEnrichedWithBlendBranchFunction;
-    }
-    
-    for (int i = 0; i < nodesToBeEnrichedWithBranchFunction.size(); i++) {
+    for (int i = 0; i < newNodesToBeEnrichedWithBranchFunction.size(); i++) {
       // Assigns enrichment.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
             .add(branchEnrichment);
       } else {
         enrich.add(branchEnrichment);
-        nodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+        newNodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
       }
 
       // Includes DOFLabels relating to branch function enrichment.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            ((StringPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
                 .addPointValue("BranchFunction1" + "-" + label + "-" + dofLabels.get(j));
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            ((StringPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
                 .addPointValue("BranchFunction1" + "-" + label + "-" + dofLabels.get(j));
-            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            ((StringPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
             .addPointValue("BranchFunction2" + "-" + label + "-" + dofLabels.get(j));
-            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            ((StringPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
             .addPointValue("BranchFunction3" + "-" + label + "-" + dofLabels.get(j));
-            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            ((StringPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
             .addPointValue("BranchFunction4" + "-" + label + "-" + dofLabels.get(j));
           }
         }
@@ -4315,92 +4229,92 @@ public class SurfaceDiscontinuityByGfem {
             spvDofLabels.addPointValue("BranchFunction4" + "-" + label + "-" + dofLabels.get(j));
           }
         }
-        nodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+        newNodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
       }
 
       // Includes restraint relating to enrichment.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           }
         } 
       }
 
       // Includes mass relating to enrichment, if the node requires this
       // information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
           }
         }
       }
 
       // Includes damping relating to enrichment, if the node requires this
       // information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
           }
         }
       }
 
       // Includes spring relating to enrichment, if the node requires this
       // information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
           }
         }
       }
 
       // Includes pre state variable relating to enrichment, if the node
       // requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
             .addPointValue(0.0);
           }
         }
@@ -4408,41 +4322,41 @@ public class SurfaceDiscontinuityByGfem {
 
       // Includes element pre state variable relating to enrichment, if the node
       // requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
             .addPointValue(0.0);
           }
         }
       }
 
-      // Includes pre derivede state variable relating to enrichment, if the
+      // Includes pre derived state variable relating to enrichment, if the
       // node requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
           }
         }
@@ -4450,54 +4364,54 @@ public class SurfaceDiscontinuityByGfem {
 
       // Includes state variable relating to enrichment, if the node requires
       // this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
           }
         }
       }
       
       // Includes additional state variable relating to enrichment, if the node requires
       // this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ADDITIONAL_STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
       }
 
       // Includes derived state variable relating to enrichment, if the node
       // requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
           }
         } 
@@ -4505,20 +4419,20 @@ public class SurfaceDiscontinuityByGfem {
 
       // Includes second derived state variable relating to enrichment, if the
       // node requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
             .addPointValue(0.0);
           }
         } 
@@ -4526,20 +4440,20 @@ public class SurfaceDiscontinuityByGfem {
 
       // Includes unknown dual variable relating to enrichment, if the node
       // requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
             .addPointValue(0.0);
-            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            ((DoublePointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
             .addPointValue(0.0);
           }
         }
@@ -4547,20 +4461,20 @@ public class SurfaceDiscontinuityByGfem {
       
       // Includes EQUATIONS relating to enrichment, if the node
       // requires this information.
-      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+      if (newNodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS)).addPointValue(0);
+            ((IntPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS)).addPointValue(0);
           }
         } else {
           for (int j = 0; j < dofLabels.size(); j++) {
-            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            ((IntPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
             .addPointValue(0);
-            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            ((IntPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
             .addPointValue(0);
-            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            ((IntPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
             .addPointValue(0);
-            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            ((IntPointValues) newNodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
             .addPointValue(0);
           }
         }
@@ -4570,18 +4484,18 @@ public class SurfaceDiscontinuityByGfem {
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
-          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithBranchFunction.get(i))) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(newNodesToBeEnrichedWithBranchFunction.get(i))) {
             for (int k = 0; k < dofLabels.size(); k++) {
-              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(newNodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
             }
           }
         } else {
-          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithBranchFunction.get(i))) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(newNodesToBeEnrichedWithBranchFunction.get(i))) {
             for (int k = 0; k < dofLabels.size(); k++) {
-              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
-              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
-              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
-              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(newNodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(newNodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(newNodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(newNodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
             }
           }
         }
@@ -8073,22 +7987,24 @@ public class SurfaceDiscontinuityByGfem {
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
     if (this.cohesivePropagationWasStarted) {
       // L-shaped panel and SEN beam
+      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.7 * numberOfTipVertices);
+      // SEN beam
       //result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
       //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
-      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
+      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.95 * tensileStrength;
       //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
       //result = averagedSigma1 >= 0.001 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= 1;
     } else {
       // L-shaped panel
-      //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
+      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.7 * numberOfTipVertices);
       // SEN beam
       //result = averagedSigma1 >= 1.5 * tensileStrength && numberOfTipVerticesThatReachedPropagationCriteria >= (0.75 * numberOfTipVertices);
       // others
       //result = numberOfTipVerticesThatReachedPropagationCriteria == numberOfTipVertices;
       //result = averagedSigma1 >= 1.0 * tensileStrength && numberOfCentralTipVerticesThatReachedPropagationCriteria == centralVerticesList.size();
-      result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
+      //result = averagedSigma1 >= 1.0 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria >= (0.8 * numberOfTipVertices);
     }
 
     if (integrationPointsListIsEmpty && this.crackMustCompletelySplitTheSolid) {
