@@ -558,6 +558,55 @@ public class ShiftedHeaviside3D extends SignEnrichment3D {
     return generalMul;
   }
   
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    int pointIsAbove = 1;
+    
+    Point_3 xNode = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
+    int nodePointIsAbove = discontinuity.getGeometryHandler().pointAbove(xNode);
+    double pointValue = (double) pointIsAbove;
+    double nodeValue = (double) nodePointIsAbove;
+    double currentFctValue = pointValue - nodeValue;
+
+    multipliers.add(currentFctValue);
+    
+    if (polynomialEnrichmentDegree >= 2) {
+      double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
+
+      double xi = currentNode.getX();
+      double yi = currentNode.getY();
+      double zi = currentNode.getZ();
+
+      PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+      double h = scf.getDoublePointValue(0);
+      
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
+      }
+    }
+    
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+  
   /**
    * Returns the enrichment multipliers for a provided point located on/above the cohesive surface discontinuity tip.
    * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates

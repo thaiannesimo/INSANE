@@ -506,6 +506,62 @@ public class BranchEnrichment3D extends EnrichmentType {
     return multipliers;
   }
   
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityBlendedShifted(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 nodePoint = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiNode = this.getRAndPhiAndXAndY(nodePoint);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    double rNode = (double) rAndPhiNode.get("r");
+    double phiNode = (double) rAndPhiNode.get("phi");
+    
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+    IVector originalShapeFunction = element.getShape().getOriginalShape().getShapeFunction(g, cN);
+    double rampFunction = this.getRampFunctionForBlending(element, originalShapeFunction);
+    
+    double b1 = Math.sqrt(r);
+    double b2 = 0.0;
+    double b3 = 0.0;
+    double b4 = 0.0;
+    double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
+    double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
+    double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
+    double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add((b1 - b1Node) * rampFunction);
+    multipliersB1.add((b2 - b2Node) * rampFunction);
+    multipliersB1.add((b3 - b3Node) * rampFunction);
+    multipliersB1.add((b4 - b4Node) * rampFunction);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add((b1 - b1Node) * rampFunction);
+    multipliersB2.add((b2 - b2Node) * rampFunction);
+    multipliersB2.add((b3 - b3Node) * rampFunction);
+    multipliersB2.add((b4 - b4Node) * rampFunction);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add((b1 - b1Node) * rampFunction);
+    multipliersB3.add((b2 - b2Node) * rampFunction);
+    multipliersB3.add((b3 - b3Node) * rampFunction);
+    multipliersB3.add((b4 - b4Node) * rampFunction);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, double r) {
     // TODO Auto-generated method stub
