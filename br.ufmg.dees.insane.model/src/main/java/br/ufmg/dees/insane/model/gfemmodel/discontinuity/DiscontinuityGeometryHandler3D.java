@@ -716,7 +716,7 @@ public class DiscontinuityGeometryHandler3D {
         Vector<Integer> branchEnrichedTetrahedronPoints = m_objectConnectTetrahedra.get(branchEnrichedTetrahedronId);
         for (int j = 0; j < branchEnrichedTetrahedronPoints.size(); j++) {
           int pointId = branchEnrichedTetrahedronPoints.get(j);
-          if (/*objectPointIsSignEnriched[pointId] == false &&*/ objectPointIsBranchEnriched[pointId] == false) {
+          if (/*objectPointIsSignEnriched[pointId] == false && */ objectPointIsBranchEnriched[pointId] == false) {
             objectPointIsBlendBranchEnriched[pointId] = true;
           }
         }

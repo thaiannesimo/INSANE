@@ -1901,7 +1901,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           } 
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuityAbove(nCgC,
@@ -1909,7 +1909,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           }
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks4) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuityAbove(nCgC,
@@ -2067,7 +2067,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           } 
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuityBelow(nCgC,
@@ -2075,7 +2075,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           }
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks4) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuityBelow(nCgC,
@@ -2230,7 +2230,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           }  
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuityBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuity(nCgC,
@@ -2238,7 +2238,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           }
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks4) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuityBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuity(nCgC,
@@ -2246,7 +2246,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
           }
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks) {
           if (treatBlendingElements) {
-            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
+            nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityBlendedShifted(nCgC, g,
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuity(nCgC,
@@ -2788,7 +2788,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
           if (treatBlendingElements) {
             nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliersBlendedShifted(nCgC, g,
-                incidence.get(contNode), elementSon);
+                incidence.get(contNode), elementSon); 
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getStandardEnrichmentMultipliers(nCgC,
                 incidence.get(contNode), elementSon);

@@ -610,9 +610,10 @@ public class SurfaceDiscontinuityByGfem {
     if (isCohesiveCrack) {
       this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks4();
       ((BranchEnrichment3DforCohesiveCracks4) this.branchEnrichment).setDiscontinuity(this);
-      //this.branchEnrichment = new ShiftedBranchEnrichment3DforCohesiveCracks4();
-      //((ShiftedBranchEnrichment3DforCohesiveCracks4) this.branchEnrichment).setDiscontinuity(this);
-      this.numberOfBranchFunctions = 4;
+      this.numberOfBranchFunctions = 4; 
+      /*this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
+      ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
+      this.numberOfBranchFunctions = 1; */
     } else {
       this.branchEnrichment = new BranchEnrichment3D();
       ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
@@ -673,7 +674,7 @@ public class SurfaceDiscontinuityByGfem {
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
       this.globalDisplacementJumpSignalHasBeenChanged = false;
-      this.rateOfHybridCriterionForCrackDirection = rateOfHybridCriterionForCrackDirection;
+      this.rateOfHybridCriterionForCrackDirection = rateOfHybridCriterionForCrackDirection; 
     }
     this.setThereWasCrackPropagation(false);
     this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
@@ -10223,12 +10224,12 @@ public class SurfaceDiscontinuityByGfem {
   
   @SuppressWarnings("unchecked")
   public void buildInitialCohesiveCrack(Polyhedron_3 crackSurface, int loop) {
-    StringBuilder sbBaseFileName = new StringBuilder(this.filePathFromPersistence);
+    /*StringBuilder sbBaseFileName = new StringBuilder(this.filePathFromPersistence);
     sbBaseFileName.append("SUBTRIANGLES_COHESIVE_CRACK_INTEGRATION").append(File.separator);
     File directory = new File(String.valueOf(sbBaseFileName));
     if (!directory.exists()) {
       directory.mkdir();
-    }
+    } */
     DecimalFormat fmt = new DecimalFormat();
     fmt.applyPattern("000");
     

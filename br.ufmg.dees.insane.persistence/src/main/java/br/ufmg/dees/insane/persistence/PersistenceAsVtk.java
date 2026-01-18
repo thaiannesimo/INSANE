@@ -142,7 +142,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         setPathToSurfaceDiscontinuityByGfem(nStep);
         if (nStep == 0) {
           //fillVtkTetrahedronGeometryFileFromSurfaceDiscontinuity(nStep);
-          fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(nStep);
+          //fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(nStep);
         } else {
           fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
           fillVtkFilesFromDisplacedMesh(nStep);
@@ -151,24 +151,18 @@ public class PersistenceAsVtk extends PersistenceAsXml {
           //fillVtkNormalVectorsFileFromSurfaceDiscontinuity(nStep);
           fillSifsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkDcmPointsFileFromSurfaceDiscontinuity(nStep);
-          fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity1(nStep);
-          fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity2(nStep);
+          //fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity1(nStep);
+          //fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity2(nStep);
           //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkTriangleError1FileFromSurfaceDiscontinuity();
-          fillVtkIntegrationPointsCrackInitiationFileFromSurfaceDiscontinuity(nStep);
-          fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(nStep);
-          fillVtkCrackTipPointsFileFromSurfaceDiscontinuity(nStep);
-          fillVtkSurfaceTipEdgesPointsFileFromSurfaceDiscontinuity(nStep);
+          //fillVtkIntegrationPointsCrackInitiationFileFromSurfaceDiscontinuity(nStep);
+          //fillVtkCohesiveCrackIntegrationPointsFileFromSurfaceDiscontinuity(nStep);
+          //fillVtkCrackTipPointsFileFromSurfaceDiscontinuity(nStep);
+          //fillVtkSurfaceTipEdgesPointsFileFromSurfaceDiscontinuity(nStep);
           //fillVtkDisplacementJumpFileFromSurfaceDiscontinuity(nStep, nIteration);
         }
         //fillVtkSurfaceFrontFileFromSurfaceDiscontinuity(nStep);
         fillVtkSurfaceFileFromSurfaceDiscontinuity(nStep);
-        
-        /*boolean thereWasCrackPropagation = surfaceDiscontinuity.getThereWasCrackPropagation();
-        if (thereWasCrackPropagation) {
-          surfaceDiscontinuity.unenrichingNodes();
-          surfaceDiscontinuity.setThereWasCrackPropagation(false);
-        } */
       }
     }
   }
